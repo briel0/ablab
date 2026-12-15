@@ -58,7 +58,7 @@ a { color: inherit; }
 
 /* Robô */
 .robo { display: block; width: 100%; height: 100%; overflow: visible; }
-.mascote-area { position: relative; }
+.mascote-area { position: relative; margin: 8px 0 20px; }
 .mascote { display: block; width: 150px; height: 180px; padding: 0; border: 0; background: none; }
 /* Lápis ao lado do robô: leva para a edição do avatar. */
 .editar-robo {
