@@ -313,11 +313,14 @@ const locomocoes: ComponentType<PecaProps>[] = [
   ),
 ]
 
-// Acessórios: 0 = nenhum. Cada um decide o que desenha em cada camada.
+// Acessórios (Q29): 0 = nenhum. Cada um decide o que desenha em cada camada.
+// Os evocativos lembram o MUNDO de um jogo sem reproduzir um item icônico dele:
+// espada de pixel em qualquer cor (não a de diamante ciano), rabinho em zigue-zague
+// (não o do Pikachu, sem base marrom), boné com headset (nada de logo ou rosto padrão).
 const acessorios: ComponentType<PecaProps>[] = [
   // 0: nenhum
   () => null,
-  // 1 (tema fantasia): chifre na testa
+  // 1 (fantasia): chifre de unicórnio na testa
   ({ cor, camada }) =>
     camada !== 'frente' ? null : (
       <g {...traco}>
@@ -325,16 +328,19 @@ const acessorios: ComponentType<PecaProps>[] = [
         <path d="M93 26 L106 22 M95 16 L104 13" fill="none" stroke-width="3" />
       </g>
     ),
-  // 2 (tema monstrinho): orelhas pontudas
+  // 2 (lembra jogos de blocos): espada de pixel ao lado do corpo, atrás do braço direito
   ({ cor, camada }) =>
     camada !== 'atras' ? null : (
-      <g {...traco}>
-        <path d="M66 44 L40 0 L90 28 Z" fill={cor} />
-        <path d="M134 44 L160 0 L110 28 Z" fill={cor} />
-        <path d="M48 12 L40 0 L58 10 Z M152 12 L160 0 L142 10 Z" fill={TINTA} />
+      <g {...traco} stroke-linejoin="miter" transform="translate(74 -8) rotate(14 100 120)">
+        <rect x="93" y="24" width="14" height="136" fill={cor} />
+        <rect x="96" y="12" width="8" height="12" fill={cor} />
+        <rect x="97" y="28" width="4" height="126" fill="#fff" fill-opacity="0.45" stroke="none" />
+        <rect x="78" y="160" width="44" height="10" fill="#6b6e85" />
+        <rect x="94" y="170" width="12" height="28" fill="#8a5a3b" />
+        <rect x="91" y="198" width="18" height="10" fill="#6b6e85" />
       </g>
     ),
-  // 3 (tema aventura): chapéu de explorador
+  // 3 (aventura): chapéu de explorador
   ({ cor, camada }) =>
     camada !== 'frente' ? null : (
       <g {...traco}>
@@ -343,21 +349,24 @@ const acessorios: ComponentType<PecaProps>[] = [
         <path d="M71 22 Q100 28 129 22" fill="none" stroke-width="6" />
       </g>
     ),
-  // 4 (tema dinossauro): espinhos nas costas
+  // 4 (lembra monstrinhos de bolso): rabinho de raio saindo de trás do corpo
   ({ cor, camada }) =>
     camada !== 'atras' ? null : (
       <g {...traco}>
-        <path d="M56 110 L30 116 L54 128 L28 140 L54 150 L30 164 L56 170 Z" fill={cor} />
-        <path d="M144 110 L170 116 L146 128 L172 140 L146 150 L170 164 L144 170 Z" fill={cor} />
-        <path d="M80 26 L86 4 L96 24 L104 2 L112 24 L120 6 L124 28 Z" fill={cor} />
+        <path d="M134 168 L166 156 L156 140 L184 126 L174 110 L198 92 L168 102 L176 118 L148 130 L156 146 L130 154 Z" fill={cor} />
       </g>
     ),
-  // 5 (tema ninja): faixa na testa
+  // 5 (lembra avatar de jogo / streamer): boné de lado com headset e microfone
   ({ cor, camada }) =>
     camada !== 'frente' ? null : (
       <g {...traco}>
-        <path d="M136 40 L166 30 L160 44 L168 56 L134 50 Z" fill={cor} />
-        <rect x="62" y="34" width="76" height="14" rx="4" fill={cor} />
+        <path d="M50 64 Q50 14 100 14 Q150 14 150 64" fill="none" stroke-width="10" stroke={TINTA} />
+        <path d="M68 32 Q70 6 100 6 Q130 6 132 32 Z" fill={cor} />
+        <path d="M122 30 Q150 22 172 30 Q150 38 122 34 Z" fill={cor} />
+        <rect x="40" y="48" width="18" height="30" rx="7" fill="#6b6e85" />
+        <rect x="142" y="48" width="18" height="30" rx="7" fill="#6b6e85" />
+        <path d="M50 78 Q54 96 74 94" fill="none" stroke-width="4" />
+        <circle cx="78" cy="94" r="5" fill={TINTA} />
       </g>
     ),
 ]

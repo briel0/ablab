@@ -130,7 +130,7 @@ a { color: inherit; }
 /* Tudo da montagem cabe num celular em pé sem rolar: o robô encolhe com a altura da tela. */
 .montar { gap: 10px; padding-top: 0; }
 .palco-linha { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
-.palco { width: clamp(100px, 17dvh, 190px); aspect-ratio: 5 / 6; padding: 0; border: 0; background: none; }
+.palco { width: clamp(96px, 15dvh, 190px); aspect-ratio: 5 / 6; padding: 0; border: 0; background: none; }
 .opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 320px; }
 .opcao {
   position: relative;
@@ -141,7 +141,7 @@ a { color: inherit; }
 .opcao .nenhum { position: absolute; right: 4px; bottom: 2px; font-size: 22px; }
 .opcoes.jeitos { grid-template-columns: repeat(2, 1fr); max-width: 300px; }
 .opcao.jeito { font-size: 44px; }
-.cores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 248px; }
+.cores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 248px; margin-top: 14px; padding-top: 14px; border-top: 3px dashed var(--linha); }
 .cores.oculta { visibility: hidden; }
 .cor {
   aspect-ratio: 1; min-height: 48px; border-radius: 50%;
