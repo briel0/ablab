@@ -8,7 +8,7 @@ export const t = {
   somLigar: 'Ligar o som',
   somDesligar: 'Desligar o som',
   emBreve: 'Em breve',
-  adultos: 'Para adultos',
+  adultos: 'Para pais e professores',
 
   editarRobo: 'Editar meu robô',
 
@@ -50,13 +50,5 @@ export const t = {
     irPasso: (n: number) => `Ir para o passo ${n}`,
   },
 
-  porta: {
-    titulo: 'Área para adultos',
-    pergunta: (a: string, b: string) => `Quanto é ${a} mais ${b}?`,
-    resposta: 'Resposta',
-    entrar: 'Entrar',
-    errado: 'Não foi dessa vez. Tente esta:',
-  },
 }
 
-export const NUMEROS_POR_EXTENSO = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove']

@@ -1,18 +1,16 @@
-import { signal } from '@preact/signals'
 import { ATIVIDADES } from '../activities/registry'
 import { BLOCOS } from '../activities/caca-estrelas/fases'
-import { AdultGate } from '../ui/AdultGate'
 import { TopBar } from '../ui/TopBar'
 
-// Passou pela porta uma vez, fica aberta até fechar a aba.
-const liberado = signal(false)
+// Área para pais e professores (Q24, Q36). Sem porta de entrada: só tem texto.
+// Se um dia ganhar link externo, compra ou configuração, volta a ter uma porta para adultos.
 
 export function Adult() {
   return (
     <>
       <TopBar voltar="/" />
       <main class="pagina texto">
-        {liberado.value ? <Conteudo /> : <AdultGate onPassar={() => (liberado.value = true)} />}
+        <Conteudo />
       </main>
     </>
   )
@@ -21,7 +19,7 @@ export function Adult() {
 function Conteudo() {
   return (
     <article>
-      <h1>Para adultos</h1>
+      <h1>Para pais e professores</h1>
       <p>
         O <strong>AbLab</strong> reúne atividades de tecnologia para crianças de 6 a 8 anos. Cada atividade se explica
         com imagens e animações, sem depender de leitura, e tem fases que ficam mais difíceis. Todas as fases ficam
