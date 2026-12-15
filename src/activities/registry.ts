@@ -39,6 +39,14 @@ export const ATIVIDADES: Atividade[] = [
     objetivo: 'Trocar símbolos por letras para esconder e revelar mensagens: uma introdução à criptografia.',
   },
   {
+    id: 'padrao',
+    titulo: 'Complete o padrão',
+    icone: '🧩',
+    cor: '#f76b15',
+    ativa: false,
+    objetivo: 'Reconhecer e continuar padrões de cores, formas e sons: a base para perceber repetições (laços) em programas.',
+  },
+  {
     id: 'lampada',
     titulo: 'Acenda a lâmpada',
     icone: '💡',
