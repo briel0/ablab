@@ -115,9 +115,9 @@ a { color: inherit; }
 /* Atividade robô */
 .setas-mascote { width: 120px; height: 144px; }
 .blocos { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 12px; }
-.bloco { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 12px; padding: 10px 12px; background: var(--papel); border-radius: var(--raio); border: 3px solid var(--linha); }
+.bloco { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 12px; padding: 10px 12px; /* o 5px embaixo dos botões é a sombra deles */ background: var(--papel); border-radius: var(--raio); border: 3px solid var(--linha); }
 .bloco-icone { width: 56px; height: 56px; padding: 8px; border-radius: 50%; background: #e3f2ff; }
-.fases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.fases { list-style: none; margin: 0; padding: 0 0 5px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .fase {
   position: relative;
   width: 100%; height: 64px; border-radius: 18px;
