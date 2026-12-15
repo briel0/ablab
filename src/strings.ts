@@ -16,6 +16,9 @@ export const t = {
     montar: 'Montar meu robô',
     fase: (n: number) => `Fase ${n}`,
     emConstrucao: 'Esta fase ainda está sendo construída.',
+    objetivo: 'Leve o robô até a estrela!',
+    deNovo: 'Jogar de novo',
+    proxima: 'Próxima fase',
   },
 
   montar: {

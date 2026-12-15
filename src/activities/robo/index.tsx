@@ -4,6 +4,8 @@ import { Robot } from '../../robot/Robot'
 import { t } from '../../strings'
 import { TopBar } from '../../ui/TopBar'
 import { BLOCOS, TOTAL_FASES } from './fases'
+import { FaseImediata } from './FaseImediata'
+import { MAPAS } from './mapas'
 import { Montar } from './Montar'
 
 // Carregada sob demanda (Q7): nada disto entra no pacote da tela inicial.
@@ -71,13 +73,22 @@ function Fase({ n }: { n: number }) {
       </>
     )
   }
-  // Provisório: o tabuleiro e as setas são o próximo passo.
+  const mapa = MAPAS[n]
+  if (mapa) {
+    return (
+      <>
+        <TopBar voltar="/robo" />
+        <FaseImediata key={n} n={n} mapa={mapa} />
+      </>
+    )
+  }
+  // Fases ainda não construídas.
   return (
     <>
       <TopBar voltar="/robo" />
       <main class="pagina">
         <h1 class="titulo-fase">{t.robo.fase(n)}</h1>
-        <div class="tabuleiro" aria-hidden="true">
+        <div class="tabuleiro-vazio" aria-hidden="true">
           {Array.from({ length: 25 }, (_, i) => (
             <div key={i} class="casa">
               {i === 20 && <Robot robo={robo.value} />}

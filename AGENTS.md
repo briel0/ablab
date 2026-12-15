@@ -63,7 +63,8 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 
 ## Backlog
 
-- [ ] Tabuleiro e setas: os 5 blocos de fases (hoje `/robo/:fase` é provisório)
+- [x] Bloco 1 (fases 1–3, toque imediato): tabuleiro, setas, dica pulsante, batida, vitória (15/12/2026)
+- [ ] Blocos 2–5 (fases 4–15): planejar + ▶, obstáculos, conserte o programa, repetição
 - [ ] Prompts de arte conceitual (paleta, formato de peça) e redesenho das peças em SVG
 - [ ] Provedor dos eventos anônimos: comparar custo (GoatCounter grátis é só não comercial; Vercel custom events no Hobby é limitado)
 - [ ] `/editor`: rewrite deste projeto para o `ablab-editor`, com `base: '/editor/'` no Vite de lá e redirecionamento de `ablab-eight.vercel.app`
