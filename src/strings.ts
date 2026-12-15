@@ -10,10 +10,11 @@ export const t = {
   emBreve: 'Em breve',
   adultos: 'Para adultos',
 
-  robo: {
-    titulo: 'Robô',
-    legenda: 'Monte seu robô e ensine ele a andar!',
-    montar: 'Montar meu robô',
+  editarRobo: 'Editar meu robô',
+
+  setas: {
+    titulo: 'Setas',
+    legenda: 'Ensine seu robô a chegar na estrela!',
     fase: (n: number) => `Fase ${n}`,
     emConstrucao: 'Esta fase ainda está sendo construída.',
     objetivo: 'Leve o robô até a estrela!',

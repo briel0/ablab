@@ -1,6 +1,6 @@
 import { signal } from '@preact/signals'
 import { ATIVIDADES } from '../activities/registry'
-import { BLOCOS } from '../activities/robo/fases'
+import { BLOCOS } from '../activities/setas/fases'
 import { AdultGate } from '../ui/AdultGate'
 import { TopBar } from '../ui/TopBar'
 
@@ -28,6 +28,11 @@ function Conteudo() {
         abertas: a criança (ou o professor) pode ir direto para qualquer uma.
       </p>
 
+      <p>
+        Cada criança pode montar o próprio robô no lápis ✏️ ao lado dele, na tela inicial. Ele vira o personagem de
+        todas as atividades.
+      </p>
+
       <h2>Privacidade</h2>
       <p>
         Não há conta, cadastro nem anúncios. O robô montado e as fases concluídas ficam guardados{' '}
@@ -43,7 +48,7 @@ function Conteudo() {
             {!a.ativa && ' (em breve)'}
           </h3>
           <p>{a.objetivo}</p>
-          {a.id === 'robo' && (
+          {a.id === 'setas' && (
             <ul>
               {BLOCOS.map((b) => (
                 <li key={b.id}>

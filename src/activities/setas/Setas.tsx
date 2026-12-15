@@ -79,7 +79,7 @@ export function Setas({ onSeta, dica, desativado, onRodar, onApagar, podeRodar, 
       {onRodar && (
         <Botao
           class={`seta seta-rodar ${dica === 'rodar' ? 'dica' : ''}`}
-          label={t.robo.rodar}
+          label={t.setas.rodar}
           disabled={desativado || !podeRodar}
           onAcao={onRodar}
         >
@@ -91,7 +91,7 @@ export function Setas({ onSeta, dica, desativado, onRodar, onApagar, podeRodar, 
       {onApagar && (
         <Botao
           class={`seta seta-apagar ${dica === 'apagar' ? 'dica' : ''}`}
-          label={t.robo.apagar}
+          label={t.setas.apagar}
           disabled={desativado || !podeApagar}
           onAcao={onApagar}
         >

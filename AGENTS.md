@@ -16,16 +16,16 @@ npm run icons    # regera os PNGs do PWA a partir de public/icon.svg
 ## Layout
 
 ```
-src/router.ts               rotas (/, /adulto, /robo, /robo/montar, /robo/:fase) e links internos
+src/router.ts               rotas (/, /adulto, /robo = editar robô, /setas, /setas/:fase) e links internos
 src/storage.ts              localStorage com prefixo ablab:v1:, nunca quebra
 src/settings.ts, sound.ts   som ligado/desligado e efeitos sintetizados (Web Audio)
 src/progress.ts             fases concluídas (só marca, nada trava)
 src/analytics.ts            eventos anônimos (provedor a decidir; hoje só console em dev)
 src/strings.ts              TODOS os textos (pt-BR)
-src/robot/                  modelo do robô, avatar salvo, componente <Robot>
+src/robot/                  modelo do robô, avatar salvo, componente <Robot>, Montar (edição, em /robo)
 src/art/robot/parts.tsx     desenho das peças + o FORMATO DE PEÇA (contrato de encaixe)
 src/activities/registry.ts  catálogo (ativas e "em breve") + objetivos para adultos
-src/activities/robo/        atividade do robô, carregada sob demanda: Montar, FaseImediata (bloco 1),
+src/activities/setas/       atividade Setas, carregada sob demanda: FaseImediata (bloco 1),
                             FasePrograma (blocos 2–5), Tabuleiro, Setas, jogo.ts (lógica pura), mapas.ts (as 15 fases)
 src/pages/                  início e área para adultos
 ```
@@ -44,10 +44,10 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 | 6 | Texto | Instrução visual/animada; legenda curta opcional; sem voz na v1. A criança nunca depende de ler |
 | 7 | Stack | Vite + Preact + TS, SPA, atividade carregada sob demanda, PWA offline |
 | 8 | Interação | Varia por atividade e escala com a dificuldade; as primeiras fases são sempre fáceis no motor |
-| 9 | Aula | Link direto por fase (`/robo/4`) colado no chat do Zoom; QR como alternativa |
+| 9 | Aula | Link direto por fase (`/setas/4`) colado no chat do Zoom; QR como alternativa |
 | 10–11 | Marca | AbLab é a marca guarda-chuva; editor 3D é app separado em `/editor` (mesmo domínio) |
 | 12 | Domínio | Subdomínio grátis da Vercel (`ablabkids.vercel.app`) por enquanto |
-| 13 | v1 | Só a atividade do robô + estrutura; as outras como "em breve" |
+| 13 | v1 | Só a atividade Setas + montagem do robô + estrutura; as outras como "em breve" |
 | 14 | Visual do robô | 2D vetorial (SVG), tabuleiro visto de cima, setas absolutas |
 | 15 | Montagem | Etapas por peça, paleta fixa de 8 cores, 1 cor por peça, "jeito" (som + dança); editar qualquer etapa depois |
 | 28 | Peças temáticas | 6 etapas (cabeça, olhos, corpo, braços, locomoção, **acessório**) com até **6 opções** em grade 3×2 (4 básicas + 2 temáticas; acessório = "nenhum" + 5). Temas lembram **estilos e gêneros** (blocos/pixel, monstrinho, espaço, dinossauro), **nunca** personagens ou símbolos de marcas (Minecraft, Roblox, Pokémon...). O limite de 6 é hipótese a observar em aula; robôs salvos antes do acessório continuam válidos |
@@ -55,6 +55,7 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 | 30 | Estrutura das aulas | **Sem receita fixa** por atividade (fases + criar + desplugado + roteiro foi recusado). Cada atividade se resolve do jeito que fizer sentido |
 | 31 | Mais setas | Cada nova mecânica de setas (labirinto, chave e porta, gelo, portais, botão e ponte, caixas, guarda, dois robôs, pintar) vira um **card próprio** no catálogo, com o mesmo tabuleiro e o robô da criança. O tabuleiro precisa ser genérico (paredes, itens, portas, gelo...) |
 | 32 | Próximas atividades | O Gabriel gostou de **Mensagem secreta** e **Complete o padrão** (fora das setas). Outras ideias em aberto: Máquina Maluca (continhas), sequência musical, fila de robôs (ordenação), lâmpadas que contam (binário) |
+| 34 | Robô × Setas | O jogo das setas é um **card próprio ("Setas")** no início, não fica "dentro" do robô. A edição do robô-avatar sai do catálogo e vira um **lápis ✏️ ao lado do robô** na tela inicial (rota `/robo`) |
 | 16 | Setas | 5 blocos × 3 fases: toque imediato (hipótese nossa), planejar + ▶, obstáculos, conserte o programa, repetição. Ordem do Code.org Course A |
 | 17 | Tema | Claro e colorido; editor continua escuro; compartilham logo, `#3da5ff` e o robô. A cor nunca é a única pista |
 | 18–19 | Arte | GPT/outros geradores (o Gabriel roda, Claude escreve os prompts) fazem ilustrações e arte conceitual; as peças do robô são redesenhadas em SVG no formato de `parts.tsx` |

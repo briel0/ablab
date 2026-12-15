@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'preact/hooks'
-import { registrar } from '../../analytics'
-import { guardarRobo, robo as avatar, temRoboProprio } from '../../robot/avatar'
-import { CATEGORIAS, JEITOS, OPCOES, PALETA, SEM_ACESSORIO, type Categoria, type Robo } from '../../robot/model'
-import { Robot } from '../../robot/Robot'
-import { sfx } from '../../sound'
-import { t } from '../../strings'
-import { TopBar } from '../../ui/TopBar'
+import { registrar } from '../analytics'
+import { guardarRobo, robo as avatar, temRoboProprio } from './avatar'
+import { CATEGORIAS, JEITOS, OPCOES, PALETA, SEM_ACESSORIO, type Categoria, type Robo } from './model'
+import { Robot } from './Robot'
+import { sfx } from '../sound'
+import { t } from '../strings'
+import { TopBar } from '../ui/TopBar'
 
 // Montagem por etapas (Q15, Q28): uma categoria por tela, até 6 opções (grade 3×2) + cor;
 // depois o enfeite, o "jeito" e, no fim, a comemoração.
@@ -64,7 +64,7 @@ export function Montar() {
 
   return (
     <>
-      <TopBar voltar="/robo" />
+      <TopBar voltar="/" />
       <main class="pagina montar">
         <ol class="passos">
           {PASSOS.map((p, n) => (
@@ -170,7 +170,7 @@ export function Montar() {
         )}
 
         {passo === 'pronto' && (
-          <a class="botao grande" href="/robo">
+          <a class="botao grande" href="/">
             {t.montar.brincar}
           </a>
         )}

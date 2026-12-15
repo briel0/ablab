@@ -58,7 +58,17 @@ a { color: inherit; }
 
 /* Robô */
 .robo { display: block; width: 100%; height: 100%; overflow: visible; }
-.mascote { width: 150px; height: 180px; padding: 0; border: 0; background: none; }
+.mascote-area { position: relative; }
+.mascote { display: block; width: 150px; height: 180px; padding: 0; border: 0; background: none; }
+/* Lápis ao lado do robô: leva para a edição do avatar. */
+.editar-robo {
+  position: absolute; right: -44px; bottom: 4px;
+  width: 64px; height: 64px; padding: 12px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--papel); border: 3px solid var(--linha); box-shadow: var(--sombra);
+}
+.editar-robo svg { width: 100%; height: 100%; }
+.editar-robo:active { transform: translateY(3px); box-shadow: none; }
 .flutua .robo-corpo { animation: flutua 3s ease-in-out infinite; transform-origin: 100px 240px; }
 @keyframes flutua { 50% { transform: translateY(-6px); } }
 .danca-0 .robo-corpo { animation: pulo 0.4s ease-in-out 3; transform-origin: 100px 240px; }
@@ -93,13 +103,7 @@ a { color: inherit; }
 .rodape a { color: var(--suave); }
 
 /* Atividade robô */
-.montar-atalho { position: relative; display: block; width: 160px; height: 190px; }
-.montar-selo {
-  position: absolute; right: -10px; bottom: 6px;
-  width: 64px; height: 64px; border-radius: 50%;
-  display: grid; place-items: center; font-size: 30px;
-  background: var(--destaque); border: 3px solid var(--papel); box-shadow: var(--sombra);
-}
+.setas-mascote { width: 120px; height: 144px; }
 .blocos { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 12px; }
 .bloco { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--papel); border-radius: var(--raio); border: 3px solid var(--linha); }
 .bloco-icone { font-size: 34px; width: 44px; text-align: center; }

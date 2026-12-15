@@ -1,12 +1,11 @@
 import { signal } from '@preact/signals'
 
-// Roteador mínimo. Cada fase tem endereço próprio para o link no chat do Zoom (ex.: /robo/4).
+// Roteador mínimo. Cada fase tem endereço próprio para o link no chat do Zoom (ex.: /setas/4).
 export type Rota =
   | { nome: 'inicio' }
   | { nome: 'adulto' }
-  | { nome: 'robo' }
-  | { nome: 'robo-montar' }
-  | { nome: 'robo-fase'; fase: number }
+  | { nome: 'robo' } // edição do robô-avatar
+  | { nome: 'setas'; fase: number | null }
   | { nome: 'nao-encontrada' }
 
 export function lerRota(caminho: string): Rota {
@@ -15,10 +14,10 @@ export function lerRota(caminho: string): Rota {
   const [a, b, ...resto] = partes
   if (resto.length > 0) return { nome: 'nao-encontrada' }
   if (a === 'adulto' && b === undefined) return { nome: 'adulto' }
-  if (a === 'robo') {
-    if (b === undefined) return { nome: 'robo' }
-    if (b === 'montar') return { nome: 'robo-montar' }
-    if (/^[1-9]\d?$/.test(b)) return { nome: 'robo-fase', fase: Number(b) }
+  if (a === 'robo' && b === undefined) return { nome: 'robo' }
+  if (a === 'setas') {
+    if (b === undefined) return { nome: 'setas', fase: null }
+    if (/^[1-9]\d?$/.test(b)) return { nome: 'setas', fase: Number(b) }
   }
   return { nome: 'nao-encontrada' }
 }
@@ -34,7 +33,7 @@ export function ir(caminho: string, substituir = false): void {
   window.scrollTo(0, 0)
 }
 
-/** Links normais (<a href="/robo">) viram navegação interna, sem recarregar. */
+/** Links normais (<a href="/setas">) viram navegação interna, sem recarregar. */
 export function instalarRoteador(): void {
   window.addEventListener('popstate', () => {
     rota.value = lerRota(location.pathname)

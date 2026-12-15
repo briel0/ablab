@@ -14,13 +14,13 @@ export interface Atividade {
 
 export const ATIVIDADES: Atividade[] = [
   {
-    id: 'robo',
-    titulo: 'Robô',
-    icone: '🤖',
+    id: 'setas',
+    titulo: 'Setas',
+    icone: '⭐',
     cor: '#3da5ff',
     ativa: true,
     objetivo:
-      'Montar e personalizar um robô e depois programá-lo com setas: sequência, planejamento antes de executar, rotas com obstáculos, depuração (achar o erro) e repetição.',
+      'Programar o próprio robô com setas para chegar à estrela: o que cada comando faz, sequência (planejar antes de executar), rotas com obstáculos, depuração (achar o erro) e repetição.',
   },
   {
     id: 'pixels',

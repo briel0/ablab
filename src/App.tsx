@@ -4,7 +4,9 @@ import { Home } from './pages/Home'
 import { rota } from './router'
 import { TopBar } from './ui/TopBar'
 
-const AtividadeRobo = lazy(() => import('./activities/robo'))
+// Cada tela pesada carrega sob demanda (Q7).
+const Montar = lazy(() => import('./robot/Montar').then((m) => ({ default: m.Montar })))
+const AtividadeSetas = lazy(() => import('./activities/setas'))
 
 export function App() {
   const r = rota.value
@@ -14,15 +16,15 @@ export function App() {
     case 'adulto':
       return <Adult />
     case 'robo':
-    case 'robo-montar':
-    case 'robo-fase':
       return (
         <Suspense fallback={<Carregando />}>
-          <AtividadeRobo
-            tela={
-              r.nome === 'robo' ? { tela: 'inicio' } : r.nome === 'robo-montar' ? { tela: 'montar' } : { tela: 'fase', fase: r.fase }
-            }
-          />
+          <Montar />
+        </Suspense>
+      )
+    case 'setas':
+      return (
+        <Suspense fallback={<Carregando />}>
+          <AtividadeSetas fase={r.fase} />
         </Suspense>
       )
     default:
