@@ -13,16 +13,6 @@ import { TopBar } from '../ui/TopBar'
 
 type Passo = Categoria | 'jeito' | 'pronto'
 const PASSOS: Passo[] = [...CATEGORIAS, 'jeito', 'pronto']
-const ICONE_PASSO: Record<Passo, string> = {
-  cabeca: '🙂',
-  olhos: '👀',
-  corpo: '🧥',
-  bracos: '💪',
-  locomocao: '🚗',
-  acessorio: '🎩',
-  jeito: '🎉',
-  pronto: '✅',
-}
 const ICONE_JEITO = ['🦘', '🌀', '🎶', '🚀']
 
 export function Montar() {
@@ -64,48 +54,50 @@ export function Montar() {
 
   return (
     <>
-      <TopBar voltar="/" />
-      <main class="pagina montar">
-        <ol class="passos">
+      {/* Q37: etapas dentro da barra do topo, e o robô fica grudado logo abaixo dela,
+          sempre inteiro na tela mesmo quando as opções rolam. */}
+      <TopBar voltar="/" compacto>
+        <ol class="etapas">
           {PASSOS.map((p, n) => (
             <li key={p}>
               <button
                 type="button"
-                class={`passo ${n === i ? 'atual' : ''}`}
+                class={`etapa ${n === i ? 'atual' : n < i ? 'feita' : ''}`}
                 aria-label={t.montar.irPasso(n + 1)}
                 aria-current={n === i ? 'step' : undefined}
                 onClick={() => irPara(n)}
-              >
-                <span aria-hidden="true">{ICONE_PASSO[p]}</span>
-              </button>
+              />
             </li>
           ))}
         </ol>
-
-        <div class="palco-linha">
-          <button
-            type="button"
-            class="botao-seta"
-            disabled={i === 0}
-            aria-label={t.montar.anterior}
-            onClick={() => irPara(i - 1)}
-          >
-            <span aria-hidden="true">◀</span>
-          </button>
-          <button type="button" class="palco" onClick={() => comemorar()} aria-label="Ver a comemoração">
-            <Robot robo={rascunho} danca={danca} rotulo="Seu robô" />
-          </button>
-          <button
-            type="button"
-            class="botao-seta principal"
-            disabled={passo === 'pronto'}
-            aria-label={t.montar.proximo}
-            onClick={() => irPara(i + 1)}
-          >
-            <span aria-hidden="true">▶</span>
-          </button>
+      </TopBar>
+      <main class="pagina montar">
+        <div class="palco-fixo">
+          <div class="palco-linha">
+            <button
+              type="button"
+              class="botao-seta"
+              disabled={i === 0}
+              aria-label={t.montar.anterior}
+              onClick={() => irPara(i - 1)}
+            >
+              <span aria-hidden="true">◀</span>
+            </button>
+            <button type="button" class="palco" onClick={() => comemorar()} aria-label="Ver a comemoração">
+              <Robot robo={rascunho} danca={danca} rotulo="Seu robô" />
+            </button>
+            <button
+              type="button"
+              class="botao-seta principal"
+              disabled={passo === 'pronto'}
+              aria-label={t.montar.proximo}
+              onClick={() => irPara(i + 1)}
+            >
+              <span aria-hidden="true">▶</span>
+            </button>
+          </div>
+          <p class="legenda">{t.montar.passos[passo]}</p>
         </div>
-        <p class="legenda">{t.montar.passos[passo]}</p>
 
         {ePeca && (
           <>

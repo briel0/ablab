@@ -58,6 +58,7 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 | 34 | Robô × Setas | O jogo das setas é um **card próprio** no início, não fica "dentro" do robô. A edição do robô-avatar sai do catálogo e vira um **lápis ✏️ ao lado do robô** na tela inicial (rota `/robo`) |
 | 35 | Nome | O jogo das setas se chama **Caça-Estrelas** (`/caca-estrelas`). Alternativas descartadas: Setas, Vai Robô!, Passo a Passo, Rumo à Estrela, Trilha do Robô |
 | 36 | Pais e professores | O link se chama **"Para pais e professores"** e a área **não tem porta** (a continha saiu): só tem texto. **Regra:** se ganhar link externo, compra ou configuração que estrague algo, volta a ter porta para adultos |
+| 37 | Montagem no celular | As etapas viram uma **barrinha de segmentos dentro da barra do topo** (compacta), e o **robô fica grudado logo abaixo** dela: sempre inteiro na tela; nas telas pequenas só as opções e as cores rolam |
 | 16 | Setas | 5 blocos × 3 fases: toque imediato (hipótese nossa), planejar + ▶, obstáculos, conserte o programa, repetição. Ordem do Code.org Course A |
 | 17 | Tema | Claro e colorido; editor continua escuro; compartilham logo, `#3da5ff` e o robô. A cor nunca é a única pista |
 | 18–19 | Arte | GPT/outros geradores (o Gabriel roda, Claude escreve os prompts) fazem ilustrações e arte conceitual; as peças do robô são redesenhadas em SVG no formato de `parts.tsx` |
