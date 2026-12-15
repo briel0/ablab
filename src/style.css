@@ -59,7 +59,7 @@ a { color: inherit; }
 /* Robô */
 .robo { display: block; width: 100%; height: 100%; overflow: visible; }
 .mascote-area {
-  position: sticky; top: calc(84px + env(safe-area-inset-top)); z-index: 1;
+  position: sticky; top: calc(84px + env(safe-area-inset-top)); z-index: 3; /* acima da barra: o pulo passa por cima dela */
   width: calc(100% + 32px); margin: 0 -16px 4px; padding: 4px 0 16px;
   display: flex; justify-content: center;
   background: var(--fundo);
@@ -145,7 +145,7 @@ a { color: inherit; }
 .etapa.atual::before { height: 18px; border-radius: 9px; background: var(--destaque); box-shadow: 0 0 0 3px #e3f2ff; }
 .montar { gap: 10px; padding-top: 0; }
 .palco-fixo {
-  position: sticky; top: calc(64px + env(safe-area-inset-top)); z-index: 1;
+  position: sticky; top: calc(64px + env(safe-area-inset-top)); z-index: 3;
   width: calc(100% + 32px); margin: 0 -16px; padding: 4px 16px 8px;
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   background: var(--fundo);
