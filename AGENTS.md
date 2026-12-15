@@ -75,7 +75,8 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 - [x] Bloco 1 (fases 1–3, toque imediato): tabuleiro, setas, dica pulsante, batida, vitória (15/12/2026)
 - [x] Blocos 2–5 (fases 4–15): fila de programa com ▶ e ⌫, paredes, consertar (toca no passo e troca), repetir (toca no passo: ×1→×5) (15/12/2026)
 - [ ] Tabuleiro genérico para os cards de setas (Q31): itens, chave e porta, gelo, portais...
-- [ ] Prompts de arte conceitual (paleta, formato de peça) e redesenho das peças em SVG
+- [x] Prompts de arte em `docs/arte-prompts.md` (15/12/2026)
+- [ ] Rodar os prompts (Gabriel) e redesenhar ícones e peças em SVG a partir do estilo escolhido
 - [ ] Provedor dos eventos anônimos: comparar custo (GoatCounter grátis é só não comercial; Vercel custom events no Hobby é limitado)
 - [ ] `/editor`: rewrite deste projeto para o `ablab-editor`, com `base: '/editor/'` no Vite de lá e redirecionamento de `ablab-eight.vercel.app`
 - [ ] Ícones dos passos e cards são emoji provisórios (variam por aparelho); trocar pela arte

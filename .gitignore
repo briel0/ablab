@@ -4,3 +4,6 @@ dev-dist
 *.log
 .vercel
 .env*
+
+# referências geradas pelo GPT (todos os direitos reservados)
+arte/
