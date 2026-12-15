@@ -39,7 +39,7 @@ export function FaseImediata({ n, mapa }: { n: number; mapa: Mapa }) {
   useEffect(
     () => () => {
       if (!venceuRef.current && movimentos.current > 0) {
-        registrar({ tipo: 'fase_abandonada', atividade: 'setas', fase: n, tentativas: 1 + batidasRef.current })
+        registrar({ tipo: 'fase_abandonada', atividade: 'caca-estrelas', fase: n, tentativas: 1 + batidasRef.current })
       }
     },
     [n],
@@ -65,8 +65,8 @@ export function FaseImediata({ n, mapa }: { n: number; mapa: Mapa }) {
         setVenceu(true)
         sfx.jeito(robo.value.jeito)
         setDanca(robo.value.jeito)
-        concluir('setas', n)
-        registrar({ tipo: 'fase_concluida', atividade: 'setas', fase: n, tentativas })
+        concluir('caca-estrelas', n)
+        registrar({ tipo: 'fase_concluida', atividade: 'caca-estrelas', fase: n, tentativas })
       }, 260)
     }
   }
@@ -89,13 +89,13 @@ export function FaseImediata({ n, mapa }: { n: number; mapa: Mapa }) {
 
   return (
     <main class="pagina fase-pagina">
-      <span class="fase-numero">{t.setas.fase(n)}</span>
+      <span class="fase-numero">{t.cacaEstrelas.fase(n)}</span>
       <Tabuleiro mapa={mapa} pos={pos} batidas={batidas} danca={danca} venceu={venceu} />
       {venceu ? (
         <Vitoria n={n} onDeNovo={reiniciar} />
       ) : (
         <>
-          <p class="legenda">{t.setas.objetivo}</p>
+          <p class="legenda">{t.cacaEstrelas.objetivo}</p>
           <Setas onSeta={andar} dica={dica} />
         </>
       )}

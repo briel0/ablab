@@ -8,10 +8,10 @@ import { FaseImediata } from './FaseImediata'
 import { FasePrograma } from './FasePrograma'
 import { FASES } from './mapas'
 
-// Atividade "Setas" (Q34): levar o robô da criança até a estrela.
+// Atividade "Caça-Estrelas" (Q34, Q35): levar o robô da criança até a estrela com setas.
 // Carregada sob demanda (Q7): nada disto entra no pacote da tela inicial.
 
-export default function AtividadeSetas({ fase }: { fase: number | null }) {
+export default function AtividadeCacaEstrelas({ fase }: { fase: number | null }) {
   return fase === null ? <Inicio /> : <Fase n={fase} />
 }
 
@@ -20,7 +20,7 @@ function Inicio() {
     <>
       <TopBar voltar="/" />
       <main class="pagina">
-        <p class="legenda">{t.setas.legenda}</p>
+        <p class="legenda">{t.cacaEstrelas.legenda}</p>
         <div class="setas-mascote">
           <Robot robo={robo.value} class="flutua" rotulo="Seu robô" />
         </div>
@@ -33,10 +33,10 @@ function Inicio() {
               <span class="sr">{b.titulo}</span>
               <ol class="fases">
                 {b.fases.map((n) => {
-                  const feita = concluida('setas', n)
+                  const feita = concluida('caca-estrelas', n)
                   return (
                     <li key={n}>
-                      <a class={`fase ${feita ? 'feita' : ''}`} href={`/setas/${n}`} aria-label={t.setas.fase(n)}>
+                      <a class={`fase ${feita ? 'feita' : ''}`} href={`/caca-estrelas/${n}`} aria-label={t.cacaEstrelas.fase(n)}>
                         {n}
                         {feita && (
                           <span class="estrela" aria-hidden="true">
@@ -60,7 +60,7 @@ function Fase({ n }: { n: number }) {
   if (n > TOTAL_FASES) {
     return (
       <>
-        <TopBar voltar="/setas" />
+        <TopBar voltar="/caca-estrelas" />
         <main class="pagina">
           <p class="legenda">Essa fase não existe.</p>
         </main>
@@ -71,7 +71,7 @@ function Fase({ n }: { n: number }) {
   if (def) {
     return (
       <>
-        <TopBar voltar="/setas" />
+        <TopBar voltar="/caca-estrelas" />
         {def.modo === 'imediato' ? <FaseImediata key={n} n={n} mapa={def.mapa} /> : <FasePrograma key={n} n={n} def={def} />}
       </>
     )
@@ -79,9 +79,9 @@ function Fase({ n }: { n: number }) {
   // Fases ainda não construídas.
   return (
     <>
-      <TopBar voltar="/setas" />
+      <TopBar voltar="/caca-estrelas" />
       <main class="pagina">
-        <h1 class="titulo-fase">{t.setas.fase(n)}</h1>
+        <h1 class="titulo-fase">{t.cacaEstrelas.fase(n)}</h1>
         <div class="tabuleiro-vazio" aria-hidden="true">
           {Array.from({ length: 25 }, (_, i) => (
             <div key={i} class="casa">
@@ -90,7 +90,7 @@ function Fase({ n }: { n: number }) {
             </div>
           ))}
         </div>
-        <p class="legenda">{t.setas.emConstrucao}</p>
+        <p class="legenda">{t.cacaEstrelas.emConstrucao}</p>
       </main>
     </>
   )

@@ -47,7 +47,7 @@ export function FasePrograma({ n, def }: { n: number; def: DefFase }) {
   useEffect(
     () => () => {
       if (!venceuRef.current && tentativas.current > 0) {
-        registrar({ tipo: 'fase_abandonada', atividade: 'setas', fase: n, tentativas: tentativas.current })
+        registrar({ tipo: 'fase_abandonada', atividade: 'caca-estrelas', fase: n, tentativas: tentativas.current })
       }
     },
     [n],
@@ -126,8 +126,8 @@ export function FasePrograma({ n, def }: { n: number; def: DefFase }) {
         setPassoAtual(null)
         sfx.jeito(robo.value.jeito)
         setDanca(robo.value.jeito)
-        concluir('setas', n)
-        registrar({ tipo: 'fase_concluida', atividade: 'setas', fase: n, tentativas: tentativas.current })
+        concluir('caca-estrelas', n)
+        registrar({ tipo: 'fase_concluida', atividade: 'caca-estrelas', fase: n, tentativas: tentativas.current })
       })
     } else {
       // Não chegou: mostra que errou e volta para o começo, com a fila intacta.
@@ -177,12 +177,12 @@ export function FasePrograma({ n, def }: { n: number; def: DefFase }) {
   }
 
   const legenda =
-    modo === 'consertar' ? t.setas.objetivoConsertar : modo === 'repetir' ? t.setas.objetivoRepetir : t.setas.objetivoPrograma
+    modo === 'consertar' ? t.cacaEstrelas.objetivoConsertar : modo === 'repetir' ? t.cacaEstrelas.objetivoRepetir : t.cacaEstrelas.objetivoPrograma
   const vagas = modo === 'programa' ? Math.min(limite, programa.length + 1) : limite
 
   return (
     <main class="pagina fase-pagina">
-      <span class="fase-numero">{t.setas.fase(n)}</span>
+      <span class="fase-numero">{t.cacaEstrelas.fase(n)}</span>
       <Tabuleiro mapa={mapa} pos={pos} batidas={batidas} danca={danca} venceu={estado === 'venceu'} />
 
       <ol key={cheio} class={`fila ${cheio > 0 ? 'balanca' : ''} ${estado === 'errou' ? 'errou' : ''}`} aria-label="Programa">
@@ -190,7 +190,7 @@ export function FasePrograma({ n, def }: { n: number; def: DefFase }) {
           const p = programa[i]
           if (!p) {
             return (
-              <li key={i} class="vaga" aria-label={t.setas.vazio}>
+              <li key={i} class="vaga" aria-label={t.cacaEstrelas.vazio}>
                 <span />
               </li>
             )
@@ -208,7 +208,7 @@ export function FasePrograma({ n, def }: { n: number; def: DefFase }) {
                 type="button"
                 class={classes}
                 disabled={!tocavel || !editavel}
-                aria-label={t.setas.passo(i + 1, NOME_DIRECAO[p.dir], p.vezes)}
+                aria-label={t.cacaEstrelas.passo(i + 1, NOME_DIRECAO[p.dir], p.vezes)}
                 aria-pressed={modo === 'consertar' ? selecionado === i : undefined}
                 onClick={() => tocarPasso(i)}
               >

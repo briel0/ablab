@@ -14,15 +14,15 @@ export function Vitoria({ n, onDeNovo }: { n: number; onDeNovo: () => void }) {
   }, [])
   return (
     <div class={`vitoria ${liberado ? '' : 'esperando'}`} inert={!liberado}>
-      <button type="button" class="botao-seta" aria-label={t.setas.deNovo} onClick={onDeNovo}>
+      <button type="button" class="botao-seta" aria-label={t.cacaEstrelas.deNovo} onClick={onDeNovo}>
         <span aria-hidden="true">↺</span>
       </button>
       {n < TOTAL_FASES ? (
-        <a class="botao-seta principal grande" href={`/setas/${n + 1}`} aria-label={t.setas.proxima}>
+        <a class="botao-seta principal grande" href={`/caca-estrelas/${n + 1}`} aria-label={t.cacaEstrelas.proxima}>
           <span aria-hidden="true">▶</span>
         </a>
       ) : (
-        <a class="botao-seta principal grande" href="/setas" aria-label={t.setas.titulo}>
+        <a class="botao-seta principal grande" href="/caca-estrelas" aria-label={t.cacaEstrelas.titulo}>
           <span aria-hidden="true">🏁</span>
         </a>
       )}

@@ -6,7 +6,7 @@ import { TopBar } from './ui/TopBar'
 
 // Cada tela pesada carrega sob demanda (Q7).
 const Montar = lazy(() => import('./robot/Montar').then((m) => ({ default: m.Montar })))
-const AtividadeSetas = lazy(() => import('./activities/setas'))
+const AtividadeCacaEstrelas = lazy(() => import('./activities/caca-estrelas'))
 
 export function App() {
   const r = rota.value
@@ -21,10 +21,10 @@ export function App() {
           <Montar />
         </Suspense>
       )
-    case 'setas':
+    case 'caca-estrelas':
       return (
         <Suspense fallback={<Carregando />}>
-          <AtividadeSetas fase={r.fase} />
+          <AtividadeCacaEstrelas fase={r.fase} />
         </Suspense>
       )
     default:

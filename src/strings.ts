@@ -12,8 +12,8 @@ export const t = {
 
   editarRobo: 'Editar meu robô',
 
-  setas: {
-    titulo: 'Setas',
+  cacaEstrelas: {
+    titulo: 'Caça-Estrelas',
     legenda: 'Ensine seu robô a chegar na estrela!',
     fase: (n: number) => `Fase ${n}`,
     emConstrucao: 'Esta fase ainda está sendo construída.',

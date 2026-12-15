@@ -14,8 +14,8 @@ export interface Atividade {
 
 export const ATIVIDADES: Atividade[] = [
   {
-    id: 'setas',
-    titulo: 'Setas',
+    id: 'caca-estrelas',
+    titulo: 'Caça-Estrelas',
     icone: '⭐',
     cor: '#3da5ff',
     ativa: true,

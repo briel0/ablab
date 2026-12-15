@@ -1,6 +1,6 @@
 import { signal } from '@preact/signals'
 import { ATIVIDADES } from '../activities/registry'
-import { BLOCOS } from '../activities/setas/fases'
+import { BLOCOS } from '../activities/caca-estrelas/fases'
 import { AdultGate } from '../ui/AdultGate'
 import { TopBar } from '../ui/TopBar'
 
@@ -48,7 +48,7 @@ function Conteudo() {
             {!a.ativa && ' (em breve)'}
           </h3>
           <p>{a.objetivo}</p>
-          {a.id === 'setas' && (
+          {a.id === 'caca-estrelas' && (
             <ul>
               {BLOCOS.map((b) => (
                 <li key={b.id}>
