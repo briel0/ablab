@@ -79,8 +79,7 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 - [x] Prompts de arte em `docs/arte-prompts.md` (15/12/2026)
 - [x] Arte de referência gerada pelo Codex (estilo, poses, ícones, peças) em `arte/` (15/12/2026)
 - [x] Peças do robô redesenhadas no estilo meio a meio (15/12/2026)
-- [ ] Ícones SVG (cards, blocos, jeitos, "nenhum") a partir de `arte/2-icones/`; robô tonto ao bater (pose 4)
+- [x] Ícones SVG (cards, blocos, jeitos, "nenhum") e robô tonto ao bater (15/12/2026)
 - [ ] Provedor dos eventos anônimos: comparar custo (GoatCounter grátis é só não comercial; Vercel custom events no Hobby é limitado)
 - [ ] `/editor`: rewrite deste projeto para o `ablab-editor`, com `base: '/editor/'` no Vite de lá e redirecionamento de `ablab-eight.vercel.app`
-- [ ] Ícones dos passos e cards são emoji provisórios (variam por aparelho); trocar pela arte
 - [ ] Guia por fase na área de adultos, depois de observar as primeiras aulas

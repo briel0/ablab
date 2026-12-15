@@ -83,6 +83,8 @@ a { color: inherit; }
 .danca-3 .robo-corpo { animation: foguete 1.1s ease-in 1; transform-origin: 100px 240px; }
 @keyframes pulo { 50% { transform: translateY(-24px); } }
 @keyframes giro { to { transform: rotate(360deg); } }
+.estrelas-tontas { animation: tontas 0.9s linear; transform-origin: 100px 14px; }
+@keyframes tontas { 50% { transform: scaleX(-1); } }
 @keyframes balanco { 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
 @keyframes foguete { 20% { transform: scaleY(0.85); } 60% { transform: translateY(-60px); } 100% { transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) {
@@ -100,7 +102,9 @@ a { color: inherit; }
   border: 4px solid var(--cor); border-radius: var(--raio); box-shadow: var(--sombra);
   background: color-mix(in srgb, var(--cor) 14%, white);
 }
-.card-icone { font-size: 52px; line-height: 1; }
+.card-icone { width: 64px; height: 64px; line-height: 1; }
+.icone { display: block; width: 100%; height: 100%; overflow: visible; }
+.icone-titulo { display: inline-block; width: 1.3em; height: 1.3em; vertical-align: -0.3em; }
 .card-titulo { font-weight: 700; font-size: 20px; text-align: center; }
 .card.em-breve { background: var(--papel); opacity: 0.55; filter: grayscale(0.6); border-style: dashed; box-shadow: none; }
 .selo { position: absolute; top: 8px; right: 8px; font-size: 13px; padding: 2px 8px; border-radius: 99px; background: var(--tinta); color: white; }
@@ -111,7 +115,7 @@ a { color: inherit; }
 .setas-mascote { width: 120px; height: 144px; }
 .blocos { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 12px; }
 .bloco { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--papel); border-radius: var(--raio); border: 3px solid var(--linha); }
-.bloco-icone { font-size: 34px; width: 44px; text-align: center; }
+.bloco-icone { width: 44px; height: 44px; flex: none; }
 .fases { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; flex: 1; justify-content: flex-end; }
 .fase {
   position: relative;
@@ -159,9 +163,16 @@ a { color: inherit; }
   background: var(--papel); border: 4px solid var(--linha); border-radius: 20px; box-shadow: var(--sombra);
 }
 .opcao.escolhida { border-color: var(--destaque); background: #e3f2ff; }
-.opcao .nenhum { position: absolute; right: 4px; bottom: 2px; font-size: 22px; }
+.opcao .nenhum { position: absolute; right: 4px; bottom: 4px; width: 30px; height: 30px; }
 .opcoes.jeitos { grid-template-columns: repeat(2, 1fr); max-width: 300px; }
-.opcao.jeito { font-size: 44px; }
+.opcao.jeito { padding: 6px; }
+.jeito-icone { position: relative; display: block; width: 100%; aspect-ratio: 5 / 6; max-height: 100%; }
+.jeito-icone .robo, .jeito-marcas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* Pose parada que sugere cada jeito (a dança de verdade toca ao escolher). */
+.pose-0 .robo-corpo { transform: translateY(-14px); }
+.pose-1 .robo-corpo { transform: rotate(-14deg); transform-origin: 100px 130px; }
+.pose-2 .robo-corpo { transform: rotate(8deg); transform-origin: 100px 240px; }
+.pose-3 .robo-corpo { transform: translateY(-22px) scale(0.92); transform-origin: 100px 240px; }
 .cores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 248px; margin-top: 8px; padding-top: 12px; border-top: 3px dashed var(--linha); }
 .cores.oculta { visibility: hidden; }
 .cor {

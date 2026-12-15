@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'preact/hooks'
 import { robo } from '../../robot/avatar'
 import { Robot } from '../../robot/Robot'
 import { igual, type Mapa, type Pos } from './jogo'
@@ -14,6 +15,14 @@ interface Props {
 }
 
 export function Tabuleiro({ mapa, pos, batidas, danca, venceu }: Props) {
+  // Fica tonto por um instante a cada batida.
+  const [tonto, setTonto] = useState(false)
+  useEffect(() => {
+    if (batidas === 0) return
+    setTonto(true)
+    const id = setTimeout(() => setTonto(false), 900)
+    return () => clearTimeout(id)
+  }, [batidas])
   const lugar = (p: Pos) => ({ transform: `translate(${p.x * 100}%, ${p.y * 100}%)` })
   return (
     <div class="tabuleiro" style={{ '--n': mapa.tamanho }}>
@@ -27,7 +36,7 @@ export function Tabuleiro({ mapa, pos, batidas, danca, venceu }: Props) {
         </div>
         <div class="peca robo-peca" style={lugar(pos)}>
           <div key={batidas} class={batidas > 0 ? 'bonk' : ''}>
-            <Robot robo={robo.value} danca={danca} rotulo="Seu robô" />
+            <Robot robo={robo.value} danca={danca} tonto={tonto} rotulo="Seu robô" />
           </div>
         </div>
       </div>

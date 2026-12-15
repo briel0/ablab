@@ -4,7 +4,6 @@
 
 export interface Bloco {
   id: string
-  icone: string
   titulo: string
   /** Para a área de adultos. */
   conceito: string
@@ -12,11 +11,11 @@ export interface Bloco {
 }
 
 export const BLOCOS: Bloco[] = [
-  { id: 'tocar', icone: '👆', titulo: 'Toque e ande', conceito: 'O que cada seta faz (cada toque move na hora)', fases: [1, 2, 3] },
-  { id: 'planejar', icone: '▶️', titulo: 'Planeje e aperte play', conceito: 'Sequência: montar o programa inteiro antes de executar', fases: [4, 5, 6] },
-  { id: 'desviar', icone: '🧱', titulo: 'Desvie das paredes', conceito: 'Planejar rotas com obstáculos e curvas', fases: [7, 8, 9] },
-  { id: 'consertar', icone: '🔧', titulo: 'Conserte o programa', conceito: 'Depuração: achar e trocar o passo errado', fases: [10, 11, 12] },
-  { id: 'repetir', icone: '🔁', titulo: 'Repita!', conceito: 'Repetição: um bloco "×3" no lugar de três setas iguais', fases: [13, 14, 15] },
+  { id: 'tocar', titulo: 'Toque e ande', conceito: 'O que cada seta faz (cada toque move na hora)', fases: [1, 2, 3] },
+  { id: 'planejar', titulo: 'Planeje e aperte play', conceito: 'Sequência: montar o programa inteiro antes de executar', fases: [4, 5, 6] },
+  { id: 'desviar', titulo: 'Desvie das paredes', conceito: 'Planejar rotas com obstáculos e curvas', fases: [7, 8, 9] },
+  { id: 'consertar', titulo: 'Conserte o programa', conceito: 'Depuração: achar e trocar o passo errado', fases: [10, 11, 12] },
+  { id: 'repetir', titulo: 'Repita!', conceito: 'Repetição: um bloco "×3" no lugar de três setas iguais', fases: [13, 14, 15] },
 ]
 
 export const TOTAL_FASES = BLOCOS.reduce((n, b) => n + b.fases.length, 0)

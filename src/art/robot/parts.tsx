@@ -474,3 +474,34 @@ export const PECAS: Record<Categoria, ComponentType<PecaProps>[]> = {
   locomocao: locomocoes,
   acessorio: acessorios,
 }
+
+/** Rosto tonto (Q39, pose 4): substitui os olhos por um instante depois de bater numa parede. */
+export function RostoTonto() {
+  return (
+    <g {...traco} stroke-width="4" fill="none">
+      <path d="M82 56 m-2 0 a2 2 0 1 1 4 0 a5 5 0 1 1 -9 -1 a8 8 0 1 1 15 2" />
+      <path d="M118 56 m-2 0 a2 2 0 1 1 4 0 a5 5 0 1 1 -9 -1 a8 8 0 1 1 15 2" />
+      <path d="M88 78 q4 -5 8 0 q4 5 8 0 q4 -5 8 0" />
+    </g>
+  )
+}
+
+/** Estrelinhas girando em volta da cabeça tonta. */
+export function EstrelasTontas() {
+  const e = (x: number, y: number) => (
+    <path
+      d={`M${x} ${y - 8} L${x + 2.5} ${y - 2.5} L${x + 8} ${y} L${x + 2.5} ${y + 2.5} L${x} ${y + 8} L${x - 2.5} ${y + 2.5} L${x - 8} ${y} L${x - 2.5} ${y - 2.5} Z`}
+      fill="#ffc53d"
+      {...traco}
+      stroke-width="3"
+    />
+  )
+  return (
+    <g class="estrelas-tontas">
+      <ellipse cx="100" cy="14" rx="46" ry="9" fill="none" stroke={TINTA} stroke-width="3" stroke-dasharray="4 8" />
+      {e(56, 14)}
+      {e(100, 4)}
+      {e(144, 14)}
+    </g>
+  )
+}

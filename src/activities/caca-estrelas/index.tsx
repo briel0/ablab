@@ -1,3 +1,4 @@
+import { IconeBloco } from '../../art/icones'
 import { concluida } from '../../progress'
 import { robo } from '../../robot/avatar'
 import { Robot } from '../../robot/Robot'
@@ -28,7 +29,7 @@ function Inicio() {
           {BLOCOS.map((b) => (
             <li key={b.id} class="bloco">
               <span class="bloco-icone" aria-hidden="true">
-                {b.icone}
+                <IconeBloco id={b.id} />
               </span>
               <span class="sr">{b.titulo}</span>
               <ol class="fases">

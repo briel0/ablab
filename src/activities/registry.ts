@@ -5,7 +5,6 @@ export interface Atividade {
   id: string
   titulo: string
   /** Ícone provisório até a arte dos cards (Q19). */
-  icone: string
   cor: string
   ativa: boolean
   /** Objetivo pedagógico, mostrado só na área para adultos (Q24). */
@@ -16,7 +15,6 @@ export const ATIVIDADES: Atividade[] = [
   {
     id: 'caca-estrelas',
     titulo: 'Caça-Estrelas',
-    icone: '⭐',
     cor: '#3da5ff',
     ativa: true,
     objetivo:
@@ -25,7 +23,6 @@ export const ATIVIDADES: Atividade[] = [
   {
     id: 'pixels',
     titulo: 'Pixel art',
-    icone: '🎨',
     cor: '#d6409f',
     ativa: false,
     objetivo: 'Perceber que uma imagem na tela é feita de quadradinhos coloridos seguindo um código.',
@@ -33,7 +30,6 @@ export const ATIVIDADES: Atividade[] = [
   {
     id: 'segredo',
     titulo: 'Mensagem secreta',
-    icone: '🔐',
     cor: '#8e4ec6',
     ativa: false,
     objetivo: 'Trocar símbolos por letras para esconder e revelar mensagens: uma introdução à criptografia.',
@@ -41,7 +37,6 @@ export const ATIVIDADES: Atividade[] = [
   {
     id: 'padrao',
     titulo: 'Complete o padrão',
-    icone: '🧩',
     cor: '#f76b15',
     ativa: false,
     objetivo: 'Reconhecer e continuar padrões de cores, formas e sons: a base para perceber repetições (laços) em programas.',
@@ -49,7 +44,6 @@ export const ATIVIDADES: Atividade[] = [
   {
     id: 'lampada',
     titulo: 'Acenda a lâmpada',
-    icone: '💡',
     cor: '#ffc53d',
     ativa: false,
     objetivo: 'Fechar um circuito com pilha, fios e lâmpada: a energia precisa de um caminho completo.',
@@ -57,7 +51,6 @@ export const ATIVIDADES: Atividade[] = [
   {
     id: 'ensinar',
     titulo: 'Ensine o robô',
-    icone: '🧠',
     cor: '#30a46c',
     ativa: false,
     objetivo: 'Separar exemplos em grupos e ver o robô aprender (e errar) com eles: a ideia por trás da IA.',

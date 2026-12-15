@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks'
+import { MarcasJeito, Nenhum } from '../art/icones'
 import { registrar } from '../analytics'
 import { guardarRobo, robo as avatar, temRoboProprio } from './avatar'
 import { CATEGORIAS, JEITOS, OPCOES, PALETA, SEM_ACESSORIO, type Categoria, type Robo } from './model'
@@ -13,7 +14,6 @@ import { TopBar } from '../ui/TopBar'
 
 type Passo = Categoria | 'jeito' | 'pronto'
 const PASSOS: Passo[] = [...CATEGORIAS, 'jeito', 'pronto']
-const ICONE_JEITO = ['🦘', '🌀', '🎶', '🚀']
 
 export function Montar() {
   const [rascunho, setRascunho] = useState<Robo>(() => structuredClone(avatar.value))
@@ -118,7 +118,7 @@ export function Montar() {
                     <Robot robo={previa} rotulo="" />
                     {nenhum && (
                       <span class="nenhum" aria-hidden="true">
-                        🚫
+                        <Nenhum />
                       </span>
                     )}
                   </button>
@@ -155,7 +155,10 @@ export function Montar() {
                 aria-pressed={rascunho.jeito === n}
                 onClick={() => comemorar(mudar((r) => (r.jeito = n)))}
               >
-                <span aria-hidden="true">{ICONE_JEITO[n]}</span>
+                <span class="jeito-icone" aria-hidden="true">
+                  <Robot robo={rascunho} rotulo="" class={`pose-${n}`} />
+                  <MarcasJeito n={n} />
+                </span>
               </button>
             ))}
           </div>

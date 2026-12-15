@@ -1,3 +1,4 @@
+import { IconeAtividade } from '../art/icones'
 import { ATIVIDADES } from '../activities/registry'
 import { BLOCOS } from '../activities/caca-estrelas/fases'
 import { TopBar } from '../ui/TopBar'
@@ -42,7 +43,10 @@ function Conteudo() {
       {ATIVIDADES.map((a) => (
         <section key={a.id}>
           <h3>
-            <span aria-hidden="true">{a.icone}</span> {a.titulo}
+            <span class="icone-titulo" aria-hidden="true">
+              <IconeAtividade id={a.id} />
+            </span>{}
+            {a.titulo}
             {!a.ativa && ' (em breve)'}
           </h3>
           <p>{a.objetivo}</p>

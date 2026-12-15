@@ -1,4 +1,4 @@
-import { PECAS } from '../art/robot/parts'
+import { EstrelasTontas, PECAS, RostoTonto } from '../art/robot/parts'
 import { corDe, type Robo } from './model'
 
 interface Props {
@@ -7,11 +7,13 @@ interface Props {
   danca?: number | null
   class?: string
   rotulo?: string
+  /** Logo depois de bater numa parede: rosto tonto e estrelinhas. */
+  tonto?: boolean
 }
 
 /** Desenha o robô compondo as peças. Ordem de pintura: acessório (atrás), pernas/rodas, braços,
  *  corpo, cabeça, olhos, acessório (frente). */
-export function Robot({ robo, danca = null, class: classe = '', rotulo = 'Robô' }: Props) {
+export function Robot({ robo, danca = null, class: classe = '', rotulo = 'Robô', tonto = false }: Props) {
   const Loco = PECAS.locomocao[robo.pecas.locomocao]
   const Braco = PECAS.bracos[robo.pecas.bracos]
   const Corpo = PECAS.corpo[robo.pecas.corpo]
@@ -35,8 +37,9 @@ export function Robot({ robo, danca = null, class: classe = '', rotulo = 'Robô'
         <Braco cor={corDe(robo, 'bracos')} />
         <Corpo cor={corDe(robo, 'corpo')} />
         <Cabeca cor={corDe(robo, 'cabeca')} />
-        <Olhos cor={corDe(robo, 'olhos')} />
+        {tonto ? <RostoTonto /> : <Olhos cor={corDe(robo, 'olhos')} />}
         <Acessorio cor={corAcessorio} camada="frente" />
+        {tonto && <EstrelasTontas />}
       </g>
     </svg>
   )

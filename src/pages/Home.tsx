@@ -1,3 +1,4 @@
+import { IconeAtividade } from '../art/icones'
 import { useEffect, useState } from 'preact/hooks'
 import { ATIVIDADES } from '../activities/registry'
 import { robo } from '../robot/avatar'
@@ -45,12 +46,16 @@ export function Home() {
             <li key={a.id}>
               {a.ativa ? (
                 <a class="card" href={`/${a.id}`} style={{ '--cor': a.cor }}>
-                  <span class="card-icone" aria-hidden="true">{a.icone}</span>
+                  <span class="card-icone" aria-hidden="true">
+                    <IconeAtividade id={a.id} />
+                  </span>
                   <span class="card-titulo">{a.titulo}</span>
                 </a>
               ) : (
                 <div class="card em-breve" style={{ '--cor': a.cor }} aria-disabled="true">
-                  <span class="card-icone" aria-hidden="true">{a.icone}</span>
+                  <span class="card-icone" aria-hidden="true">
+                    <IconeAtividade id={a.id} />
+                  </span>
                   <span class="card-titulo">{a.titulo}</span>
                   <span class="selo">{t.emBreve}</span>
                 </div>
