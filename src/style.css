@@ -128,7 +128,7 @@ a { color: inherit; }
 .passo { width: 44px; height: 44px; border-radius: 50%; font-size: 22px; background: var(--papel); border: 3px solid var(--linha); }
 .passo.atual { border-color: var(--destaque); background: #e3f2ff; transform: scale(1.12); }
 /* Tudo da montagem cabe num celular em pé sem rolar: o robô encolhe com a altura da tela. */
-.montar { gap: 10px; padding-top: 0; }
+.montar { gap: 10px; padding-top: 6px; }
 .palco-linha { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
 .palco { width: clamp(96px, 15dvh, 190px); aspect-ratio: 5 / 6; padding: 0; border: 0; background: none; }
 .opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 320px; }
