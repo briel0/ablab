@@ -48,7 +48,8 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 | 12 | Domínio | Subdomínio grátis da Vercel (`ablabkids.vercel.app`) por enquanto |
 | 13 | v1 | Só a atividade do robô + estrutura; as outras como "em breve" |
 | 14 | Visual do robô | 2D vetorial (SVG), tabuleiro visto de cima, setas absolutas |
-| 15 | Montagem | 5 etapas × 4 opções, paleta fixa de 8 cores, 1 cor por peça, "jeito" (som + dança); editar qualquer etapa depois |
+| 15 | Montagem | Etapas por peça, paleta fixa de 8 cores, 1 cor por peça, "jeito" (som + dança); editar qualquer etapa depois |
+| 28 | Peças temáticas | 6 etapas (cabeça, olhos, corpo, braços, locomoção, **acessório**) com até **6 opções** em grade 3×2 (4 básicas + 2 temáticas; acessório = "nenhum" + 5). Temas lembram **estilos e gêneros** (blocos/pixel, monstrinho, espaço, dinossauro, ninja), **nunca** personagens ou símbolos de marcas (Minecraft, Roblox, Pokémon...). O limite de 6 é hipótese a observar em aula; robôs salvos antes do acessório continuam válidos |
 | 16 | Setas | 5 blocos × 3 fases: toque imediato (hipótese nossa), planejar + ▶, obstáculos, conserte o programa, repetição. Ordem do Code.org Course A |
 | 17 | Tema | Claro e colorido; editor continua escuro; compartilham logo, `#3da5ff` e o robô. A cor nunca é a única pista |
 | 18–19 | Arte | GPT/outros geradores (o Gabriel roda, Claude escreve os prompts) fazem ilustrações e arte conceitual; as peças do robô são redesenhadas em SVG no formato de `parts.tsx` |

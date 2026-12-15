@@ -9,13 +9,16 @@ interface Props {
   rotulo?: string
 }
 
-/** Desenha o robô compondo as peças. Ordem de pintura: pernas/rodas, braços, corpo, cabeça, olhos. */
+/** Desenha o robô compondo as peças. Ordem de pintura: acessório (atrás), pernas/rodas, braços,
+ *  corpo, cabeça, olhos, acessório (frente). */
 export function Robot({ robo, danca = null, class: classe = '', rotulo = 'Robô' }: Props) {
   const Loco = PECAS.locomocao[robo.pecas.locomocao]
   const Braco = PECAS.bracos[robo.pecas.bracos]
   const Corpo = PECAS.corpo[robo.pecas.corpo]
   const Cabeca = PECAS.cabeca[robo.pecas.cabeca]
   const Olhos = PECAS.olhos[robo.pecas.olhos]
+  const Acessorio = PECAS.acessorio[robo.pecas.acessorio]
+  const corAcessorio = corDe(robo, 'acessorio')
   return (
     <svg
       viewBox="0 0 200 240"
@@ -24,6 +27,7 @@ export function Robot({ robo, danca = null, class: classe = '', rotulo = 'Robô'
       class={`robo ${danca !== null ? `danca-${danca}` : ''} ${classe}`}
     >
       <g class="robo-corpo">
+        <Acessorio cor={corAcessorio} camada="atras" />
         <Loco cor={corDe(robo, 'locomocao')} />
         <g transform="translate(200 0) scale(-1 1)">
           <Braco cor={corDe(robo, 'bracos')} />
@@ -32,6 +36,7 @@ export function Robot({ robo, danca = null, class: classe = '', rotulo = 'Robô'
         <Corpo cor={corDe(robo, 'corpo')} />
         <Cabeca cor={corDe(robo, 'cabeca')} />
         <Olhos cor={corDe(robo, 'olhos')} />
+        <Acessorio cor={corAcessorio} camada="frente" />
       </g>
     </svg>
   )

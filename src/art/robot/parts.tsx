@@ -12,10 +12,16 @@ import type { Categoria } from '../../robot/model'
 // - bracos:    desenha só o braço DIREITO a partir do ombro (148, 118), até x 190;
 //              o esquerdo é o espelho automático em torno de x = 100.
 // - locomocao: entre y 180 e 238.
+// - acessorio: o índice 0 é "nenhum". Cada acessório é desenhado em duas camadas, pedidas pela
+//   prop `camada`: 'atras' (antes de tudo, ex.: espinhos, orelhas) e 'frente' (por último, ex.: chapéu).
+//   Na frente, só por cima da cabeça (y < 48) ou da testa; tem que servir em qualquer cabeça.
 // - Cor da peça = prop `cor` (preenchimento principal). Contorno sempre TINTA, 4 px.
+// - Peças temáticas lembram ESTILOS e gêneros (blocos, monstrinho, espaço, dinossauro),
+//   nunca personagens ou símbolos de marcas (Creeper, Pokébola, Pikachu...).
 
 export interface PecaProps {
   cor: string
+  camada?: 'atras' | 'frente'
 }
 
 export const TINTA = '#2b2d42'
@@ -58,6 +64,29 @@ const cabecas: ComponentType<PecaProps>[] = [
       <path d="M86 92 q14 6 28 0" fill="none" />
     </g>
   ),
+  // 4 (tema blocos): cabeça cúbica pixelada
+  ({ cor }) => (
+    <g {...traco}>
+      <rect x="54" y="22" width="92" height="78" rx="3" fill={cor} />
+      <g stroke="none" fill={TINTA} fill-opacity="0.14">
+        <rect x="56" y="24" width="16" height="16" />
+        <rect x="104" y="24" width="16" height="16" />
+        <rect x="128" y="40" width="16" height="16" />
+        <rect x="56" y="80" width="16" height="18" />
+        <rect x="112" y="80" width="16" height="18" />
+      </g>
+      <rect x="54" y="22" width="92" height="78" rx="3" fill="none" />
+      <path d="M88 90 h24" fill="none" />
+    </g>
+  ),
+  // 5 (tema espaço): capacete de astronauta
+  ({ cor }) => (
+    <g {...traco}>
+      <rect x="62" y="84" width="76" height="18" rx="8" fill={cor} />
+      <circle cx="100" cy="58" r="44" fill="#dff3ff" />
+      <path d="M72 38 a36 36 0 0 1 22 -14" fill="none" stroke="#fff" stroke-width="7" />
+    </g>
+  ),
 ]
 
 const olhos: ComponentType<PecaProps>[] = [
@@ -96,6 +125,28 @@ const olhos: ComponentType<PecaProps>[] = [
       <path d="M73 57 h6 M115 57 h6" stroke="#fff" stroke-width="3" />
     </g>
   ),
+  // 4 (tema blocos): olhos de pixel
+  ({ cor }) => (
+    <g {...traco} stroke-linejoin="miter">
+      <rect x="70" y="52" width="20" height="20" fill="#fff" />
+      <rect x="110" y="52" width="20" height="20" fill="#fff" />
+      <rect x="80" y="58" width="10" height="10" fill={cor} stroke="none" />
+      <rect x="120" y="58" width="10" height="10" fill={cor} stroke="none" />
+    </g>
+  ),
+  // 5 (tema monstrinho): olhões brilhantes
+  ({ cor }) => (
+    <g {...traco}>
+      <ellipse cx="80" cy="62" rx="15" ry="17" fill="#fff" />
+      <ellipse cx="120" cy="62" rx="15" ry="17" fill="#fff" />
+      <circle cx="81" cy="64" r="10" fill={cor} />
+      <circle cx="121" cy="64" r="10" fill={cor} />
+      <circle cx="85" cy="59" r="4" fill="#fff" stroke="none" />
+      <circle cx="125" cy="59" r="4" fill="#fff" stroke="none" />
+      <circle cx="78" cy="68" r="2" fill="#fff" stroke="none" />
+      <circle cx="118" cy="68" r="2" fill="#fff" stroke="none" />
+    </g>
+  ),
 ]
 
 const corpos: ComponentType<PecaProps>[] = [
@@ -130,6 +181,31 @@ const corpos: ComponentType<PecaProps>[] = [
       <path d="M100 160 C78 146 82 126 94 128 C98 129 100 133 100 135 C100 133 102 129 106 128 C118 126 122 146 100 160 Z" fill="#e5484d" />
     </g>
   ),
+  // 4 (tema blocos): corpo de bloco
+  ({ cor }) => (
+    <g {...traco}>
+      <rect x="54" y="98" width="92" height="86" rx="3" fill={cor} />
+      <g stroke="none" fill={TINTA} fill-opacity="0.14">
+        <rect x="56" y="100" width="18" height="18" />
+        <rect x="92" y="118" width="18" height="18" />
+        <rect x="126" y="100" width="18" height="18" />
+        <rect x="74" y="154" width="18" height="18" />
+        <rect x="126" y="148" width="18" height="18" />
+      </g>
+      <rect x="54" y="98" width="92" height="86" rx="3" fill="none" />
+    </g>
+  ),
+  // 5 (tema espaço): mochila a jato
+  ({ cor }) => (
+    <g {...traco}>
+      <rect x="38" y="106" width="20" height="58" rx="8" fill="#c9ccd6" />
+      <rect x="142" y="106" width="20" height="58" rx="8" fill="#c9ccd6" />
+      <path d="M42 166 l6 14 l6 -14 M146 166 l6 14 l6 -14" fill="#ffc53d" />
+      <rect x="52" y="98" width="96" height="86" rx="20" fill={cor} />
+      <circle cx="100" cy="138" r="16" fill="#dff3ff" />
+      <circle cx="100" cy="138" r="6" fill="#3da5ff" stroke="none" />
+    </g>
+  ),
 ]
 
 const bracos: ComponentType<PecaProps>[] = [
@@ -162,6 +238,21 @@ const bracos: ComponentType<PecaProps>[] = [
       <rect x="142" y="110" width="30" height="14" rx="7" fill={cor} />
       <rect x="164" y="78" width="14" height="44" rx="7" fill={cor} />
       <circle cx="171" cy="72" r="10" fill="#fff" />
+    </g>
+  ),
+  // 4 (tema dinossauro): bracinho com garras
+  ({ cor }) => (
+    <g {...traco}>
+      <rect x="140" y="112" width="30" height="16" rx="8" fill={cor} />
+      <path d="M168 114 l14 -4 M170 120 l16 0 M168 126 l14 4" fill="none" stroke-width="5" />
+    </g>
+  ),
+  // 5 (tema espaço): braço-foguete
+  ({ cor }) => (
+    <g {...traco}>
+      <rect x="140" y="112" width="22" height="12" rx="6" fill="#c9ccd6" />
+      <path d="M160 108 H180 L192 118 L180 128 H160 Z" fill={cor} />
+      <path d="M160 112 l-8 6 l8 6" fill="#ffc53d" />
     </g>
   ),
 ]
@@ -203,6 +294,72 @@ const locomocoes: ComponentType<PecaProps>[] = [
       <circle cx="100" cy="212" r="11" fill={cor} />
     </g>
   ),
+  // 4 (tema blocos): pés de bloco
+  ({ cor }) => (
+    <g {...traco} stroke-linejoin="miter">
+      <rect x="68" y="182" width="24" height="34" fill="#c9ccd6" />
+      <rect x="108" y="182" width="24" height="34" fill="#c9ccd6" />
+      <rect x="62" y="214" width="34" height="20" fill={cor} />
+      <rect x="104" y="214" width="34" height="20" fill={cor} />
+    </g>
+  ),
+  // 5 (tema espaço): foguete
+  ({ cor }) => (
+    <g {...traco}>
+      <path d="M86 210 Q100 240 114 210 Z" fill="#ffc53d" />
+      <path d="M94 212 Q100 228 106 212 Z" fill="#f76b15" stroke="none" />
+      <path d="M70 182 H130 L118 212 H82 Z" fill={cor} />
+    </g>
+  ),
+]
+
+// Acessórios: 0 = nenhum. Cada um decide o que desenha em cada camada.
+const acessorios: ComponentType<PecaProps>[] = [
+  // 0: nenhum
+  () => null,
+  // 1 (tema fantasia): chifre na testa
+  ({ cor, camada }) =>
+    camada !== 'frente' ? null : (
+      <g {...traco}>
+        <path d="M90 36 L100 0 L110 36 Z" fill={cor} />
+        <path d="M93 26 L106 22 M95 16 L104 13" fill="none" stroke-width="3" />
+      </g>
+    ),
+  // 2 (tema monstrinho): orelhas pontudas
+  ({ cor, camada }) =>
+    camada !== 'atras' ? null : (
+      <g {...traco}>
+        <path d="M66 44 L40 0 L90 28 Z" fill={cor} />
+        <path d="M134 44 L160 0 L110 28 Z" fill={cor} />
+        <path d="M48 12 L40 0 L58 10 Z M152 12 L160 0 L142 10 Z" fill={TINTA} />
+      </g>
+    ),
+  // 3 (tema aventura): chapéu de explorador
+  ({ cor, camada }) =>
+    camada !== 'frente' ? null : (
+      <g {...traco}>
+        <ellipse cx="100" cy="30" rx="60" ry="10" fill={cor} />
+        <path d="M70 30 Q72 2 100 2 Q128 2 130 30 Z" fill={cor} />
+        <path d="M71 22 Q100 28 129 22" fill="none" stroke-width="6" />
+      </g>
+    ),
+  // 4 (tema dinossauro): espinhos nas costas
+  ({ cor, camada }) =>
+    camada !== 'atras' ? null : (
+      <g {...traco}>
+        <path d="M56 110 L30 116 L54 128 L28 140 L54 150 L30 164 L56 170 Z" fill={cor} />
+        <path d="M144 110 L170 116 L146 128 L172 140 L146 150 L170 164 L144 170 Z" fill={cor} />
+        <path d="M80 26 L86 4 L96 24 L104 2 L112 24 L120 6 L124 28 Z" fill={cor} />
+      </g>
+    ),
+  // 5 (tema ninja): faixa na testa
+  ({ cor, camada }) =>
+    camada !== 'frente' ? null : (
+      <g {...traco}>
+        <path d="M136 40 L166 30 L160 44 L168 56 L134 50 Z" fill={cor} />
+        <rect x="62" y="34" width="76" height="14" rx="4" fill={cor} />
+      </g>
+    ),
 ]
 
 export const PECAS: Record<Categoria, ComponentType<PecaProps>[]> = {
@@ -211,4 +368,5 @@ export const PECAS: Record<Categoria, ComponentType<PecaProps>[]> = {
   corpo: corpos,
   bracos,
   locomocao: locomocoes,
+  acessorio: acessorios,
 }
