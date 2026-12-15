@@ -43,8 +43,8 @@ export interface Robo {
 }
 
 export const ROBO_PADRAO: Robo = {
-  pecas: { cabeca: 0, olhos: 0, corpo: 0, bracos: 0, locomocao: 0, acessorio: SEM_ACESSORIO },
-  cores: { cabeca: 4, olhos: 2, corpo: 1, bracos: 3, locomocao: 6, acessorio: 7 },
+  pecas: { cabeca: 0, olhos: 0, corpo: 0, bracos: 0, locomocao: 1, acessorio: SEM_ACESSORIO },
+  cores: { cabeca: 2, olhos: 5, corpo: 1, bracos: 3, locomocao: 6, acessorio: 7 },
   jeito: 0,
 }
 

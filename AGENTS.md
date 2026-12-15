@@ -60,6 +60,7 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 | 36 | Pais e professores | O link se chama **"Para pais e professores"** e a área **não tem porta** (a continha saiu): só tem texto. **Regra:** se ganhar link externo, compra ou configuração que estrague algo, volta a ter porta para adultos |
 | 37 | Montagem no celular | As etapas viram uma **barrinha de segmentos dentro da barra do topo** (compacta), e o **robô fica grudado logo abaixo** dela: sempre inteiro na tela; nas telas pequenas só as opções e as cores rolam |
 | 38 | Robô na tela inicial | O robô (com o lápis) **gruda abaixo da barra do topo** e fica sempre inteiro enquanto os cards rolam; o tamanho acompanha a altura da tela |
+| 39 | Estilo do robô | **Meio a meio** (rodada 1 do GPT): cabeça quadrada de cantos bem arredondados com rosto de tela, olhos grandes e boca, antena de bolinha, orelhas laterais, corpo com estrela no peito, braços de garra, esteira. Contorno grosso `#2b2d42`, flat. Referência em `arte/1-estilo/` (fora do git) |
 | 16 | Setas | 5 blocos × 3 fases: toque imediato (hipótese nossa), planejar + ▶, obstáculos, conserte o programa, repetição. Ordem do Code.org Course A |
 | 17 | Tema | Claro e colorido; editor continua escuro; compartilham logo, `#3da5ff` e o robô. A cor nunca é a única pista |
 | 18–19 | Arte | GPT/outros geradores (o Gabriel roda, Claude escreve os prompts) fazem ilustrações e arte conceitual; as peças do robô são redesenhadas em SVG no formato de `parts.tsx` |
@@ -76,7 +77,9 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 - [x] Blocos 2–5 (fases 4–15): fila de programa com ▶ e ⌫, paredes, consertar (toca no passo e troca), repetir (toca no passo: ×1→×5) (15/12/2026)
 - [ ] Tabuleiro genérico para os cards de setas (Q31): itens, chave e porta, gelo, portais...
 - [x] Prompts de arte em `docs/arte-prompts.md` (15/12/2026)
-- [ ] Rodar os prompts (Gabriel) e redesenhar ícones e peças em SVG a partir do estilo escolhido
+- [x] Arte de referência gerada pelo Codex (estilo, poses, ícones, peças) em `arte/` (15/12/2026)
+- [x] Peças do robô redesenhadas no estilo meio a meio (15/12/2026)
+- [ ] Ícones SVG (cards, blocos, jeitos, "nenhum") a partir de `arte/2-icones/`; robô tonto ao bater (pose 4)
 - [ ] Provedor dos eventos anônimos: comparar custo (GoatCounter grátis é só não comercial; Vercel custom events no Hobby é limitado)
 - [ ] `/editor`: rewrite deste projeto para o `ablab-editor`, com `base: '/editor/'` no Vite de lá e redirecionamento de `ablab-eight.vercel.app`
 - [ ] Ícones dos passos e cards são emoji provisórios (variam por aparelho); trocar pela arte
