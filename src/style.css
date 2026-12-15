@@ -21,6 +21,10 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; background: var(--fundo); }
 body { overscroll-behavior-y: none; }
+/* Criança segura o dedo e o navegador seleciona texto e abre a barrinha de traduzir/pesquisar.
+   Desligado no site todo, menos no texto para pais e professores. */
+body { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.texto { user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: inherit; }
