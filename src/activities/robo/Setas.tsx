@@ -1,10 +1,18 @@
+import { useEffect } from 'preact/hooks'
+import { t } from '../../strings'
 import type { Direcao } from './jogo'
 
 // Botões de seta em "T invertido": compacto, cabe embaixo do tabuleiro no celular em pé.
+// Nas fases de programa, ganham uma quarta coluna com ▶ (rodar) e ⌫ (apagar).
 // Desenho próprio em SVG (emoji de seta muda de aparelho para aparelho).
 
 const GIRO: Record<Direcao, number> = { cima: 0, direita: 90, baixo: 180, esquerda: 270 }
-const NOME: Record<Direcao, string> = { cima: 'Para cima', baixo: 'Para baixo', esquerda: 'Para a esquerda', direita: 'Para a direita' }
+export const NOME_DIRECAO: Record<Direcao, string> = {
+  cima: 'Para cima',
+  baixo: 'Para baixo',
+  esquerda: 'Para a esquerda',
+  direita: 'Para a direita',
+}
 const ORDEM: Direcao[] = ['cima', 'esquerda', 'baixo', 'direita']
 
 export function Seta({ dir }: { dir: Direcao }) {
@@ -15,31 +23,107 @@ export function Seta({ dir }: { dir: Direcao }) {
   )
 }
 
-export function Setas({ onSeta, dica }: { onSeta: (d: Direcao) => void; dica: Direcao | null }) {
+export type DicaBotao = Direcao | 'rodar' | 'apagar' | null
+
+interface Props {
+  onSeta: (d: Direcao) => void
+  dica: DicaBotao
+  desativado?: boolean
+  /** Fases de programa: botões extras. */
+  onRodar?: () => void
+  onApagar?: () => void
+  podeRodar?: boolean
+  podeApagar?: boolean
+}
+
+/** Botão que responde no pointerdown (o click espera o dedo subir) e também no teclado. */
+function Botao(props: { class: string; label: string; disabled?: boolean; onAcao: () => void; children: preact.ComponentChildren }) {
   return (
-    <div class="setas">
+    <button
+      type="button"
+      class={props.class}
+      aria-label={props.label}
+      disabled={props.disabled}
+      onPointerDown={(e) => {
+        e.preventDefault()
+        props.onAcao()
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          e.stopPropagation()
+          props.onAcao()
+        }
+      }}
+    >
+      {props.children}
+    </button>
+  )
+}
+
+export function Setas({ onSeta, dica, desativado, onRodar, onApagar, podeRodar, podeApagar }: Props) {
+  const comExtras = Boolean(onRodar)
+  return (
+    <div class={`setas ${comExtras ? 'com-extras' : ''}`}>
       {ORDEM.map((d) => (
-        <button
+        <Botao
           key={d}
-          type="button"
           class={`seta seta-${d} ${dica === d ? 'dica' : ''}`}
-          aria-label={NOME[d]}
-          onPointerDown={(e) => {
-            // pointerdown responde na hora (o click espera o dedo subir)
-            e.preventDefault()
-            onSeta(d)
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault()
-              e.stopPropagation()
-              onSeta(d)
-            }
-          }}
+          label={NOME_DIRECAO[d]}
+          disabled={desativado}
+          onAcao={() => onSeta(d)}
         >
           <Seta dir={d} />
-        </button>
+        </Botao>
       ))}
+      {onRodar && (
+        <Botao
+          class={`seta seta-rodar ${dica === 'rodar' ? 'dica' : ''}`}
+          label={t.robo.rodar}
+          disabled={desativado || !podeRodar}
+          onAcao={onRodar}
+        >
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M30 16 L86 50 L30 84 Z" fill="currentColor" />
+          </svg>
+        </Botao>
+      )}
+      {onApagar && (
+        <Botao
+          class={`seta seta-apagar ${dica === 'apagar' ? 'dica' : ''}`}
+          label={t.robo.apagar}
+          disabled={desativado || !podeApagar}
+          onAcao={onApagar}
+        >
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M36 22 H88 V78 H36 L10 50 Z" fill="currentColor" />
+            <path d="M50 38 L72 62 M72 38 L50 62" stroke="var(--apagar-fundo)" stroke-width="9" stroke-linecap="round" />
+          </svg>
+        </Botao>
+      )}
     </div>
   )
+}
+
+/** Setas do teclado: o professor pode demonstrar no PC compartilhando a tela. */
+export function useTeclado(onSeta: (d: Direcao) => void, extras?: { rodar?: () => void; apagar?: () => void }) {
+  useEffect(() => {
+    const teclas: Record<string, Direcao> = { ArrowUp: 'cima', ArrowDown: 'baixo', ArrowLeft: 'esquerda', ArrowRight: 'direita' }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement) return
+      const dir = teclas[e.key]
+      if (dir) {
+        e.preventDefault()
+        onSeta(dir)
+      } else if (e.key === 'Backspace' && extras?.apagar) {
+        e.preventDefault()
+        extras.apagar()
+      } else if ((e.key === 'Enter' || e.key === ' ') && extras?.rodar && !(e.target instanceof HTMLButtonElement)) {
+        e.preventDefault()
+        extras.rodar()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
 }

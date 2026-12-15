@@ -25,7 +25,8 @@ src/strings.ts              TODOS os textos (pt-BR)
 src/robot/                  modelo do robô, avatar salvo, componente <Robot>
 src/art/robot/parts.tsx     desenho das peças + o FORMATO DE PEÇA (contrato de encaixe)
 src/activities/registry.ts  catálogo (ativas e "em breve") + objetivos para adultos
-src/activities/robo/        atividade do robô, carregada sob demanda (montagem e fases)
+src/activities/robo/        atividade do robô, carregada sob demanda: Montar, FaseImediata (bloco 1),
+                            FasePrograma (blocos 2–5), Tabuleiro, Setas, jogo.ts (lógica pura), mapas.ts (as 15 fases)
 src/pages/                  início e área para adultos
 ```
 
@@ -67,7 +68,8 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 ## Backlog
 
 - [x] Bloco 1 (fases 1–3, toque imediato): tabuleiro, setas, dica pulsante, batida, vitória (15/12/2026)
-- [ ] Blocos 2–5 (fases 4–15): planejar + ▶, obstáculos, conserte o programa, repetição
+- [x] Blocos 2–5 (fases 4–15): fila de programa com ▶ e ⌫, paredes, consertar (toca no passo e troca), repetir (toca no passo: ×1→×5) (15/12/2026)
+- [ ] Tabuleiro genérico para os cards de setas (Q31): itens, chave e porta, gelo, portais...
 - [ ] Prompts de arte conceitual (paleta, formato de peça) e redesenho das peças em SVG
 - [ ] Provedor dos eventos anônimos: comparar custo (GoatCounter grátis é só não comercial; Vercel custom events no Hobby é limitado)
 - [ ] `/editor`: rewrite deste projeto para o `ablab-editor`, com `base: '/editor/'` no Vite de lá e redirecionamento de `ablab-eight.vercel.app`

@@ -236,3 +236,46 @@ a { color: inherit; }
 }
 .vitoria { transition: opacity 0.3s; }
 .vitoria.esperando { opacity: 0.35; pointer-events: none; }
+
+/* Fases de programa: fila de passos + ▶ e ⌫ ao lado das setas. */
+:root { --rodar: #30a46c; --rodar-escuro: #1f7a4f; --apagar-fundo: #e5484d; --apagar-escuro: #b3363a; }
+.fase-pagina:has(.fila) .tabuleiro { width: min(100%, 400px, calc(100dvh - 430px)); min-width: 200px; }
+.setas.com-extras {
+  grid-template-columns: repeat(4, 68px); grid-template-rows: repeat(2, 68px);
+  grid-template-areas: '. cima . rodar' 'esquerda baixo direita apagar';
+}
+.seta-rodar { grid-area: rodar; background: var(--rodar); box-shadow: 0 6px 0 var(--rodar-escuro); }
+.seta-rodar:active { box-shadow: 0 2px 0 var(--rodar-escuro); }
+.seta-apagar { grid-area: apagar; color: white; background: var(--apagar-fundo); box-shadow: 0 6px 0 var(--apagar-escuro); }
+.seta-apagar:active { box-shadow: 0 2px 0 var(--apagar-escuro); }
+.seta:disabled { opacity: 0.35; box-shadow: none; transform: none; animation: none; }
+
+.fila {
+  list-style: none; margin: 0; padding: 8px; width: 100%; max-width: 400px; min-height: 64px;
+  display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+  background: var(--papel); border: 3px solid var(--linha); border-radius: 18px;
+}
+.fila.balanca { animation: bonk 0.35s ease-in-out; }
+.fila.errou { border-color: #f3b8b0; background: #fff1ef; }
+.vaga span { display: block; width: 44px; height: 44px; border: 3px dashed var(--linha); border-radius: 12px; }
+.passo-fila {
+  position: relative; width: 44px; height: 44px; padding: 7px;
+  display: grid; place-items: center;
+  color: white; background: var(--destaque); border: 0; border-radius: 12px;
+  box-shadow: 0 3px 0 var(--destaque-escuro);
+}
+.passo-fila:disabled { opacity: 1; cursor: default; }
+.passo-fila svg { width: 100%; height: 100%; }
+.passo-fila.atual { background: #ffc53d; color: var(--tinta); box-shadow: 0 3px 0 #c99a1e; transform: scale(1.12); }
+.passo-fila.selecionado { outline: 4px solid var(--tinta); outline-offset: 2px; }
+.passo-fila.dica { animation: dica 1s ease-in-out infinite; }
+.vezes {
+  position: absolute; right: -8px; bottom: -8px;
+  min-width: 26px; padding: 0 4px; border-radius: 99px;
+  font-size: 15px; font-weight: 700; line-height: 22px;
+  color: white; background: var(--tinta); border: 2px solid var(--papel);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fila.balanca, .passo-fila.dica { animation: none; }
+  .passo-fila.dica { outline: 4px solid rgb(61 165 255 / 0.6); }
+}

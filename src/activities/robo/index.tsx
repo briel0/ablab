@@ -5,7 +5,8 @@ import { t } from '../../strings'
 import { TopBar } from '../../ui/TopBar'
 import { BLOCOS, TOTAL_FASES } from './fases'
 import { FaseImediata } from './FaseImediata'
-import { MAPAS } from './mapas'
+import { FasePrograma } from './FasePrograma'
+import { FASES } from './mapas'
 import { Montar } from './Montar'
 
 // Carregada sob demanda (Q7): nada disto entra no pacote da tela inicial.
@@ -73,12 +74,12 @@ function Fase({ n }: { n: number }) {
       </>
     )
   }
-  const mapa = MAPAS[n]
-  if (mapa) {
+  const def = FASES[n]
+  if (def) {
     return (
       <>
         <TopBar voltar="/robo" />
-        <FaseImediata key={n} n={n} mapa={mapa} />
+        {def.modo === 'imediato' ? <FaseImediata key={n} n={n} mapa={def.mapa} /> : <FasePrograma key={n} n={n} def={def} />}
       </>
     )
   }
