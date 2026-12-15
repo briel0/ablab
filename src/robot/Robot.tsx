@@ -1,0 +1,38 @@
+import { PECAS } from '../art/robot/parts'
+import { corDe, type Robo } from './model'
+
+interface Props {
+  robo: Robo
+  /** Dança de comemoração (0–3) enquanto estiver definida. */
+  danca?: number | null
+  class?: string
+  rotulo?: string
+}
+
+/** Desenha o robô compondo as peças. Ordem de pintura: pernas/rodas, braços, corpo, cabeça, olhos. */
+export function Robot({ robo, danca = null, class: classe = '', rotulo = 'Robô' }: Props) {
+  const Loco = PECAS.locomocao[robo.pecas.locomocao]
+  const Braco = PECAS.bracos[robo.pecas.bracos]
+  const Corpo = PECAS.corpo[robo.pecas.corpo]
+  const Cabeca = PECAS.cabeca[robo.pecas.cabeca]
+  const Olhos = PECAS.olhos[robo.pecas.olhos]
+  return (
+    <svg
+      viewBox="0 0 200 240"
+      role="img"
+      aria-label={rotulo}
+      class={`robo ${danca !== null ? `danca-${danca}` : ''} ${classe}`}
+    >
+      <g class="robo-corpo">
+        <Loco cor={corDe(robo, 'locomocao')} />
+        <g transform="translate(200 0) scale(-1 1)">
+          <Braco cor={corDe(robo, 'bracos')} />
+        </g>
+        <Braco cor={corDe(robo, 'bracos')} />
+        <Corpo cor={corDe(robo, 'corpo')} />
+        <Cabeca cor={corDe(robo, 'cabeca')} />
+        <Olhos cor={corDe(robo, 'olhos')} />
+      </g>
+    </svg>
+  )
+}

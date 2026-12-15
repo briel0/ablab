@@ -1,0 +1,69 @@
+# ablab
+
+Site de atividades de tecnologia para crianças de **6 a 8 anos**, raiz da marca AbLab. Usado nas aulas online do Gabriel (Zoom) e sozinho em casa.
+O editor 3D (9 a 12 anos) é outro app, em `../ablab-editor`, e vai morar em `/editor` neste mesmo domínio.
+Vite + Preact + TypeScript (SPA, PWA offline), hospedado na Vercel (projeto `ablabkids`, plano Hobby).
+
+## Comandos
+
+```
+npm run dev      # servidor de desenvolvimento
+npm test         # Vitest: rotas, validação do robô e do progresso
+npm run build    # tsc + build de produção com service worker
+npm run icons    # regera os PNGs do PWA a partir de public/icon.svg
+```
+
+## Layout
+
+```
+src/router.ts               rotas (/, /adulto, /robo, /robo/montar, /robo/:fase) e links internos
+src/storage.ts              localStorage com prefixo ablab:v1:, nunca quebra
+src/settings.ts, sound.ts   som ligado/desligado e efeitos sintetizados (Web Audio)
+src/progress.ts             fases concluídas (só marca, nada trava)
+src/analytics.ts            eventos anônimos (provedor a decidir; hoje só console em dev)
+src/strings.ts              TODOS os textos (pt-BR)
+src/robot/                  modelo do robô, avatar salvo, componente <Robot>
+src/art/robot/parts.tsx     desenho das peças + o FORMATO DE PEÇA (contrato de encaixe)
+src/activities/registry.ts  catálogo (ativas e "em breve") + objetivos para adultos
+src/activities/robo/        atividade do robô, carregada sob demanda (montagem e fases)
+src/pages/                  início e área para adultos
+```
+
+## Decisões (grill de 15/12/2026)
+
+Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se outra parecer melhor, proponha antes.
+
+| # | Tema | Escolha |
+|---|---|---|
+| 1 | Uso | Pensado para a aula **online**, mas toda atividade funciona sozinha em casa |
+| 2 | Conteúdo | O mais amplo possível: pensamento computacional e "como as coisas funcionam" |
+| 3 | Estrutura | Catálogo de atividades independentes, cada uma com fases internas que ficam mais difíceis |
+| 4 | Avatar | Robô padrão; montar o seu é uma atividade; o robô montado aparece no site inteiro |
+| 5 | Dados | Tudo no localStorage, sem conta. Todas as fases sempre abertas, concluídas ganham marca |
+| 6 | Texto | Instrução visual/animada; legenda curta opcional; sem voz na v1. A criança nunca depende de ler |
+| 7 | Stack | Vite + Preact + TS, SPA, atividade carregada sob demanda, PWA offline |
+| 8 | Interação | Varia por atividade e escala com a dificuldade; as primeiras fases são sempre fáceis no motor |
+| 9 | Aula | Link direto por fase (`/robo/4`) colado no chat do Zoom; QR como alternativa |
+| 10–11 | Marca | AbLab é a marca guarda-chuva; editor 3D é app separado em `/editor` (mesmo domínio) |
+| 12 | Domínio | Subdomínio grátis da Vercel (`ablabkids.vercel.app`) por enquanto |
+| 13 | v1 | Só a atividade do robô + estrutura; as outras como "em breve" |
+| 14 | Visual do robô | 2D vetorial (SVG), tabuleiro visto de cima, setas absolutas |
+| 15 | Montagem | 5 etapas × 4 opções, paleta fixa de 8 cores, 1 cor por peça, "jeito" (som + dança); editar qualquer etapa depois |
+| 16 | Setas | 5 blocos × 3 fases: toque imediato (hipótese nossa), planejar + ▶, obstáculos, conserte o programa, repetição. Ordem do Code.org Course A |
+| 17 | Tema | Claro e colorido; editor continua escuro; compartilham logo, `#3da5ff` e o robô. A cor nunca é a única pista |
+| 18–19 | Arte | GPT/outros geradores (o Gabriel roda, Claude escreve os prompts) fazem ilustrações e arte conceitual; as peças do robô são redesenhadas em SVG no formato de `parts.tsx` |
+| 20 | Som | Ligado por padrão, botão 🔇 grande sempre visível, escolha salva |
+| 21 | Medição | Observação em aula + eventos anônimos (concluída/abandonada, tentativas), sem id |
+| 22 | Kiddle | Projeto pessoal; a Kiddle não aparece no site |
+| 23 | Licença | Código MIT; nome, logo, robô e arte com todos os direitos reservados. Sem anúncios |
+| 24 | Adultos | Área mínima (sobre, privacidade, objetivos) atrás de continha por extenso |
+| 25 | Nomes | Este repo é `briel0/ablab`; o editor virou `briel0/ablab-editor` |
+
+## Backlog
+
+- [ ] Tabuleiro e setas: os 5 blocos de fases (hoje `/robo/:fase` é provisório)
+- [ ] Prompts de arte conceitual (paleta, formato de peça) e redesenho das peças em SVG
+- [ ] Provedor dos eventos anônimos: comparar custo (GoatCounter grátis é só não comercial; Vercel custom events no Hobby é limitado)
+- [ ] `/editor`: rewrite deste projeto para o `ablab-editor`, com `base: '/editor/'` no Vite de lá e redirecionamento de `ablab-eight.vercel.app`
+- [ ] Ícones dos passos e cards são emoji provisórios (variam por aparelho); trocar pela arte
+- [ ] Guia por fase na área de adultos, depois de observar as primeiras aulas

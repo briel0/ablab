@@ -1,0 +1,60 @@
+import { somLigado } from './settings'
+
+// Sons sintetizados na hora (Web Audio): nenhum arquivo para baixar, funciona offline.
+
+let ctx: AudioContext | null = null
+
+function audio(): AudioContext | null {
+  if (!somLigado.value) return null
+  if (!ctx) {
+    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+    if (!AC) return null
+    ctx = new AC()
+  }
+  if (ctx.state === 'suspended') void ctx.resume()
+  return ctx
+}
+
+function nota(c: AudioContext, freq: number, inicio: number, dur: number, tipo: OscillatorType = 'sine', vol = 0.18, freqFim?: number) {
+  const t = c.currentTime + inicio
+  const osc = c.createOscillator()
+  const g = c.createGain()
+  osc.type = tipo
+  osc.frequency.setValueAtTime(freq, t)
+  if (freqFim) osc.frequency.exponentialRampToValueAtTime(freqFim, t + dur)
+  g.gain.setValueAtTime(0.0001, t)
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.01)
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur)
+  osc.connect(g).connect(c.destination)
+  osc.start(t)
+  osc.stop(t + dur + 0.02)
+}
+
+export const sfx = {
+  toque() {
+    const c = audio()
+    if (c) nota(c, 660, 0, 0.08, 'triangle', 0.12)
+  },
+  passo() {
+    const c = audio()
+    if (c) nota(c, 440, 0, 0.1, 'square', 0.06)
+  },
+  bonk() {
+    const c = audio()
+    if (c) nota(c, 220, 0, 0.25, 'sawtooth', 0.12, 70)
+  },
+  acerto() {
+    const c = audio()
+    if (!c) return
+    ;[523, 659, 784, 1047].forEach((f, i) => nota(c, f, i * 0.09, 0.18, 'triangle', 0.16))
+  },
+  /** O "jeito" do robô (Q15): cada um tem seu som de comemoração. */
+  jeito(n: number) {
+    const c = audio()
+    if (!c) return
+    if (n === 0) [392, 523, 659, 784].forEach((f, i) => nota(c, f, i * 0.08, 0.16, 'triangle'))
+    else if (n === 1) [880, 440, 880, 660].forEach((f, i) => nota(c, f, i * 0.12, 0.1, 'square', 0.08))
+    else if (n === 2) [0, 1, 2, 3, 4, 5].forEach((i) => nota(c, i % 2 ? 784 : 988, i * 0.06, 0.08, 'sine'))
+    else nota(c, 300, 0, 0.5, 'triangle', 0.18, 1200)
+  },
+}

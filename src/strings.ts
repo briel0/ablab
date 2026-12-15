@@ -1,0 +1,49 @@
+// Todos os textos da interface ficam aqui (pt-BR na v1; centralizado para traduzir depois).
+// Regra (Q6): texto é só legenda. Nenhuma atividade pode depender de a criança ler.
+
+export const t = {
+  marca: 'AbLab',
+  inicio: 'Início',
+  voltar: 'Voltar',
+  somLigar: 'Ligar o som',
+  somDesligar: 'Desligar o som',
+  emBreve: 'Em breve',
+  adultos: 'Para adultos',
+
+  robo: {
+    titulo: 'Robô',
+    legenda: 'Monte seu robô e ensine ele a andar!',
+    montar: 'Montar meu robô',
+    fase: (n: number) => `Fase ${n}`,
+    emConstrucao: 'Esta fase ainda está sendo construída.',
+  },
+
+  montar: {
+    passos: {
+      cabeca: 'Escolha a cabeça',
+      olhos: 'Escolha os olhos',
+      corpo: 'Escolha o corpo',
+      bracos: 'Escolha os braços',
+      locomocao: 'Rodas, esteira ou pernas?',
+      jeito: 'Como ele comemora?',
+      pronto: 'Seu robô está pronto!',
+    },
+    anterior: 'Passo anterior',
+    proximo: 'Próximo passo',
+    opcao: (n: number) => `Opção ${n}`,
+    cor: (nome: string) => `Cor ${nome}`,
+    jeito: (n: number) => `Comemoração ${n}`,
+    brincar: 'Vamos brincar!',
+    irPasso: (n: number) => `Ir para o passo ${n}`,
+  },
+
+  porta: {
+    titulo: 'Área para adultos',
+    pergunta: (a: string, b: string) => `Quanto é ${a} mais ${b}?`,
+    resposta: 'Resposta',
+    entrar: 'Entrar',
+    errado: 'Não foi dessa vez. Tente esta:',
+  },
+}
+
+export const NUMEROS_POR_EXTENSO = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove']

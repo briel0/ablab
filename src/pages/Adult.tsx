@@ -1,0 +1,62 @@
+import { signal } from '@preact/signals'
+import { ATIVIDADES } from '../activities/registry'
+import { BLOCOS } from '../activities/robo/fases'
+import { AdultGate } from '../ui/AdultGate'
+import { TopBar } from '../ui/TopBar'
+
+// Passou pela porta uma vez, fica aberta até fechar a aba.
+const liberado = signal(false)
+
+export function Adult() {
+  return (
+    <>
+      <TopBar voltar="/" />
+      <main class="pagina texto">
+        {liberado.value ? <Conteudo /> : <AdultGate onPassar={() => (liberado.value = true)} />}
+      </main>
+    </>
+  )
+}
+
+function Conteudo() {
+  return (
+    <article>
+      <h1>Para adultos</h1>
+      <p>
+        O <strong>AbLab</strong> reúne atividades de tecnologia para crianças de 6 a 8 anos. Cada atividade se explica
+        com imagens e animações, sem depender de leitura, e tem fases que ficam mais difíceis. Todas as fases ficam
+        abertas: a criança (ou o professor) pode ir direto para qualquer uma.
+      </p>
+
+      <h2>Privacidade</h2>
+      <p>
+        Não há conta, cadastro nem anúncios. O robô montado e as fases concluídas ficam guardados{' '}
+        <strong>só neste aparelho</strong>, no navegador. Para melhorar as atividades, o site pode registrar números
+        anônimos, como "a fase 7 foi concluída em 3 tentativas", sem nada que identifique a criança ou o aparelho.
+      </p>
+
+      <h2>O que cada atividade trabalha</h2>
+      {ATIVIDADES.map((a) => (
+        <section key={a.id}>
+          <h3>
+            <span aria-hidden="true">{a.icone}</span> {a.titulo}
+            {!a.ativa && ' (em breve)'}
+          </h3>
+          <p>{a.objetivo}</p>
+          {a.id === 'robo' && (
+            <ul>
+              {BLOCOS.map((b) => (
+                <li key={b.id}>
+                  <strong>
+                    Fases {b.fases[0]}–{b.fases[b.fases.length - 1]}
+                  </strong>{' '}
+                  ({b.titulo}): {b.conceito}.
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+    </article>
+  )
+}
