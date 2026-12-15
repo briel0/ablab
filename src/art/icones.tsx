@@ -29,10 +29,10 @@ function Icone({ children, classe = '' }: { children: ComponentChildren; classe?
 
 const CacaEstrelas = () => (
   <Icone>
-    <path d="M4 90 l9 5 l-8 6 M20 84 l9 5 l-8 6" fill="none" stroke="#f76b15" stroke-width="6" />
-    <path d={estrela(56, 48, 44, 22)} fill="#ffc53d" />
-    <path d="M44 46 q4 -6 9 0 M60 46 q4 -6 9 0" fill="none" stroke-width="4.5" />
-    <path d="M49 57 Q56 66 63 57 Z" fill="#f38ba0" stroke-width="4" />
+    <path d="M84 10 v10 M79 15 h10 M14 22 v8 M10 26 h8" fill="none" stroke="#f76b15" stroke-width="4" />
+    <path d={estrela(50, 55, 44, 22)} fill="#ffc53d" />
+    <path d="M38 54 q4 -6 8 0 M54 54 q4 -6 8 0" fill="none" stroke-width="4.5" />
+    <path d="M43 63 Q50 71 57 63 Z" fill="#f38ba0" stroke-width="4" />
   </Icone>
 )
 
@@ -114,10 +114,10 @@ export const ICONE_ATIVIDADE: Record<string, ComponentType> = {
 
 const Tocar = () => (
   <Icone>
-    <rect x="10" y="10" width="64" height="44" rx="14" fill="#ffc53d" />
-    <path d="M24 32 H50 M42 22 L54 32 L42 42" fill="none" stroke-width="17" />
-    <path d="M24 32 H50 M42 22 L54 32 L42 42" fill="none" stroke="#f76b15" stroke-width="7" />
-    <path d="M52 92 L46 66 Q44 58 51 57 Q57 56 58 63 L60 72 L60 58 Q60 52 66 52 Q72 52 72 58 L72 64 Q78 62 82 66 L86 80 Q88 92 76 94 Z" fill="#f7d9b5" />
+    <rect x="12" y="10" width="76" height="46" rx="14" fill="#ffc53d" />
+    <path d="M30 33 H62 M50 21 L64 33 L50 45" fill="none" stroke-width="17" />
+    <path d="M30 33 H62 M50 21 L64 33 L50 45" fill="none" stroke="#f76b15" stroke-width="7" />
+    <path d="M44 96 V74 Q44 68 50 68 H52 V52 Q52 46 58 46 Q64 46 64 52 V68 H70 Q80 68 80 78 V86 Q80 96 70 96 Z" fill="#f7d9b5" />
   </Icone>
 )
 
@@ -145,23 +145,22 @@ const Desviar = () => (
 
 const Consertar = () => (
   <Icone>
-    <path d="M18 92 V48 Q18 28 38 28 H64" fill="none" stroke-width="20" />
-    <path d="M18 92 V48 Q18 28 38 28 H64" fill="none" stroke="#ffc53d" stroke-width="10" />
-    <path d="M60 10 L84 28 L60 46 Z" fill="#ffc53d" />
-    <path d="M44 56 L80 92" fill="none" stroke-width="18" />
-    <path d="M44 56 L80 92" fill="none" stroke="#30a46c" stroke-width="8" />
-    <path d="M30 40 a14 14 0 1 0 22 22 l-6 -10 l-8 -2 l-2 -8 Z" fill="#30a46c" />
+    <path d="M14 20 v12 M8 26 h12 M84 70 v10 M79 75 h10" fill="none" stroke="#ffc53d" stroke-width="4" />
+    <g transform="rotate(45 50 50)">
+      <rect x="41" y="36" width="18" height="60" rx="9" fill="#30a46c" />
+      <path d="M42 5.7 V22 H58 V5.7 A20 20 0 1 1 42 5.7 Z" fill="#30a46c" />
+    </g>
   </Icone>
 )
 
 const Repetir = () => (
   <Icone>
-    <path d="M18 46 A32 32 0 0 1 76 30" fill="none" stroke-width="18" />
-    <path d="M18 46 A32 32 0 0 1 76 30" fill="none" stroke="#3da5ff" stroke-width="8" />
-    <path d="M66 16 L88 30 L66 42 Z" fill="#3da5ff" />
-    <path d="M82 54 A32 32 0 0 1 24 70" fill="none" stroke-width="18" />
-    <path d="M82 54 A32 32 0 0 1 24 70" fill="none" stroke="#d6409f" stroke-width="8" />
-    <path d="M34 84 L12 70 L34 58 Z" fill="#d6409f" />
+    <path d="M22 40 A30 30 0 0 1 71 29" fill="none" stroke-width="18" />
+    <path d="M22 40 A30 30 0 0 1 71 29" fill="none" stroke="#3da5ff" stroke-width="8" />
+    <path d="M81 39 L78 22 L64 36 Z" fill="#3da5ff" />
+    <path d="M78 60 A30 30 0 0 1 29 71" fill="none" stroke-width="18" />
+    <path d="M78 60 A30 30 0 0 1 29 71" fill="none" stroke="#d6409f" stroke-width="8" />
+    <path d="M19 61 L22 78 L36 64 Z" fill="#d6409f" />
   </Icone>
 )
 
@@ -236,3 +235,32 @@ export function IconeBloco({ id }: { id: string }) {
   const I = ICONE_BLOCO[id]
   return I ? <I /> : null
 }
+
+// ---------- Barra do topo ----------
+
+export const Casa = () => (
+  <Icone>
+    <path d="M14 48 L50 16 L86 48" fill="none" stroke-width="16" />
+    <path d="M14 48 L50 16 L86 48" fill="none" stroke="#e5484d" stroke-width="6" />
+    <path d="M24 46 V84 Q24 88 28 88 H72 Q76 88 76 84 V46 L50 24 Z" fill="#ffc53d" />
+    <path d="M42 88 V66 Q42 60 50 60 Q58 60 58 66 V88 Z" fill="#3da5ff" />
+  </Icone>
+)
+
+export const Voltar = () => (
+  <Icone>
+    <path d="M80 50 H24 M46 26 L22 50 L46 74" fill="none" stroke-width="18" />
+    <path d="M80 50 H24 M46 26 L22 50 L46 74" fill="none" stroke="#3da5ff" stroke-width="8" />
+  </Icone>
+)
+
+export const Som = ({ ligado }: { ligado: boolean }) => (
+  <Icone>
+    <path d="M14 38 H30 L50 20 V80 L30 62 H14 Z" fill={ligado ? '#3da5ff' : '#c9ccd6'} />
+    {ligado ? (
+      <path d="M64 36 Q72 50 64 64 M76 26 Q90 50 76 74" fill="none" stroke-width="6" />
+    ) : (
+      <path d="M64 38 L86 62 M86 38 L64 62" fill="none" stroke="#e5484d" stroke-width="8" />
+    )}
+  </Icone>
+)

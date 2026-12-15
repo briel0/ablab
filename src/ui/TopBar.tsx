@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact'
+import { Casa, Som, Voltar } from '../art/icones'
 import { somLigado } from '../settings'
 import { sfx } from '../sound'
 import { t } from '../strings'
@@ -21,7 +22,7 @@ export function TopBar({ voltar, compacto, children }: Props) {
     <header class={`topo ${compacto ? 'compacto' : ''}`}>
       {voltar ? (
         <a class="botao-redondo" href={voltar} aria-label={voltar === '/' ? t.inicio : t.voltar}>
-          <span aria-hidden="true">{voltar === '/' ? '🏠' : '⬅️'}</span>
+          {voltar === '/' ? <Casa /> : <Voltar />}
         </a>
       ) : (
         <span class="marca">{t.marca}</span>
@@ -34,7 +35,7 @@ export function TopBar({ voltar, compacto, children }: Props) {
         aria-pressed={!somLigado.value}
         onClick={alternarSom}
       >
-        <span aria-hidden="true">{somLigado.value ? '🔊' : '🔇'}</span>
+        <Som ligado={somLigado.value} />
       </button>
     </header>
   )

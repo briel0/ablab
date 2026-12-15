@@ -51,6 +51,7 @@ a { color: inherit; }
   font-size: 30px; text-decoration: none;
   background: var(--papel); border: 3px solid var(--linha); box-shadow: var(--sombra);
 }
+.botao-redondo .icone { width: 60%; height: 60%; }
 .botao-redondo.mudo { background: #ffe9e6; border-color: #f3b8b0; }
 .botao-redondo:active, .card:active, .fase:active, .opcao:active, .cor:active, .botao-seta:active, .botao:active { transform: translateY(3px); box-shadow: none; }
 
@@ -114,12 +115,12 @@ a { color: inherit; }
 /* Atividade robô */
 .setas-mascote { width: 120px; height: 144px; }
 .blocos { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 12px; }
-.bloco { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--papel); border-radius: var(--raio); border: 3px solid var(--linha); }
-.bloco-icone { width: 44px; height: 44px; flex: none; }
-.fases { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; flex: 1; justify-content: flex-end; }
+.bloco { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 12px; padding: 10px 12px; background: var(--papel); border-radius: var(--raio); border: 3px solid var(--linha); }
+.bloco-icone { width: 56px; height: 56px; padding: 8px; border-radius: 50%; background: #e3f2ff; }
+.fases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .fase {
   position: relative;
-  width: 64px; height: 64px; border-radius: 18px;
+  width: 100%; height: 64px; border-radius: 18px;
   display: grid; place-items: center;
   font-size: 28px; font-weight: 700; text-decoration: none;
   color: white; background: var(--destaque); box-shadow: 0 5px 0 var(--destaque-escuro);
