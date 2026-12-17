@@ -130,7 +130,7 @@ a { color: inherit; }
   color: white; background: var(--destaque); box-shadow: 0 5px 0 var(--destaque-escuro);
 }
 .fase.feita { background: var(--sucesso); box-shadow: 0 5px 0 #1f7a4f; }
-.estrela { position: absolute; top: -12px; right: -10px; font-size: 24px; }
+.estrela { position: absolute; top: -13px; right: -11px; width: 32px; height: 32px; }
 
 .titulo-fase { margin: 0; font-size: 28px; }
 .tabuleiro-vazio {
@@ -139,7 +139,7 @@ a { color: inherit; }
   background: #cfe7d6; border-radius: 18px;
 }
 .tabuleiro-vazio > .casa { background: #e8f5ec; border-radius: 10px; display: grid; place-items: center; padding: 4px; }
-.alvo { font-size: 36px; }
+.alvo { width: 80%; height: 80%; }
 
 /* Montagem */
 .topo { gap: 10px; }

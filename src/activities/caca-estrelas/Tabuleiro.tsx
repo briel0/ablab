@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks'
+import { Estrela } from '../../art/icones'
 import { robo } from '../../robot/avatar'
 import { Robot } from '../../robot/Robot'
 import { igual, type Mapa, type Pos } from './jogo'
@@ -32,7 +33,7 @@ export function Tabuleiro({ mapa, pos, batidas, danca, venceu }: Props) {
           return <div key={i} class={`casa ${mapa.paredes.some((w) => igual(w, p)) ? 'parede' : ''}`} />
         })}
         <div class="peca" style={lugar(mapa.alvo)} aria-hidden="true">
-          <Estrela apagada={venceu} />
+          <Estrela classe={`estrela-alvo ${venceu ? 'apagada' : ''}`} />
         </div>
         <div class="peca robo-peca" style={lugar(pos)}>
           <div key={batidas} class={batidas > 0 ? 'bonk' : ''}>
@@ -41,19 +42,5 @@ export function Tabuleiro({ mapa, pos, batidas, danca, venceu }: Props) {
         </div>
       </div>
     </div>
-  )
-}
-
-function Estrela({ apagada }: { apagada: boolean }) {
-  return (
-    <svg viewBox="0 0 100 100" class={`estrela-alvo ${apagada ? 'apagada' : ''}`}>
-      <path
-        d="M50 6 L62 36 L94 38 L69 58 L78 90 L50 72 L22 90 L31 58 L6 38 L38 36 Z"
-        fill="#ffc53d"
-        stroke="#2b2d42"
-        stroke-width="5"
-        stroke-linejoin="round"
-      />
-    </svg>
   )
 }

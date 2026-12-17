@@ -1,4 +1,4 @@
-import { IconeBloco } from '../../art/icones'
+import { Estrela, IconeBloco } from '../../art/icones'
 import { concluida } from '../../progress'
 import { robo } from '../../robot/avatar'
 import { Robot } from '../../robot/Robot'
@@ -39,11 +39,7 @@ function Inicio() {
                     <li key={n}>
                       <a class={`fase ${feita ? 'feita' : ''}`} href={`/caca-estrelas/${n}`} aria-label={t.cacaEstrelas.fase(n)}>
                         {n}
-                        {feita && (
-                          <span class="estrela" aria-hidden="true">
-                            ⭐
-                          </span>
-                        )}
+                        {feita && <Estrela classe="estrela" />}
                       </a>
                     </li>
                   )
@@ -87,7 +83,7 @@ function Fase({ n }: { n: number }) {
           {Array.from({ length: 25 }, (_, i) => (
             <div key={i} class="casa">
               {i === 20 && <Robot robo={robo.value} />}
-              {i === 4 && <span class="alvo">⭐</span>}
+              {i === 4 && <Estrela classe="alvo" />}
             </div>
           ))}
         </div>

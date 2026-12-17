@@ -25,6 +25,13 @@ function Icone({ children, classe = '' }: { children: ComponentChildren; classe?
   )
 }
 
+/** A estrela do Caça-Estrelas: o alvo no tabuleiro e a marca de fase concluída são o mesmo desenho. */
+export const Estrela = ({ classe = '' }: { classe?: string }) => (
+  <Icone classe={classe}>
+    <path d="M50 6 L62 36 L94 38 L69 58 L78 90 L50 72 L22 90 L31 58 L6 38 L38 36 Z" fill="#ffc53d" />
+  </Icone>
+)
+
 // ---------- Cards do catálogo ----------
 
 const CacaEstrelas = () => (
