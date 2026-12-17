@@ -6,7 +6,6 @@ import { parseRobo, ROBO_PADRAO, type Robo } from './model'
 const salvo = signal<Robo | null>(carregar('robo', parseRobo))
 
 export const robo = computed<Robo>(() => salvo.value ?? ROBO_PADRAO)
-export const temRoboProprio = computed(() => salvo.value !== null)
 
 export function guardarRobo(r: Robo): void {
   salvo.value = r

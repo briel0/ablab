@@ -62,6 +62,7 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 | 38 | Robô na tela inicial | O robô (com o lápis) **gruda abaixo da barra do topo** e fica sempre inteiro enquanto os cards rolam; o tamanho acompanha a altura da tela |
 | 39 | Estilo do robô | **Meio a meio** (rodada 1 do GPT): cabeça quadrada de cantos bem arredondados com rosto de tela, olhos grandes e boca, antena de bolinha, orelhas laterais, corpo com estrela no peito, braços de garra, esteira. Contorno grosso `#2b2d42`, flat. Referência em `arte/1-estilo/` (fora do git) |
 | 40 | Opções na montagem | Cada opção mostra **só a peça** (na cor escolhida), não o robô inteiro com ela; o resultado aparece no robô do palco. Veio do retorno de amigos (17/12/2026) |
+| 41 | Início da edição | Editar o robô começa **sempre pela cabeça**, mesmo para quem já tem robô salvo (antes caía na última etapa). O robô é **salvo a cada toque**, então dá para sair no meio sem perder nada |
 | 16 | Setas | 5 blocos × 3 fases: toque imediato (hipótese nossa), planejar + ▶, obstáculos, conserte o programa, repetição. Ordem do Code.org Course A |
 | 17 | Tema | Claro e colorido; editor continua escuro; compartilham logo, `#3da5ff` e o robô. A cor nunca é a única pista |
 | 18–19 | Arte | GPT/outros geradores (o Gabriel roda, Claude escreve os prompts) fazem ilustrações e arte conceitual; as peças do robô são redesenhadas em SVG no formato de `parts.tsx` |

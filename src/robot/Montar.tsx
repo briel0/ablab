@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks'
 import { MarcasJeito, Nenhum } from '../art/icones'
 import { registrar } from '../analytics'
-import { guardarRobo, robo as avatar, temRoboProprio } from './avatar'
+import { guardarRobo, robo as avatar } from './avatar'
 import { CATEGORIAS, JEITOS, OPCOES, PALETA, SEM_ACESSORIO, corDe, type Categoria, type Robo } from './model'
 import { Peca } from './Peca'
 import { Robot } from './Robot'
@@ -19,8 +19,8 @@ const PASSOS: Passo[] = [...CATEGORIAS, 'jeito', 'pronto']
 
 export function Montar() {
   const [rascunho, setRascunho] = useState<Robo>(() => structuredClone(avatar.value))
-  // Quem já tem robô volta para editar e cai direto no fim, com todas as etapas a um toque.
-  const [i, setI] = useState(() => (temRoboProprio.value ? PASSOS.length - 1 : 0))
+  // Sempre começa pela cabeça, mesmo para quem já tem robô (Q41); a barrinha leva às outras etapas.
+  const [i, setI] = useState(0)
   const [danca, setDanca] = useState<number | null>(null)
   const passo = PASSOS[i]
 
@@ -38,7 +38,6 @@ export function Montar() {
     sfx.toque()
     setI(n)
     if (PASSOS[n] === 'pronto') {
-      guardarRobo(rascunho)
       registrar({ tipo: 'robo_montado' })
       comemorar()
     }
@@ -47,6 +46,7 @@ export function Montar() {
     const novo = structuredClone(rascunho)
     fn(novo)
     setRascunho(novo)
+    guardarRobo(novo) // salva a cada toque: dá para sair no meio sem perder nada (Q41)
     sfx.toque()
     return novo
   }
