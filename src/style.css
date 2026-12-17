@@ -168,7 +168,8 @@ a { color: inherit; }
   background: var(--papel); border: 4px solid var(--linha); border-radius: 20px; box-shadow: var(--sombra);
 }
 .opcao.escolhida { border-color: var(--destaque); background: #e3f2ff; }
-.opcao .nenhum { position: absolute; right: 4px; bottom: 4px; width: 30px; height: 30px; }
+.opcao .peca-opcao { display: block; width: 100%; height: 100%; }
+.opcao .nenhum { display: block; width: 60%; margin: auto; }
 .opcoes.jeitos { grid-template-columns: repeat(2, 1fr); max-width: 300px; }
 .opcao.jeito { padding: 6px; }
 .jeito-icone { position: relative; display: block; width: 100%; aspect-ratio: 5 / 6; max-height: 100%; }

@@ -2,13 +2,15 @@ import { useEffect, useState } from 'preact/hooks'
 import { MarcasJeito, Nenhum } from '../art/icones'
 import { registrar } from '../analytics'
 import { guardarRobo, robo as avatar, temRoboProprio } from './avatar'
-import { CATEGORIAS, JEITOS, OPCOES, PALETA, SEM_ACESSORIO, type Categoria, type Robo } from './model'
+import { CATEGORIAS, JEITOS, OPCOES, PALETA, SEM_ACESSORIO, corDe, type Categoria, type Robo } from './model'
+import { Peca } from './Peca'
 import { Robot } from './Robot'
 import { sfx } from '../sound'
 import { t } from '../strings'
 import { TopBar } from '../ui/TopBar'
 
 // Montagem por etapas (Q15, Q28): uma categoria por tela, até 6 opções (grade 3×2) + cor;
+// cada opção mostra só a peça, o robô inteiro fica no palco (Q40);
 // depois o enfeite, o "jeito" e, no fim, a comemoração.
 // Os pontinhos do topo levam direto a qualquer etapa (para editar sem refazer tudo).
 
@@ -103,8 +105,6 @@ export function Montar() {
           <>
             <div class="opcoes">
               {Array.from({ length: OPCOES[passo] }, (_, n) => {
-                const previa = structuredClone(rascunho)
-                previa.pecas[passo] = n
                 const nenhum = passo === 'acessorio' && n === SEM_ACESSORIO
                 return (
                   <button
@@ -115,11 +115,12 @@ export function Montar() {
                     aria-pressed={rascunho.pecas[passo] === n}
                     onClick={() => mudar((r) => (r.pecas[passo] = n))}
                   >
-                    <Robot robo={previa} rotulo="" />
-                    {nenhum && (
+                    {nenhum ? (
                       <span class="nenhum" aria-hidden="true">
                         <Nenhum />
                       </span>
+                    ) : (
+                      <Peca categoria={passo} n={n} cor={corDe(rascunho, passo)} />
                     )}
                   </button>
                 )
