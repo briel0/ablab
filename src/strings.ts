@@ -16,6 +16,8 @@ export const t = {
     titulo: 'Caça-Estrelas',
     legenda: 'Ensine seu robô a chegar na estrela!',
     fase: (n: number) => `Fase ${n}`,
+    faseFeita: (n: number) => `Fase ${n}, concluída`,
+    estrelas: (n: number) => (n === 1 ? '1 estrela' : `${n} estrelas`),
     emConstrucao: 'Esta fase ainda está sendo construída.',
     objetivo: 'Leve o robô até a estrela!',
     objetivoPrograma: 'Monte o caminho e aperte ▶',
