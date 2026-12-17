@@ -119,12 +119,14 @@ export const ICONE_ATIVIDADE: Record<string, ComponentType> = {
 
 // ---------- Blocos do Caça-Estrelas ----------
 
+// O botão de seta do jogo, com risquinhos de toque. Sem mão de propósito: neste tamanho,
+// um punho com o dedo esticado parece gesto obsceno.
 const Tocar = () => (
   <Icone>
-    <rect x="12" y="10" width="76" height="46" rx="14" fill="#ffc53d" />
-    <path d="M30 33 H62 M50 21 L64 33 L50 45" fill="none" stroke-width="17" />
-    <path d="M30 33 H62 M50 21 L64 33 L50 45" fill="none" stroke="#f76b15" stroke-width="7" />
-    <path d="M44 96 V74 Q44 68 50 68 H52 V52 Q52 46 58 46 Q64 46 64 52 V68 H70 Q80 68 80 78 V86 Q80 96 70 96 Z" fill="#f7d9b5" />
+    <path d="M50 4 V15 M22 9 L29 19 M78 9 L71 19" fill="none" stroke="#f76b15" stroke-width="6" />
+    <rect x="14" y="36" width="72" height="60" rx="18" fill="#1f7fd6" />
+    <rect x="14" y="28" width="72" height="58" rx="18" fill="#3da5ff" />
+    <path d="M72 57 L52 39 V50 H29 V64 H52 V75 Z" fill="#fff" stroke="none" />
   </Icone>
 )
 

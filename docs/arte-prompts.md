@@ -78,7 +78,7 @@ Os 6 precisam ser reconhecíveis a 48 px e ter o mesmo peso visual.
 
 ```
 Mesmo estilo, folha com 9 ícones pequenos em grade 3×3, fundo branco liso:
-1. Um dedo tocando uma seta (toque e ande)
+1. Um botão azul com uma seta branca e risquinhos de toque em cima; sem mão nem dedo (toque e ande)
 2. Um botão verde de "play" (planeje e aperte play)
 3. Um pedaço de muro de tijolos (desvie das paredes)
 4. Uma chave inglesa consertando uma seta torta (conserte o programa)
