@@ -84,6 +84,28 @@ export const sfx = {
     nota(c, 1400, 1.4, 0.12, 'sine', 0.14, 1900)
     nota(c, 1400, 1.6, 0.12, 'sine', 0.14, 1900)
   },
+  reacao() {
+    const c = audio()
+    if (!c) return
+    nota(c, 160, 0, 2.2, 'triangle', 0.06, 260)
+    ;[2.2, 2.32, 2.44, 2.56].forEach((t) => nota(c, 500, t, 0.04, 'square', 0.08))
+    nota(c, 200, 2.75, 0.4, 'sine', 0.14, 700)
+    nota(c, 1319, 3.1, 1, 'sine', 0.18)
+    nota(c, 1976, 3.1, 0.8, 'sine', 0.08)
+  },
+  luzes() {
+    const c = audio()
+    if (!c) return
+    nota(c, 900, 0, 0.04, 'square', 0.1)
+    ;[523, 659, 784, 1047].forEach((f, i) => nota(c, f, 0.5 + i * 0.4, 0.2, 'triangle', 0.12))
+  },
+  ligar() {
+    const c = audio()
+    if (!c) return
+    nota(c, 120, 0, 1.4, 'sawtooth', 0.05, 600)
+    nota(c, 784, 1.9, 0.15, 'square', 0.08)
+    nota(c, 1175, 2.05, 0.3, 'square', 0.08)
+  },
   acerto() {
     const c = audio()
     if (!c) return

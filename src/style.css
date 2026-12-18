@@ -436,6 +436,77 @@ a { color: inherit; }
 @keyframes fx-casca { to { transform: translate(40px, -70px) rotate(40deg); opacity: 0; } }
 .ativa .fx-filhote { animation: fx-abre 0.5s 1.2s cubic-bezier(0.3, 1.6, 0.6, 1) forwards; }
 
+/* Máquina: a bolinha percorre as rampas, os dominós caem, a gangorra joga o peso, o sino toca. */
+.fx-confete { opacity: 0; }
+.ativa .fx-bola { animation: fx-rola 2.4s linear forwards; }
+@keyframes fx-rola {
+  8% { transform: translate(26px, 3px); }
+  30% { transform: translate(162px, 31px); }
+  34% { transform: translate(171px, 50px); }
+  50% { transform: translate(238px, 71px); }
+  54% { transform: translate(242px, 95px); }
+  76% { transform: translate(122px, 131px); }
+  88% { transform: translate(106px, 196px); }
+  100% { transform: translate(100px, 196px); }
+}
+.ativa .fx-engrenagem { animation: fx-gira 2.4s linear; }
+@keyframes fx-gira { to { transform: rotate(360deg); } }
+.fig .fx-domino { transform-origin: left bottom; }
+.ativa .fx-domino { animation: fx-cai 0.2s ease-in forwards; }
+.ativa .fx-domino-0 { animation-delay: 2.15s; }
+.ativa .fx-domino-1 { animation-delay: 2.3s; }
+.ativa .fx-domino-2 { animation-delay: 2.45s; }
+.ativa .fx-domino-3 { animation-delay: 2.6s; }
+@keyframes fx-cai { to { transform: rotate(-62deg); } }
+.ativa .fx-gangorra { animation: fx-gangorra 0.15s 2.75s forwards; }
+@keyframes fx-gangorra { to { transform: rotate(26deg); } }
+.ativa .fx-peso { animation: fx-voa 0.9s 2.8s ease-out forwards; }
+@keyframes fx-voa { 35% { transform: translate(14px, -84px); } 100% { transform: translate(-4px, 10px); } }
+.fig .fx-sino { transform-origin: top center; }
+.ativa .fx-sino { animation: fx-badala 0.25s 3.1s 4 ease-in-out; }
+@keyframes fx-badala { 25% { transform: rotate(-16deg); } 75% { transform: rotate(16deg); } }
+.ativa .fx-confete { animation: fx-confete 1.2s 3.1s ease-out forwards; }
+@keyframes fx-confete { 0% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(200deg); } }
+
+/* Casa: a tecla vira, o fio acende e a luz chega a cada cômodo, um depois do outro. */
+.fx-escuro { opacity: 0.55; }
+.fx-cone { opacity: 0; }
+.ativa .fx-tecla { animation: fx-tecla 0.2s forwards; }
+@keyframes fx-tecla { to { transform: translateY(12px); fill: #30a46c; } }
+.ativa .fx-fio { animation: fx-energia 0.4s linear 8; }
+@keyframes fx-energia { to { stroke-dashoffset: -22; } }
+.ativa .fx-escuro { animation: fx-some 0.3s forwards; }
+.ativa .fx-cone { animation: fx-cone 0.3s forwards; }
+.ativa .fx-lampada { animation: fx-acende 0.3s forwards; }
+@keyframes fx-cone { to { opacity: 0.45; } }
+@keyframes fx-acende { to { fill: #ffe58a; } }
+.ativa .fx-escuro-0, .ativa .fx-cone-0, .ativa .fx-lampada-0 { animation-delay: 0.5s; }
+.ativa .fx-escuro-1, .ativa .fx-cone-1, .ativa .fx-lampada-1 { animation-delay: 0.9s; }
+.ativa .fx-escuro-2, .ativa .fx-cone-2, .ativa .fx-lampada-2 { animation-delay: 1.3s; }
+.ativa .fx-escuro-3, .ativa .fx-cone-3, .ativa .fx-lampada-3 { animation-delay: 1.7s; }
+.fx-agua { opacity: 0; }
+.ativa .fx-tv { animation: fx-tv 0.5s 0.7s steps(2) infinite alternate; }
+@keyframes fx-tv { from { fill: #3da5ff; } to { fill: #8fd8ee; } }
+.ativa .fx-agua { animation: fx-agua 0.4s 2s 4; }
+@keyframes fx-agua { from { opacity: 1; transform: translateY(-6px); } to { opacity: 1; transform: translateY(6px); } }
+
+/* Raio-X: a bateria carrega, a energia sobe, as engrenagens giram e o robô liga com as cores dele. */
+.fx-robo { opacity: 0.3; }
+.fx-brilho { opacity: 0; }
+.fx-carga { transform: scaleY(0.15); }
+.fig .fx-carga { transform-origin: bottom center; }
+.ativa .fx-carga { animation: fx-cresce 0.6s forwards; }
+.ativa .fx-dentro .fx-fio { animation: fx-fio-liga 0.3s 0.5s forwards, fx-energia 0.4s 0.5s linear 4; }
+@keyframes fx-fio-liga { to { stroke: #ffc53d; } }
+.ativa .fx-giro { animation: fx-gira 0.8s 0.8s linear 2; }
+.ativa .fx-giro-inverso { animation-direction: reverse; }
+.ativa .fx-olho { animation: fx-olho 0.3s 1.5s forwards; }
+@keyframes fx-olho { to { fill: #ffe58a; } }
+.ativa .fx-dentro { animation: fx-some 0.5s 2.2s forwards; }
+.ativa .fx-robo { animation: fx-aparece 0.5s 2s forwards; }
+.ativa .fx-brilho { animation: fx-brilho 1.2s 2s forwards; }
+@keyframes fx-brilho { 30% { opacity: 0.5; } 100% { opacity: 0.2; } }
+
 @media (prefers-reduced-motion: reduce) {
   /* Sem movimento: a figura pula direto para o resultado. */
   .ativa [class*='fx-'] { animation-duration: 0.01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }

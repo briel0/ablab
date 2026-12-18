@@ -50,7 +50,7 @@ const Balao = ({ x, y, cor, ate }: { x: number; y: number; cor: string; ate: [nu
   </g>
 )
 
-function estrela(cx: number, cy: number, R: number, r: number): string {
+export function estrela(cx: number, cy: number, R: number, r: number): string {
   const p: string[] = []
   for (let i = 0; i < 10; i++) {
     const a = (Math.PI / 5) * i - Math.PI / 2

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CENARIOS } from './Cenarios'
 import { BLOCOS, fase, TOTAL_FASES } from './fases'
+import { FIGURAS } from './Figuras'
 import { distancia, embaralhar, estaMontado, montado, mover, podeMover, posBuraco, type Estado, type Tamanho } from './jogo'
 
 /** Ilustrações que existem em public/ (o Vite lista os arquivos sem precisar do fs do Node). */
@@ -99,11 +100,16 @@ describe('fases', () => {
     expect(fase(5)).toMatchObject({ colunas: 2, linhas: 3, distancia: 5 })
   })
 
-  it('toda fase tem cenário: SVG nas fases 1 a 6, ilustração existente nas 7 a 12 (Q50)', () => {
+  it('toda fase tem figura: o robô só nas fases 1, 4, 7 e 10, e as outras desenhadas (Q54, Q55)', () => {
     for (let n = 1; n <= TOTAL_FASES; n++) {
       const def = fase(n)!
-      if (n <= 6) expect(CENARIOS[n], `fase ${n}`).toBeDefined()
-      else expect(ARQUIVOS, `fase ${n}`).toContain(`/public${def.imagem}`)
+      if ([1, 4, 7, 10].includes(n)) {
+        expect(def.figura, `fase ${n}`).toBe('robo')
+        if (def.imagem) expect(ARQUIVOS, `fase ${n}`).toContain(`/public${def.imagem}`)
+        else expect(CENARIOS[n], `fase ${n}`).toBeDefined()
+      } else {
+        expect(FIGURAS[def.figura], `fase ${n}`).toBeDefined()
+      }
     }
   })
 

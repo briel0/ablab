@@ -28,7 +28,8 @@ src/activities/registry.ts  catálogo (ativas e "em breve") + objetivos para adu
 src/activities/caca-estrelas/ atividade Caça-Estrelas, carregada sob demanda: FaseImediata (bloco 1),
                             FasePrograma (blocos 2–5), Tabuleiro, Setas, jogo.ts (lógica pura), mapas.ts (as 15 fases)
 src/activities/robo-embaralhado/ atividade Robô Embaralhado (quebra-cabeça deslizante), sob demanda: jogo.ts
-                            (movimento, distância exata por IDA*, embaralhador), fases.ts (as 12 fases), Figura, Fase
+                            (movimento, distância exata por IDA*, embaralhador), fases.ts (as 12 fases), Figura, Figuras (as 8
+                            que funcionam ao toque), Cenarios, Fase
 src/ui/                     barra do topo, lista de fases e botões de vitória, compartilhados entre atividades
 src/pages/                  início e área para adultos
 ```
@@ -106,5 +107,5 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 - [x] Robô Embaralhado (Q43–52): lógica, fases, tela e cenários provisórios (17/12/2026)
 - [x] Robô Embaralhado: cenários em SVG das fases 1–6 e brainstorm de temas (17/12/2026)
 - [x] Robô Embaralhado: ilustrações das fases 7–12, geradas no GPT (17/12/2026)
-- [ ] Robô Embaralhado (Q53–57): tocar para ativar, robô só em 1/4/7/10, 8 figuras em SVG, regerar a imagem da fase 10
+- [x] Robô Embaralhado (Q53–57): tocar para ativar, robô só em 1/4/7/10, 8 figuras em SVG, imagem da fase 10 regerada (17/12/2026)
 - [ ] Guia por fase na área de adultos, depois de observar as primeiras aulas

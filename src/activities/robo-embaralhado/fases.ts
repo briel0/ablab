@@ -18,7 +18,7 @@ export const BLOCOS: Bloco[] = [
   {
     id: 'grade-2x2',
     titulo: 'Quatro pedaços',
-    conceito: 'A regra do jogo: só anda a peça que está ao lado do buraco',
+    conceito: 'A regra do jogo: só anda a peça que está ao lado do buraco. Figuras: o robô, um foguete que decola e uma semente que vira flor',
     colunas: 2,
     linhas: 2,
     fases: [1, 2, 3],
@@ -27,7 +27,7 @@ export const BLOCOS: Bloco[] = [
   {
     id: 'grade-2x3',
     titulo: 'Seis pedaços',
-    conceito: 'Planejar alguns passos: às vezes é preciso tirar uma peça do lugar para arrumar outra',
+    conceito: 'Planejar alguns passos: às vezes é preciso tirar uma peça do lugar para arrumar outra. Figuras: o robô, a torradeira por dentro e as tocas do fundo do mar',
     colunas: 2,
     linhas: 3,
     fases: [4, 5, 6],
@@ -36,7 +36,7 @@ export const BLOCOS: Bloco[] = [
   {
     id: 'grade-3x3',
     titulo: 'Nove pedaços',
-    conceito: 'O clássico 8-puzzle: dividir o problema e arrumar uma parte de cada vez',
+    conceito: 'O clássico 8-puzzle: dividir o problema e arrumar uma parte de cada vez. Figuras: o robô, uma máquina de reação em cadeia (causa e efeito) e um ovo de dinossauro',
     colunas: 3,
     linhas: 3,
     fases: [7, 8, 9],
@@ -45,7 +45,7 @@ export const BLOCOS: Bloco[] = [
   {
     id: 'grade-4x4',
     titulo: 'Dezesseis pedaços',
-    conceito: 'O 15-puzzle, como desafio: persistência e estratégia com muitas peças',
+    conceito: 'O 15-puzzle, como desafio: persistência e estratégia com muitas peças. Figuras: o robô, a casa por dentro (um interruptor, vários circuitos) e o raio-X do robô da criança',
     colunas: 4,
     linhas: 4,
     fases: [10, 11, 12],
@@ -77,11 +77,8 @@ const FIGURAS: Record<number, string> = {
   12: 'raio-x',
 }
 
-/** Ilustrações geradas no GPT (17/12/2026), em WebP. Enquanto uma figura nova não fica pronta,
- *  a fase mostra o robô sobre a ilustração que ela tinha antes. */
-const IMAGENS: Record<number, string> = Object.fromEntries(
-  [7, 8, 9, 10, 11, 12].map((n) => [n, `/robo-embaralhado/fase-${n}.webp`]),
-)
+/** Fundos do robô gerados no GPT (17/12/2026), em WebP. As outras ilustrações saíram para arte/ (Q56). */
+const IMAGENS: Record<number, string> = Object.fromEntries([7, 10].map((n) => [n, `/robo-embaralhado/fase-${n}.webp`]))
 
 export function fase(n: number): DefFase | null {
   for (const bloco of BLOCOS) {
