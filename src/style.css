@@ -1,6 +1,6 @@
 /* Tema claro e colorido (Q17). Alvos grandes: mínimo 64px nos botões da criança. */
 :root {
-  color-scheme: light;
+  color-scheme: only light; /* "only": navegador com modo escuro forçado (Samsung Internet, Chrome) não escurece o site */
   --fundo: #fff8ee;
   --papel: #ffffff;
   --tinta: #2b2d42;
@@ -26,7 +26,7 @@ body { overscroll-behavior-y: none; }
 body { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .texto { user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; }
 button, input { font: inherit; color: inherit; }
-button { cursor: pointer; }
+button { cursor: pointer; touch-action: manipulation; } /* sem zoom de toque duplo: no iPhone, tocar rápido duas vezes num passo da fila ampliava a página */
 a { color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -256,8 +256,10 @@ a { color: inherit; }
   padding: 6px; border-radius: 20px;
   background: #b9dcc3; box-shadow: var(--sombra);
 }
-.grade { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); }
-.grade .casa { aspect-ratio: 1; padding: 2px; }
+/* minmax(0, 1fr): no Safari, 1fr (= minmax(auto, 1fr)) com casas de aspect-ratio alargava as colunas além da
+   grade; o tabuleiro saía cortado na direita e as peças (posicionadas pela largura da grade) ficavam fora da casa. */
+.grade { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.grade .casa { aspect-ratio: 1; padding: 2px; min-width: 0; }
 .grade .casa::before { content: ''; display: block; height: 100%; border-radius: 10px; background: #e8f5ec; }
 .grade .casa.parede::before {
   background: #c7653b repeating-linear-gradient(0deg, transparent 0 46%, #8f4526 46% 54%, transparent 54% 100%);
@@ -579,16 +581,18 @@ html:has(.tela-cheia), html:has(.tela-cheia) body { height: 100%; overflow: hidd
 /* Altura fixa: trocar as setas pelos botões da vitória não muda o tamanho do tabuleiro. */
 .controles { flex: none; min-height: 196px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
 .fase-pagina:has(.fila) .controles { min-height: 188px; }
-/* Tela baixa: a legenda sai (a criança não depende de ler, Q6) e a barra do topo encolhe. */
+/* Tela baixa: a legenda fica, numa linha só de letra menor (os adultos que ajudam a criança precisam dela),
+   e a barra do topo encolhe. */
 @media (max-height: 720px) {
-  .tela-cheia .legenda { display: none; }
+  .tela-cheia .legenda { font-size: 16px; line-height: 20px; height: 20px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tela-cheia .controles { gap: 6px; }
   .tela-cheia .topo { padding-top: calc(6px + env(safe-area-inset-top)); padding-bottom: 6px; }
   .tela-cheia .topo .botao-redondo { width: 52px; height: 52px; }
   .tela-cheia .fase-pagina { gap: 8px; }
   .tela-cheia .setas { grid-template-columns: repeat(3, 68px); grid-template-rows: repeat(2, 64px); }
   .tela-cheia .setas.com-extras { grid-template-columns: repeat(4, 62px); grid-template-rows: repeat(2, 58px); }
-  .tela-cheia .controles { min-height: 140px; }
-  .tela-cheia .fase-pagina:has(.fila) .controles { min-height: 128px; }
+  .tela-cheia .controles { min-height: 164px; }
+  .tela-cheia .fase-pagina:has(.fila) .controles { min-height: 152px; }
   .tela-cheia .fila { max-width: 258px; padding: 6px; min-height: calc(var(--linhas-fila, 1) * 44px - 6px + 18px); }
   .tela-cheia .passo-fila, .tela-cheia .vaga span { width: 38px; height: 38px; }
 }

@@ -23,7 +23,8 @@ export function Seta({ dir }: { dir: Direcao }) {
   )
 }
 
-export type DicaBotao = Direcao | 'rodar' | 'apagar' | null
+/** 'setas' = as quatro setas pulsam juntas (consertar: "agora escolha a seta"). */
+export type DicaBotao = Direcao | 'setas' | 'rodar' | 'apagar' | null
 
 interface Props {
   onSeta: (d: Direcao) => void
@@ -68,7 +69,7 @@ export function Setas({ onSeta, dica, desativado, onRodar, onApagar, podeRodar, 
       {ORDEM.map((d) => (
         <Botao
           key={d}
-          class={`seta seta-${d} ${dica === d ? 'dica' : ''}`}
+          class={`seta seta-${d} ${dica === d || dica === 'setas' ? 'dica' : ''}`}
           label={NOME_DIRECAO[d]}
           disabled={desativado}
           onAcao={() => onSeta(d)}

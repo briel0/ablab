@@ -14,6 +14,8 @@ import { TOTAL_FASES } from './fases'
 // Blocos 2 a 5 (Q16): a criança monta a fila de setas e aperta ▶.
 // - programa:  setas entram no fim da fila; ⌫ apaga a última.
 // - consertar: a fila vem pronta com um passo errado; toca no passo e depois na seta certa.
+//   Duas pistas sem entregar a resposta: seta antes do passo faz os passos pulsarem ("toque aqui
+//   primeiro"); passo escolhido faz as quatro setas pulsarem ("agora a seta").
 // - repetir:   poucos espaços; tocar num passo da fila muda o × dele (1 → 2 → … → 5 → 1).
 // Errou (bateu ou parou longe da estrela): o robô volta ao início e a fila continua lá para ajustar.
 // "tentativas" = quantas vezes apertou ▶ até chegar.
@@ -35,6 +37,7 @@ export function FasePrograma({ n, def }: { n: number; def: DefFase }) {
   const [danca, setDanca] = useState<number | null>(null)
   const [ocioso, setOcioso] = useState(false)
   const [cheio, setCheio] = useState(0)
+  const [pistaPassos, setPistaPassos] = useState(false)
   const tentativas = useRef(0)
   const venceuRef = useRef(false)
   const timers = useRef<number[]>([])
@@ -68,7 +71,8 @@ export function FasePrograma({ n, def }: { n: number; def: DefFase }) {
     if (!editavel) return
     if (modo === 'consertar') {
       if (selecionado === null) {
-        setCheio((c) => c + 1) // a fila balança: "toque num passo primeiro"
+        setCheio((c) => c + 1) // a fila balança e os passos pulsam: "toque num passo primeiro"
+        setPistaPassos(true)
         return
       }
       sfx.toque()
@@ -97,6 +101,7 @@ export function FasePrograma({ n, def }: { n: number; def: DefFase }) {
     if (modo === 'repetir') {
       setPrograma((prog) => prog.map((p, j) => (j === i ? { ...p, vezes: (p.vezes % MAX_VEZES) + 1 } : p)))
     } else if (modo === 'consertar') {
+      setPistaPassos(false)
       setSelecionado((s) => (s === i ? null : i))
     }
   }
@@ -152,6 +157,7 @@ export function FasePrograma({ n, def }: { n: number; def: DefFase }) {
     setPos(mapa.inicio)
     setBatidas(0)
     setDanca(null)
+    setPistaPassos(false)
     setEstado('editando')
   }
 
@@ -176,6 +182,12 @@ export function FasePrograma({ n, def }: { n: number; def: DefFase }) {
       else dica = prox
     }
   }
+
+  // Consertar: pistas da mecânica em duas etapas (valem mais que a dica de ficar parado).
+  if (modo === 'consertar' && editavel) {
+    if (selecionado !== null) dica = 'setas'
+  }
+  const pulsaTodosPassos = modo === 'consertar' && editavel && pistaPassos && selecionado === null
 
   const legenda =
     modo === 'consertar' ? t.cacaEstrelas.objetivoConsertar : modo === 'repetir' ? t.cacaEstrelas.objetivoRepetir : t.cacaEstrelas.objetivoPrograma
@@ -207,7 +219,7 @@ export function FasePrograma({ n, def }: { n: number; def: DefFase }) {
             'passo-fila',
             passoAtual === i ? 'atual' : '',
             selecionado === i ? 'selecionado' : '',
-            dicaPasso === i ? 'dica' : '',
+            dicaPasso === i || pulsaTodosPassos ? 'dica' : '',
           ].join(' ')
           const tocavel = modo === 'repetir' || modo === 'consertar'
           return (
