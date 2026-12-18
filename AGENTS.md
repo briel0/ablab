@@ -77,6 +77,11 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 | 50 | Cenários | **Fases 1–6 em SVG** no código (jardim, praia, quarto de brinquedos, parque de diversões, floresta, festa). **Fases 7–12 com ilustração do GPT** (cidade de blocos, fundo do mar, dinossauros, fábrica de robôs, doces, estação espacial), temas do brainstorm GPT × Gemini. As ilustrações **não podem destoar** do estilo atual: base de estilo + `arte/4-cenarios/referencia-estilo.png` anexada; prompts em `docs/arte-prompts.md` |
 | 51 | Vitória | A peça que falta (canto inferior direito) entra, as linhas somem, o robô faz o **jeito** dele, a fase ganha estrela e aparece o botão da próxima |
 | 52 | Contador | **Nada na tela.** Movimentos feitos e mínimo possível vão só para os eventos anônimos, para calibrar a tabela da Q48 |
+| 53 | Depois de montar | **Tocar para ativar**: um elemento da figura montada pulsa e o toque da criança faz ela funcionar (o foguete decola, a semente brota...). Som só no toque, respeitando o mudo. Ideia do brainstorm GPT × Gemini (17/12/2026) |
+| 54 | Robô no Robô Embaralhado | Só nas fases **1, 4, 7 e 10** (a primeira de cada tamanho), com os cenários atuais; o toque faz ele dançar |
+| 55 | Figuras que funcionam | 2 foguete · 3 semente que vira flor · 5 torradeira por dentro · 6 fundo do mar com tocas · 8 máquina de reação em cadeia · 9 ninho de dinossauro · 11 casa por dentro · 12 raio-X do robô da criança. Sem circuito com lâmpada: é o card futuro "Acenda a lâmpada" |
+| 56 | Arte das figuras | **Tudo em SVG no código**, para animar. O GPT só dá referência das complexas (máquina, casa, raio-X). Ilustrações GPT ficam só de fundo do robô nas fases 7 e 10; as das fases 8, 9, 11 e 12 saíram para `arte/` |
+| 57 | Ordem | A **estrela vem ao montar**; os botões ↺ ▶ aparecem **depois do primeiro toque**, que pode se repetir quantas vezes a criança quiser |
 | 16 | Setas | 5 blocos × 3 fases: toque imediato (hipótese nossa), planejar + ▶, obstáculos, conserte o programa, repetição. Ordem do Code.org Course A |
 | 17 | Tema | Claro e colorido; editor continua escuro; compartilham logo, `#3da5ff` e o robô. A cor nunca é a única pista |
 | 18–19 | Arte | GPT/outros geradores (o Gabriel roda, Claude escreve os prompts) fazem ilustrações e arte conceitual; as peças do robô são redesenhadas em SVG no formato de `parts.tsx` |
@@ -101,4 +106,5 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 - [x] Robô Embaralhado (Q43–52): lógica, fases, tela e cenários provisórios (17/12/2026)
 - [x] Robô Embaralhado: cenários em SVG das fases 1–6 e brainstorm de temas (17/12/2026)
 - [x] Robô Embaralhado: ilustrações das fases 7–12, geradas no GPT (17/12/2026)
+- [ ] Robô Embaralhado (Q53–57): tocar para ativar, robô só em 1/4/7/10, 8 figuras em SVG, regerar a imagem da fase 10
 - [ ] Guia por fase na área de adultos, depois de observar as primeiras aulas

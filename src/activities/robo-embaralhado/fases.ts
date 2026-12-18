@@ -59,11 +59,26 @@ export interface DefFase extends Tamanho {
   n: number
   bloco: Bloco
   distancia: number
-  /** Cenário gerado no GPT para as fases 7 a 12 (Q50), em public/. Sem ele, entra o cenário provisório. */
+  /** Q54, Q55: o que a criança remonta. 'robo' é o robô dela sobre o cenário da fase. */
+  figura: string
+  /** Fundo gerado no GPT para as fases do robô 7 e 10 (Q50, Q56), em public/. */
   imagem?: string
 }
 
-/** Ilustrações das fases 7 a 12, geradas no GPT (17/12/2026) e convertidas para WebP. */
+/** Q55: as figuras que funcionam ao toque. As fases que não estão aqui são do robô (1, 4, 7, 10). */
+const FIGURAS: Record<number, string> = {
+  2: 'foguete',
+  3: 'semente',
+  5: 'torradeira',
+  6: 'fundo-do-mar',
+  8: 'maquina',
+  9: 'ninho',
+  11: 'casa',
+  12: 'raio-x',
+}
+
+/** Ilustrações geradas no GPT (17/12/2026), em WebP. Enquanto uma figura nova não fica pronta,
+ *  a fase mostra o robô sobre a ilustração que ela tinha antes. */
 const IMAGENS: Record<number, string> = Object.fromEntries(
   [7, 8, 9, 10, 11, 12].map((n) => [n, `/robo-embaralhado/fase-${n}.webp`]),
 )
@@ -72,7 +87,7 @@ export function fase(n: number): DefFase | null {
   for (const bloco of BLOCOS) {
     const i = bloco.fases.indexOf(n)
     if (i >= 0) {
-      return { n, bloco, colunas: bloco.colunas, linhas: bloco.linhas, distancia: bloco.distancias[i], imagem: IMAGENS[n] }
+      return { n, bloco, colunas: bloco.colunas, linhas: bloco.linhas, distancia: bloco.distancias[i], figura: FIGURAS[n] ?? 'robo', imagem: IMAGENS[n] }
     }
   }
   return null

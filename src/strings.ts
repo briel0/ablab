@@ -37,6 +37,8 @@ export const t = {
     titulo: 'Robô Embaralhado',
     legenda: 'Seu robô se embaralhou! Arrume as peças.',
     objetivo: 'Toque numa peça do lado do buraco',
+    legendaAtivar: 'Toque na figura!',
+    ativar: 'Fazer a figura funcionar',
     modelo: 'Como o robô fica arrumado',
     peca: (n: number) => `Peça ${n}`,
     pecaNoLugar: (n: number) => `Peça ${n}, no lugar`,

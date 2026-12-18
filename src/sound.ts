@@ -50,6 +50,40 @@ export const sfx = {
     nota(c, 330, 0, 0.07, 'triangle', 0.1)
     nota(c, 262, 0.08, 0.1, 'triangle', 0.1)
   },
+  // Q53: o som de cada figura que funciona ao toque. Curtos, e só no toque da criança.
+  decolar() {
+    const c = audio()
+    if (!c) return
+    ;[0, 0.25, 0.5].forEach((t) => nota(c, 880, t, 0.08, 'square', 0.06))
+    nota(c, 70, 0.6, 1.2, 'sawtooth', 0.1, 40)
+    nota(c, 200, 0.8, 1.6, 'triangle', 0.12, 900)
+  },
+  brotar() {
+    const c = audio()
+    if (!c) return
+    ;[0.3, 0.55, 0.8].forEach((t) => nota(c, 1200, t, 0.06, 'sine', 0.08, 600))
+    ;[523, 659, 784, 1047].forEach((f, i) => nota(c, f, 1.3 + i * 0.12, 0.2, 'triangle', 0.14))
+  },
+  torrar() {
+    const c = audio()
+    if (!c) return
+    nota(c, 300, 0, 0.06, 'square', 0.08)
+    nota(c, 110, 0.2, 1.6, 'triangle', 0.05)
+    nota(c, 1568, 2.25, 0.6, 'sine', 0.18)
+  },
+  bolhas() {
+    const c = audio()
+    if (!c) return
+    ;[0, 0.12, 0.2, 0.35, 0.5].forEach((t, i) => nota(c, 300 + i * 60, t, 0.1, 'sine', 0.1, 900 + i * 80))
+    ;[659, 784, 988].forEach((f, i) => nota(c, f, 0.9 + i * 0.15, 0.18, 'triangle', 0.12))
+  },
+  chocar() {
+    const c = audio()
+    if (!c) return
+    ;[0.2, 0.5, 0.8].forEach((t) => nota(c, 180, t, 0.05, 'square', 0.1))
+    nota(c, 1400, 1.4, 0.12, 'sine', 0.14, 1900)
+    nota(c, 1400, 1.6, 0.12, 'sine', 0.14, 1900)
+  },
   acerto() {
     const c = audio()
     if (!c) return

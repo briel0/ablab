@@ -6,14 +6,16 @@ import { sfx } from '../../sound'
 import { t } from '../../strings'
 import { Vitoria } from '../../ui/Vitoria'
 import { TOTAL_FASES, type DefFase } from './fases'
-import { Figura } from './Figura'
+import { Figura, somAtivar } from './Figura'
 import { embaralhar, estaMontado, mover, type Estado } from './jogo'
 
 // Uma fase do Robô Embaralhado.
 // Q46: toque na peça vizinha do buraco e ela desliza; a que não pode andar treme, sem contar erro.
 // Q47: a única ajuda é a miniatura da figura montada, sempre à vista.
 // Q49: embaralhamento novo a cada vez, sempre na distância exata da fase.
-// Q51: ao montar, a peça que faltava entra, as linhas somem e o robô comemora do jeito dele.
+// Q51: ao montar, a peça que faltava entra e as linhas somem.
+// Q53, Q57: a figura montada pulsa; o toque faz ela funcionar (ou o robô dançar). A estrela vem ao
+// montar, e os botões ↺ ▶ só depois do primeiro toque, que pode se repetir à vontade.
 
 type Situacao = 'jogando' | 'encaixando' | 'pronto'
 
@@ -30,7 +32,8 @@ export function Fase({ def }: { def: DefFase }) {
   const [estado, setEstado] = useState<Estado>(() => embaralhar(def, def.distancia))
   const [situacao, setSituacao] = useState<Situacao>('jogando')
   const [tremendo, setTremendo] = useState<{ peca: number; vez: number } | null>(null)
-  const [danca, setDanca] = useState<number | null>(null)
+  /** Quantas vezes a criança ativou a figura montada. Muda a chave da animação para ela recomeçar. */
+  const [vez, setVez] = useState(0)
   // Estado também numa ref: toques rápidos chegam antes do próximo render e não podem se perder.
   const estadoRef = useRef(estado)
   const movimentos = useRef(0)
@@ -48,11 +51,7 @@ export function Fase({ def }: { def: DefFase }) {
 
   useEffect(() => {
     if (situacao !== 'encaixando') return
-    const id = setTimeout(() => {
-      setSituacao('pronto')
-      sfx.jeito(robo.value.jeito)
-      setDanca(robo.value.jeito)
-    }, ENCAIXE_MS)
+    const id = setTimeout(() => setSituacao('pronto'), ENCAIXE_MS)
     return () => clearTimeout(id)
   }, [situacao])
 
@@ -77,6 +76,11 @@ export function Fase({ def }: { def: DefFase }) {
     }
   }
 
+  const ativar = () => {
+    somAtivar(def, robo.value)
+    setVez((v) => v + 1)
+  }
+
   const deNovo = () => {
     sfx.toque()
     const novo = embaralhar(def, def.distancia)
@@ -86,7 +90,7 @@ export function Fase({ def }: { def: DefFase }) {
     setEstado(novo)
     setSituacao('jogando')
     setTremendo(null)
-    setDanca(null)
+    setVez(0)
   }
 
   // Peça desenhada: a figura inteira, vista pela janela daquela peça, com o número no canto
@@ -125,9 +129,11 @@ export function Fase({ def }: { def: DefFase }) {
       </div>
       <div class={`re-tabuleiro ${situacao}`} style={{ '--colunas': colunas, '--linhas': linhas, aspectRatio: `${colunas} / ${linhas}` }}>
         {situacao === 'pronto' ? (
-          <svg class="re-inteira" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.roboEmbaralhado.titulo}>
-            <Figura def={def} robo={robo.value} danca={danca} />
-          </svg>
+          <button type="button" class="re-inteira" aria-label={t.roboEmbaralhado.ativar} onClick={ativar}>
+            <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+              <Figura def={def} robo={robo.value} vez={vez} pulsar={vez === 0} />
+            </svg>
+          </button>
         ) : (
           <>
             {Array.from({ length: buraco }, (_, peca) => {
@@ -155,10 +161,10 @@ export function Fase({ def }: { def: DefFase }) {
           </>
         )}
       </div>
-      {situacao === 'pronto' ? (
+      {vez > 0 ? (
         <Vitoria base="/robo-embaralhado" n={n} total={TOTAL_FASES} titulo={t.roboEmbaralhado.titulo} onDeNovo={deNovo} />
       ) : (
-        <p class="legenda">{t.roboEmbaralhado.objetivo}</p>
+        <p class="legenda">{situacao === 'pronto' ? t.roboEmbaralhado.legendaAtivar : t.roboEmbaralhado.objetivo}</p>
       )}
     </main>
   )

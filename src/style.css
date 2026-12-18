@@ -329,7 +329,7 @@ a { color: inherit; }
 .re-tabuleiro {
   position: relative;
   /* O tabuleiro encolhe com a altura da tela; o 2×3 é em pé, então a largura segue a proporção. */
-  width: min(100%, 420px, calc((100dvh - 306px) * var(--colunas) / var(--linhas)));
+  width: min(100%, 420px, calc((100dvh - 318px) * var(--colunas) / var(--linhas)));
   min-width: 200px;
   padding: 6px; border-radius: 20px;
   background: var(--tinta); box-shadow: var(--sombra);
@@ -358,4 +358,86 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .re-peca { transition: none; }
   .re-peca.chegando > div, .re-inteira { animation: none; }
+}
+
+/* Figuras que funcionam (Q53, Q55): a figura montada é um botão; o toque liga as animações. */
+.re-inteira { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; border-radius: 20px; overflow: hidden; }
+.re-inteira > svg { display: block; width: 100%; height: 100%; }
+.fig [class*='fx-'] { transform-box: fill-box; transform-origin: center; }
+.pulsando .fx-alvo { animation: fx-pulsa 1s ease-in-out infinite; }
+@keyframes fx-pulsa { 50% { transform: scale(1.2); } }
+.robo.pulsa .robo-corpo { animation: fx-pulsa-robo 1.2s ease-in-out infinite; transform-origin: 100px 240px; }
+@keyframes fx-pulsa-robo { 50% { transform: scale(1.06); } }
+@keyframes fx-aparece { to { opacity: 1; } }
+@keyframes fx-some { to { opacity: 0; } }
+@keyframes fx-abre { to { transform: scale(1); } }
+
+/* Foguete: botão, luzes da contagem, fumaça e decolagem. */
+.fx-fumaca, .fx-chama { opacity: 0; }
+.ativa .fx-botao { animation: fx-aperta 0.3s ease-out; }
+@keyframes fx-aperta { 50% { transform: scale(0.75); } }
+.ativa .fx-luz { animation: fx-luz 0.15s forwards; }
+.ativa .fx-luz-0 { animation-delay: 0.15s; }
+.ativa .fx-luz-1 { animation-delay: 0.35s; }
+.ativa .fx-luz-2 { animation-delay: 0.55s; }
+@keyframes fx-luz { to { fill: #30a46c; } }
+.ativa .fx-chama { transform-origin: top center; animation: fx-aparece 0.15s 0.7s forwards, fx-tremula 0.12s 0.85s infinite alternate; }
+@keyframes fx-tremula { to { transform: scaleY(1.4); } }
+.ativa .fx-fumaca { animation: fx-fumaca 1.4s 0.75s ease-out forwards; }
+@keyframes fx-fumaca { 0% { opacity: 0; transform: scale(0.3); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(2.2); } }
+.ativa .fx-foguete { animation: fx-decola 2.2s 0.8s ease-in forwards; }
+@keyframes fx-decola { 8% { transform: translateX(-2px); } 16% { transform: translateX(2px); } 24% { transform: none; } 100% { transform: translateY(-260px); } }
+
+/* Semente: o regador inclina, as gotas caem, a planta cresce e a flor abre. */
+.fx-gota { opacity: 0; }
+.ativa .fx-regador { transform-origin: right bottom; animation: fx-rega 2s ease-in-out forwards; }
+@keyframes fx-rega { 20%, 70% { transform: rotate(-28deg); } }
+.ativa .fx-gota { animation: fx-gota 0.5s 3; }
+.ativa .fx-gota-0 { animation-delay: 0.4s; }
+.ativa .fx-gota-1 { animation-delay: 0.55s; }
+.ativa .fx-gota-2 { animation-delay: 0.7s; }
+@keyframes fx-gota { from { opacity: 1; } to { opacity: 1; transform: translateY(58px); } }
+.fx-planta { transform: scaleY(0); }
+.fig .fx-planta { transform-origin: bottom center; }
+.ativa .fx-planta { animation: fx-cresce 1s 1.3s ease-out forwards; }
+@keyframes fx-cresce { to { transform: scaleY(1); } }
+.fx-flor { transform: scale(0); }
+.ativa .fx-flor { animation: fx-abre 0.5s 2.2s cubic-bezier(0.3, 1.6, 0.6, 1) forwards; }
+.ativa .fx-semente { animation: fx-some 0.3s 1.3s forwards; }
+
+/* Torradeira: a alavanca desce, as resistências esquentam, o pão torra e pula. */
+.ativa .fx-alavanca { animation: fx-alavanca 3s forwards; }
+@keyframes fx-alavanca { 8%, 75% { transform: translateY(54px); } 85%, 100% { transform: none; } }
+.ativa .fx-pao { animation: fx-pao 3s forwards; }
+@keyframes fx-pao { 8%, 75% { transform: translateY(40px); } 85% { transform: translateY(-40px); } 92% { transform: translateY(-24px); } 100% { transform: translateY(-30px); } }
+.ativa .fx-resistencia { animation: fx-esquenta 2.3s forwards; }
+@keyframes fx-esquenta { 15% { stroke: #f76b15; } 30%, 90% { stroke: #e5484d; } 100% { stroke: #c9ccd6; } }
+.ativa .fx-tosta { animation: fx-tosta 1.8s 0.4s forwards; }
+@keyframes fx-tosta { to { fill: #c98a3b; } }
+
+/* Fundo do mar: a concha abre e os bichos saem das tocas. */
+.fx-polvo, .fx-caranguejo { transform: scale(0); }
+.fx-peixe { opacity: 0; }
+.ativa .fx-tampa { transform-origin: left bottom; animation: fx-tampa 0.5s ease-out forwards; }
+@keyframes fx-tampa { to { transform: rotate(-35deg); } }
+.ativa .fx-polvo { animation: fx-sai-polvo 0.6s 0.5s cubic-bezier(0.3, 1.5, 0.6, 1) forwards; }
+@keyframes fx-sai-polvo { to { transform: translate(16px, -30px) scale(1); } }
+.ativa .fx-caranguejo { animation: fx-sai-caranguejo 0.6s 0.8s cubic-bezier(0.3, 1.5, 0.6, 1) forwards; }
+@keyframes fx-sai-caranguejo { to { transform: translate(-34px, 2px) scale(1); } }
+.ativa .fx-peixe { animation: fx-nada 2.4s 0.3s ease-in-out forwards; }
+@keyframes fx-nada { 10% { opacity: 1; } 100% { opacity: 1; transform: translateX(110px); } }
+
+/* Ninho: o ovo balança, a casca voa e o filhote aparece. */
+.fx-filhote { transform: scale(0); }
+.fig .fx-filhote, .fig .fx-ovo { transform-origin: bottom center; }
+.ativa .fx-ovo { animation: fx-balanca 0.3s 3 ease-in-out; }
+@keyframes fx-balanca { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+.ativa .fx-casca { animation: fx-casca 0.8s 1s ease-out forwards; }
+@keyframes fx-casca { to { transform: translate(40px, -70px) rotate(40deg); opacity: 0; } }
+.ativa .fx-filhote { animation: fx-abre 0.5s 1.2s cubic-bezier(0.3, 1.6, 0.6, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Sem movimento: a figura pula direto para o resultado. */
+  .ativa [class*='fx-'] { animation-duration: 0.01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+  .pulsando .fx-alvo, .robo.pulsa .robo-corpo { animation: none; }
 }
