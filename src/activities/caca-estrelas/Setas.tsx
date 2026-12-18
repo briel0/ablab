@@ -97,8 +97,9 @@ export function Setas({ onSeta, dica, desativado, onRodar, onApagar, podeRodar, 
           onAcao={onApagar}
         >
           <svg viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M36 22 H88 V78 H36 L10 50 Z" fill="currentColor" />
-            <path d="M50 38 L72 62 M72 38 L50 62" stroke="var(--apagar-fundo)" stroke-width="9" stroke-linecap="round" />
+            {/* Centro óptico: o corpo com o ✕ pesa mais que a ponta, então o desenho vai um pouco à esquerda. */}
+            <path d="M32 22 H86 V78 H32 L8 50 Z" fill="currentColor" />
+            <path d="M45 39 L67 61 M67 39 L45 61"stroke="var(--apagar-fundo)" stroke-width="9" stroke-linecap="round" />
           </svg>
         </Botao>
       )}
