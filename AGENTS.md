@@ -20,7 +20,7 @@ src/router.ts               rotas (/, /adulto, /robo = editar robô, /caca-estre
 src/storage.ts              localStorage com prefixo ablab:v1:, nunca quebra
 src/settings.ts, sound.ts   som ligado/desligado e efeitos sintetizados (Web Audio)
 src/progress.ts             fases concluídas (só marca, nada trava)
-src/analytics.ts            eventos anônimos (provedor a decidir; hoje só console em dev)
+src/analytics.ts            eventos anônimos (provedor a decidir; hoje só console em dev). Visitas: Vercel Web Analytics, em main.tsx
 src/strings.ts              TODOS os textos (pt-BR)
 src/robot/                  modelo do robô, avatar salvo, componente <Robot>, Montar (edição, em /robo)
 src/art/robot/parts.tsx     desenho das peças + o FORMATO DE PEÇA (contrato de encaixe)

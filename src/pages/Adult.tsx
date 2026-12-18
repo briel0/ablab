@@ -42,7 +42,8 @@ function Conteudo() {
       <p>
         Não há conta, cadastro nem anúncios. O robô montado e as fases concluídas ficam guardados{' '}
         <strong>só neste aparelho</strong>, no navegador. Para melhorar as atividades, o site pode registrar números
-        anônimos, como "a fase 7 foi concluída em 3 tentativas", sem nada que identifique a criança ou o aparelho.
+        anônimos, como "a fase 7 foi concluída em 3 tentativas", sem nada que identifique a criança ou o aparelho. As visitas
+        são contadas pelo Vercel Web Analytics, sem cookies: página aberta, país e tipo de aparelho e navegador.
       </p>
 
       <h2>Para não perder o robô e as estrelas</h2>
