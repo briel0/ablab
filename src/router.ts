@@ -1,4 +1,5 @@
 import { signal } from '@preact/signals'
+import { procurarVersaoNova, temVersaoNova } from './atualizacao'
 
 // Roteador mínimo. Cada fase tem endereço próprio para o link no chat do Zoom (ex.: /caca-estrelas/4, /robo-embaralhado/7).
 export type Rota =
@@ -28,6 +29,13 @@ const temJanela = typeof window !== 'undefined'
 export const rota = signal<Rota>(temJanela ? lerRota(location.pathname) : { nome: 'inicio' })
 
 export function ir(caminho: string, substituir = false): void {
+  // Com versão nova esperando, a troca de tela carrega a página de verdade (Q67).
+  if (temVersaoNova()) {
+    if (substituir) location.replace(caminho)
+    else location.assign(caminho)
+    return
+  }
+  procurarVersaoNova()
   if (substituir) history.replaceState(null, '', caminho)
   else history.pushState(null, '', caminho)
   rota.value = lerRota(location.pathname)
@@ -37,6 +45,7 @@ export function ir(caminho: string, substituir = false): void {
 /** Links normais (<a href="/caca-estrelas">) viram navegação interna, sem recarregar. */
 export function instalarRoteador(): void {
   window.addEventListener('popstate', () => {
+    if (temVersaoNova()) return location.reload()
     rota.value = lerRota(location.pathname)
   })
   document.addEventListener('click', (e) => {

@@ -20,6 +20,7 @@ src/router.ts               rotas (/, /adulto, /robo = editar robô, /caca-estre
 src/storage.ts              localStorage com prefixo ablab:v1:, nunca quebra
 src/settings.ts, sound.ts   som ligado/desligado e efeitos sintetizados (Web Audio)
 src/progress.ts             fases concluídas (só marca, nada trava)
+src/atualizacao.ts          versão nova depois de um deploy: procura e aplica na troca de tela (Q67)
 src/analytics.ts            eventos anônimos (provedor a decidir; hoje só console em dev). Visitas: Vercel Web Analytics, em main.tsx
 src/strings.ts              TODOS os textos (pt-BR)
 src/robot/                  modelo do robô, avatar salvo, componente <Robot>, Montar (edição, em /robo)
@@ -93,6 +94,7 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 | 64 | Final do Robô Embaralhado | **Sem final de programação**: o jogo termina no 4×4 (Q44), com 12 fases. Foram construídos e removidos (18/12/2026) "programe o robô" (fila de setas no buraco: só repetia a sequência do Caça-Estrelas) e "o truque ★" (função pronta: opcional, e com o toque direto sempre mais fácil a criança nunca usaria). Descartados no papel: desfazer (a criança contorna montando direto) e ordenar só com números (seco, resolve um caso só). **Regra:** mecânica de programação só entra num jogo se a criança **precisar** dela e se ela nascer do próprio jogo. O pensamento computacional do Robô Embaralhado é planejar e decompor |
 | 65 | Ideia em aberto | **Criar o desafio**: a criança embaralha a figura montada e passa para um colega ou o professor resolver no Zoom (sugestão do ChatGPT e do Gemini). Observar em aula antes de construir. "Ensine o robô" (regra condicional que resolve vários casos) e ordenação ficam para o card **Fila de robôs** |
 | 66 | Legenda e pistas | **Revisa a Q58:** a legenda **não some** em tela baixa, vira uma linha só de 16 px (os adultos que testaram não entendiam sem ela). No consertar, duas pistas visuais: seta tocada antes do passo faz os passos pulsarem; passo escolhido faz as 4 setas pulsarem. Nenhuma aponta o passo errado. Também: `touch-action: manipulation` em todo botão (toque duplo dava zoom no iPhone) e `color-scheme: only light` (Samsung Internet escurecia o site) (18/12/2026) |
+| 67 | Atualização após deploy | Quem está com o site aberto passa para a versão nova **na próxima troca de tela**, nunca no meio de uma fase. Procura versão nova a cada 5 min, ao voltar para a aba e a cada troca de tela. Recarregar na hora e botão "atualizar" foram descartados (18/12/2026) |
 | 16 | Setas | 5 blocos × 3 fases: toque imediato (hipótese nossa), planejar + ▶, obstáculos, conserte o programa, repetição. Ordem do Code.org Course A |
 | 17 | Tema | Claro e colorido; editor continua escuro; compartilham logo, `#3da5ff` e o robô. A cor nunca é a única pista |
 | 18–19 | Arte | GPT/outros geradores (o Gabriel roda, Claude escreve os prompts) fazem ilustrações e arte conceitual; as peças do robô são redesenhadas em SVG no formato de `parts.tsx` |
