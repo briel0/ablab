@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { executar, MAX_VEZES, mover, PASSO, proximoPasso, type Direcao, type Mapa, type Passo } from './jogo'
+import { executar, igual, MAX_VEZES, mover, PASSO, proximoPasso, simular, type Direcao, type Mapa, type Passo } from './jogo'
 import { FASES } from './mapas'
 import { TOTAL_FASES } from './fases'
 
@@ -52,6 +52,22 @@ describe('executar', () => {
   })
 })
 
+describe('simular', () => {
+  it('roda o programa inteiro sem parar na estrela', () => {
+    const r = simular(mapa, [p('baixo'), p('direita', 2), p('cima'), p('baixo')])
+    expect(r).toMatchObject({ fim: { x: 2, y: 1 }, bateu: false })
+    expect(r.quadros).toHaveLength(5)
+  })
+  it('para onde bateu e ignora o resto do programa', () => {
+    const r = simular(mapa, [p('baixo'), p('direita', 3), p('cima')])
+    expect(r).toMatchObject({ fim: { x: 2, y: 1 }, bateu: true })
+    expect(r.quadros.at(-1)).toEqual({ pos: { x: 2, y: 1 }, passo: 1, bateu: true })
+  })
+  it('programa vazio fica no início', () => {
+    expect(simular(mapa, []).fim).toEqual(mapa.inicio)
+  })
+})
+
 // Procura um programa de até `limite` passos (com repetição até MAX_VEZES) que chegue na estrela.
 function temSolucao(m: Mapa, limite: number, comRepeticao: boolean): boolean {
   const opcoes: Passo[] = DIRS.flatMap((dir) => (comRepeticao ? [1, 2, 3, 4, 5].map((v) => p(dir, v)) : [p(dir)]))
@@ -65,7 +81,8 @@ function temSolucao(m: Mapa, limite: number, comRepeticao: boolean): boolean {
 }
 
 describe('fases', () => {
-  it('as 15 fases existem', () => {
+  it('as 18 fases existem', () => {
+    expect(TOTAL_FASES).toBe(18)
     for (let n = 1; n <= TOTAL_FASES; n++) expect(FASES[n], `fase ${n}`).toBeDefined()
   })
 
@@ -78,6 +95,11 @@ describe('fases', () => {
       } else if (def.modo === 'programa') {
         expect(proximoPasso(def.mapa, def.mapa.inicio), nome).not.toBeNull()
         expect(temSolucao(def.mapa, def.limite!, false), nome).toBe(true)
+      } else if (def.modo === 'prever') {
+        // a resposta é onde a simulação para, e o robô sai do lugar
+        const r = simular(def.mapa, def.programa!)
+        expect(r.fim, nome).toEqual(def.mapa.alvo)
+        expect(igual(r.fim, def.mapa.inicio), nome).toBe(false)
       } else if (def.modo === 'repetir') {
         expect(temSolucao(def.mapa, def.limite!, true), nome).toBe(true)
         // e não dá para resolver sem o ×: o limite obriga a repetição
@@ -92,6 +114,22 @@ describe('fases', () => {
         expect(consertos.some((c) => executar(def.mapa, c).resultado === 'chegou'), nome).toBe(true)
       }
     }
+  })
+
+  it('prever cresce uma ideia por fase (Q61)', () => {
+    const [f16, f17, f18] = [16, 17, 18].map((n) => FASES[n]!)
+    expect([f16, f17, f18].every((f) => f.modo === 'prever')).toBe(true)
+    // 16: setas simples, sem parede
+    expect(f16.programa!.every((q) => q.vezes === 1)).toBe(true)
+    expect(f16.mapa.paredes).toHaveLength(0)
+    // 17: com ×, sem batida
+    expect(f17.programa!.some((q) => q.vezes > 1)).toBe(true)
+    expect(simular(f17.mapa, f17.programa!).bateu).toBe(false)
+    // 18: com ×, bate numa parede e passos ficam sem rodar
+    const r = simular(f18.mapa, f18.programa!)
+    expect(f18.programa!.some((q) => q.vezes > 1)).toBe(true)
+    expect(r.bateu).toBe(true)
+    expect(r.quadros.at(-1)!.passo).toBeLessThan(f18.programa!.length - 1)
   })
 
   it('repetições cabem no limite do ×', () => {

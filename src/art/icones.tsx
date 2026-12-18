@@ -190,6 +190,15 @@ const Repetir = () => (
   </Icone>
 )
 
+// Prever (Q60): o alfinete de "é aqui", o palpite da criança no mapa.
+const Prever = () => (
+  <Icone>
+    <path d="M50 92 C34 70 20 56 20 38 A30 30 0 0 1 80 38 C80 56 66 70 50 92 Z" fill="#e5484d" />
+    <circle cx="50" cy="38" r="13" fill="#fff" />
+    <circle cx="50" cy="38" r="5" fill="#ffc53d" stroke="none" />
+  </Icone>
+)
+
 // ---------- Blocos do Robô Embaralhado: o tamanho da grade, com o buraco no canto ----------
 
 function Grade({ colunas, linhas }: { colunas: number; linhas: number }) {
@@ -232,6 +241,7 @@ export const ICONE_BLOCO: Record<string, ComponentType> = {
   desviar: Desviar,
   consertar: Consertar,
   repetir: Repetir,
+  prever: Prever,
 }
 
 // ---------- "Sem enfeite" ----------

@@ -6,6 +6,7 @@ import { ListaFases } from '../../ui/ListaFases'
 import { TopBar } from '../../ui/TopBar'
 import { BLOCOS, TOTAL_FASES } from './fases'
 import { FaseImediata } from './FaseImediata'
+import { FasePrever } from './FasePrever'
 import { FasePrograma } from './FasePrograma'
 import { FASES } from './mapas'
 
@@ -39,7 +40,13 @@ function Fase({ n }: { n: number }) {
         <TopBar voltar="/caca-estrelas">
           <span class="fase-numero">{t.fase(n)}</span>
         </TopBar>
-        {def.modo === 'imediato' ? <FaseImediata key={n} n={n} mapa={def.mapa} /> : <FasePrograma key={n} n={n} def={def} />}
+        {def.modo === 'imediato' ? (
+          <FaseImediata key={n} n={n} mapa={def.mapa} />
+        ) : def.modo === 'prever' ? (
+          <FasePrever key={n} n={n} def={def} />
+        ) : (
+          <FasePrograma key={n} n={n} def={def} />
+        )}
       </div>
     )
   }

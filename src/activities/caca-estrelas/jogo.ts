@@ -72,6 +72,24 @@ export function executar(mapa: Mapa, programa: Passo[]): { quadros: Quadro[]; re
   return { quadros, resultado: 'parou' }
 }
 
+/**
+ * Bloco 6, "prever" (Q60–62): roda o programa inteiro sem olhar para a estrela e diz onde o robô para.
+ * Se bater, para ali mesmo e o resto do programa não roda (a pegadinha da fase 18).
+ */
+export function simular(mapa: Mapa, programa: Passo[]): { quadros: Quadro[]; fim: Pos; bateu: boolean } {
+  const quadros: Quadro[] = []
+  let pos = mapa.inicio
+  for (let i = 0; i < programa.length; i++) {
+    for (let k = 0; k < programa[i].vezes; k++) {
+      const r = mover(mapa, pos, programa[i].dir)
+      quadros.push({ pos: r.pos, passo: i, bateu: r.bateu })
+      if (r.bateu) return { quadros, fim: pos, bateu: true }
+      pos = r.pos
+    }
+  }
+  return { quadros, fim: pos, bateu: false }
+}
+
 /** Onde o robô termina se o programa rodar sem bater (para a dica). Null se bater. */
 export function fimDoPrograma(mapa: Mapa, programa: Passo[]): Pos | null {
   const { quadros, resultado } = executar(mapa, programa)

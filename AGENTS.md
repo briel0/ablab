@@ -26,7 +26,8 @@ src/robot/                  modelo do robô, avatar salvo, componente <Robot>, M
 src/art/robot/parts.tsx     desenho das peças + o FORMATO DE PEÇA (contrato de encaixe)
 src/activities/registry.ts  catálogo (ativas e "em breve") + objetivos para adultos
 src/activities/caca-estrelas/ atividade Caça-Estrelas, carregada sob demanda: FaseImediata (bloco 1),
-                            FasePrograma (blocos 2–5), Tabuleiro, Setas, jogo.ts (lógica pura), mapas.ts (as 15 fases)
+                            FasePrograma (blocos 2–5), FasePrever (bloco 6), Tabuleiro, Setas, jogo.ts (lógica pura),
+                            mapas.ts (as 18 fases)
 src/activities/robo-embaralhado/ atividade Robô Embaralhado (quebra-cabeça deslizante), sob demanda: jogo.ts
                             (movimento, distância exata por IDA*, embaralhador), fases.ts (as 12 fases), Figura, Figuras (as 8
                             que funcionam ao toque), Cenarios, Fase
@@ -85,6 +86,16 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 | 57 | Ordem | A **estrela vem ao montar**; os botões ↺ ▶ aparecem **depois do primeiro toque**, que pode se repetir quantas vezes a criança quiser |
 | 58 | Tela cheia nas setas | As fases do Caça-Estrelas **cabem inteiras na tela e não rolam nem arrastam**. O número da fase vai para a barra do topo; o tabuleiro fica com o espaço que sobrar; em tela baixa a legenda some e setas e fila encolhem (18/12/2026) |
 | 59 | Nome na tela inicial | O **AbLab sai do topo** da tela inicial e vai para o **rodapé**, ao lado de "Para pais e professores" (fica também como título invisível, para leitor de tela). A criança não lê o nome, e o vão entre ele e o som desequilibrava o topo (18/12/2026) |
+| 60 | Final do Caça-Estrelas | Cada jogo ganha uma **etapa final de "consumação"**, mais perto de matemática e lógica de programação. No Caça-Estrelas é o **bloco 6, "prever"** (fases 16–18): o programa vem pronto e a criança diz onde o robô vai parar. Repetir um grupo (`repetir 3× [→ ↑]`) e o visual de blocos de encaixe ficam para depois (18/12/2026) |
+| 61 | Progressão do prever | 16 = setas simples · 17 = com ×N · 18 = ×N + parede em que o robô bate no meio (precisa simular passo a passo, não só somar setas) |
+| 62 | Palpite | Tocar na casa só marca; **▶** roda, com o passo da fila acendendo enquanto o robô anda. Errou: a casa errada fica **riscada** no palpite seguinte. O tabuleiro começa sem estrela; ela aparece onde o robô para quando o palpite está certo |
+| 63 | Programas do prever | **Fixos** em `mapas.ts`, para a turma discutir o mesmo tabuleiro no Zoom |
+| 64 | Final do Robô Embaralhado | **Bloco 5, "programe o robô"** (fases 13–15), depois do 4×4. Mais fácil no motor que o 4×4; a dificuldade é planejar tudo antes do ▶ |
+| 65 | Mecânica do bloco 5 | O buraco vira um **robozinho** (o da criança, pequeno) que anda na direção da seta e troca de lugar com a peça: mesma regra do Caça-Estrelas. Fila com as 4 setas e ⌫, sem ×N. Tocar nas peças não funciona nesse bloco (exceção à Q46). Na vitória o robozinho sai e a peça que falta entra (Q51) |
+| 66 | Distâncias do bloco 5 | 13 = 2×2 a 2 · 14 = 2×3 a 3 · 15 = 3×3 a 4 movimentos. Hipótese a calibrar em aula |
+| 67 | Embaralhamento do bloco 5 | **Sorteado** na distância exata, como na Q49 |
+| 68 | Erro no bloco 5 | Andar para fora do tabuleiro deixa o robô tonto. Programa que não resolve: o tabuleiro volta ao embaralhamento inicial e a **fila fica** para consertar. **Qualquer caminho que resolve vale**; o tamanho do programa vai só para os eventos anônimos (Q52) |
+| 69 | Figuras do bloco 5 | **Reaproveitadas**, sem o robô na figura (para não confundir com o robozinho): foguete (13), torradeira (14), ninho (15), com o tocar para ativar (Q53) e a miniatura ao lado (Q47) |
 | 16 | Setas | 5 blocos × 3 fases: toque imediato (hipótese nossa), planejar + ▶, obstáculos, conserte o programa, repetição. Ordem do Code.org Course A |
 | 17 | Tema | Claro e colorido; editor continua escuro; compartilham logo, `#3da5ff` e o robô. A cor nunca é a única pista |
 | 18–19 | Arte | GPT/outros geradores (o Gabriel roda, Claude escreve os prompts) fazem ilustrações e arte conceitual; as peças do robô são redesenhadas em SVG no formato de `parts.tsx` |
@@ -110,4 +121,6 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 - [x] Robô Embaralhado: cenários em SVG das fases 1–6 e brainstorm de temas (17/12/2026)
 - [x] Robô Embaralhado: ilustrações das fases 7–12, geradas no GPT (17/12/2026)
 - [x] Robô Embaralhado (Q53–57): tocar para ativar, robô só em 1/4/7/10, 8 figuras em SVG, imagem da fase 10 regerada (17/12/2026)
+- [x] Caça-Estrelas bloco 6, "prever" (Q60–63): fases 16–18, palpite com casa riscada (18/12/2026)
+- [ ] Robô Embaralhado bloco 5, "programe o robô" (Q64–69): fases 13–15, robozinho no buraco com fila de setas
 - [ ] Guia por fase na área de adultos, depois de observar as primeiras aulas

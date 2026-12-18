@@ -18,7 +18,7 @@ export const ATIVIDADES: Atividade[] = [
     cor: '#3da5ff',
     ativa: true,
     objetivo:
-      'Programar o próprio robô com setas para chegar à estrela: o que cada comando faz, sequência (planejar antes de executar), rotas com obstáculos, depuração (achar o erro) e repetição.',
+      'Programar o próprio robô com setas para chegar à estrela: o que cada comando faz, sequência (planejar antes de executar), rotas com obstáculos, depuração (achar o erro), repetição e, no fim, ler um programa pronto e prever onde o robô vai parar.',
   },
   {
     id: 'robo-embaralhado',

@@ -29,6 +29,8 @@ export const t = {
     objetivoPrograma: 'Monte o caminho e aperte ▶',
     objetivoConsertar: 'Uma seta está errada. Toque nela e troque!',
     objetivoRepetir: 'Toque numa seta da fila para repetir',
+    objetivoPrever: 'Onde o robô vai parar? Toque na casa e aperte ▶',
+    casa: (linha: number, coluna: number) => `Casa da linha ${linha}, coluna ${coluna}`,
     rodar: 'Rodar o programa',
     apagar: 'Apagar a última seta',
     passo: (n: number, nome: string, vezes: number) => `Passo ${n}: ${nome}${vezes > 1 ? `, ${vezes} vezes` : ''}`,

@@ -37,7 +37,7 @@ interface Props {
 }
 
 /** Botão que responde no pointerdown (o click espera o dedo subir) e também no teclado. */
-function Botao(props: { class: string; label: string; disabled?: boolean; onAcao: () => void; children: preact.ComponentChildren }) {
+export function Botao(props: { class: string; label: string; disabled?: boolean; onAcao: () => void; children: preact.ComponentChildren }) {
   return (
     <button
       type="button"
