@@ -326,7 +326,7 @@ a { color: inherit; }
 .re-topo { display: flex; align-items: center; gap: 10px; }
 .re-topo .fase-numero { white-space: nowrap; }
 /* Q47: a figura montada fica sempre à vista, como modelo. */
-.re-miniatura { display: block; height: 64px; width: auto; border-radius: 10px; border: 3px solid var(--linha); background: var(--papel); }
+.re-miniatura { display: block; box-sizing: content-box; height: 57px; width: auto; border-radius: 10px; border: 3px solid var(--linha); background: var(--papel); }
 .re-tabuleiro {
   position: relative;
   /* O tabuleiro encolhe com a altura da tela; o 2×3 é em pé, então a largura segue a proporção. */
