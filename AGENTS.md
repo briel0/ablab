@@ -74,7 +74,7 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 | 47 | Ajuda | Só a **miniatura da figura montada**, fixa ao lado do tabuleiro. Sem dica, sem recomeçar, sem desfazer (desfazer é tocar de novo na peça que andou) |
 | 48 | Fases | 4 blocos × 3 = **12 fases**. Distância exata até a solução: 2×2 = 1, 2, 3 · 2×3 = 3, 5, 8 · 3×3 = 4, 8, 12 · 4×4 = 6, 10, 15. Hipótese a calibrar em aula |
 | 49 | Embaralhamento | **Sorteado a cada vez**, sempre na distância exata da fase (o solucionador confere). No Zoom cada criança tem um tabuleiro diferente: o professor ensina a regra e a estratégia, não a sequência. Os testes validam o gerador |
-| 50 | Cenários | **12 ilustrações geradas no GPT**, uma por fase, com o robô em SVG por cima. Temas comparados entre GPT e Gemini; prompts em `docs/arte-prompts.md`. Até chegarem, cenário provisório em SVG |
+| 50 | Cenários | **Fases 1–6 em SVG** no código (jardim, praia, quarto de brinquedos, parque de diversões, floresta, festa). **Fases 7–12 com ilustração do GPT** (cidade de blocos, fundo do mar, dinossauros, fábrica de robôs, doces, estação espacial), temas do brainstorm GPT × Gemini. As ilustrações **não podem destoar** do estilo atual: base de estilo + `arte/4-cenarios/referencia-estilo.png` anexada; prompts em `docs/arte-prompts.md` |
 | 51 | Vitória | A peça que falta (canto inferior direito) entra, as linhas somem, o robô faz o **jeito** dele, a fase ganha estrela e aparece o botão da próxima |
 | 52 | Contador | **Nada na tela.** Movimentos feitos e mínimo possível vão só para os eventos anônimos, para calibrar a tabela da Q48 |
 | 16 | Setas | 5 blocos × 3 fases: toque imediato (hipótese nossa), planejar + ▶, obstáculos, conserte o programa, repetição. Ordem do Code.org Course A |
@@ -99,5 +99,6 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 - [ ] Provedor dos eventos anônimos: comparar custo (GoatCounter grátis é só não comercial; Vercel custom events no Hobby é limitado)
 - [ ] `/editor`: rewrite deste projeto para o `ablab-editor`, com `base: '/editor/'` no Vite de lá e redirecionamento de `ablab-eight.vercel.app`
 - [x] Robô Embaralhado (Q43–52): lógica, fases, tela e cenários provisórios (17/12/2026)
-- [ ] Robô Embaralhado: as 12 ilustrações (brainstorm GPT × Gemini, depois geração)
+- [x] Robô Embaralhado: cenários em SVG das fases 1–6 e brainstorm de temas (17/12/2026)
+- [ ] Robô Embaralhado: ilustrações das fases 7–12 (prompts prontos em `docs/arte-prompts.md`)
 - [ ] Guia por fase na área de adultos, depois de observar as primeiras aulas

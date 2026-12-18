@@ -1,5 +1,6 @@
 import type { Robo } from '../../robot/model'
 import { Robot } from '../../robot/Robot'
+import { CENARIOS } from './Cenarios'
 import { BLOCOS, type DefFase } from './fases'
 
 // A figura que a criança remonta (Q45, Q50): o robô dela sobre um cenário.
@@ -11,13 +12,17 @@ const TINTA = '#2b2d42'
 export function Figura({ def, robo, danca = null }: { def: DefFase; robo: Robo; danca?: number | null }) {
   const W = def.colunas * 100
   const H = def.linhas * 100
-  // Robô em pé (5:6), centralizado, com os pés perto do chão.
-  const altura = Math.min(H * 0.78, W * 0.85 * 1.2)
+  // Robô em pé (5:6), centralizado, com os pés perto do chão. No 2×3 (em pé) a largura limita,
+  // e sobra uma faixa nas laterais para o cenário.
+  const altura = Math.min(H * 0.78, W * 0.7 * 1.2)
+  const Cenario = CENARIOS[def.n]
   const largura = altura / 1.2
   return (
     <g>
       {def.imagem ? (
         <image href={def.imagem} width={W} height={H} preserveAspectRatio="xMidYMid slice" />
+      ) : Cenario ? (
+        <Cenario />
       ) : (
         <CenarioProvisorio def={def} />
       )}
@@ -31,7 +36,7 @@ export function Figura({ def, robo, danca = null }: { def: DefFase; robo: Robo; 
   )
 }
 
-// ---------- Cenário provisório, até chegarem as ilustrações (Q50) ----------
+// ---------- Cenário provisório das fases 7 a 12, até chegarem as ilustrações (Q50) ----------
 // Um tema por tamanho, e um enfeite em cada peça, para nenhuma peça ser só fundo liso.
 
 const TEMAS = [

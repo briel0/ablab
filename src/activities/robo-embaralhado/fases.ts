@@ -59,7 +59,7 @@ export interface DefFase extends Tamanho {
   n: number
   bloco: Bloco
   distancia: number
-  /** Cenário gerado no GPT (Q50), em public/. Sem ele, entra o cenário provisório em SVG. */
+  /** Cenário gerado no GPT para as fases 7 a 12 (Q50), em public/. Sem ele, entra o cenário provisório. */
   imagem?: string
 }
 

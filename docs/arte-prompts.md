@@ -120,60 +120,129 @@ do robô cada um encaixa (cabeça, costas, lado).
 
 ## Rodada 4: cenários do Robô Embaralhado (Q50)
 
-Aqui a imagem do GPT **vai para o site** (não é só referência): é o fundo de cada fase do
-quebra-cabeça deslizante, e o robô da criança é desenhado em SVG por cima, no centro. São 12 cenários,
-um por fase. Exporte em **WebP** e salve em `public/robo-embaralhado/fase-N.webp`; depois é só me
-avisar que eu ligo a imagem na fase (lista `IMAGENS` em `src/activities/robo-embaralhado/fases.ts`).
+As fases 1 a 6 têm cenário em SVG, desenhado no código (`src/activities/robo-embaralhado/Cenarios.tsx`).
+As fases **7 a 12** recebem ilustração do GPT, que aqui **vai para o site** (não é só referência):
+é o fundo da fase, e o robô da criança é desenhado em SVG por cima, no centro.
 
-| Fases | Tabuleiro | Proporção | Tamanho do arquivo |
+**A imagem não pode destoar do site.** Por isso:
+
+1. Cole a **base de estilo** no início da conversa.
+2. **Anexe `arte/4-cenarios/referencia-estilo.png`**: são os 6 cenários em SVG com o robô. A imagem
+   gerada tem que parecer da mesma família.
+3. Gere uma fase por vez e compare com a referência antes de seguir. Se vier com gradiente, textura,
+   sombra, brilho ou traço fino, peça de novo apontando o problema.
+
+Exporte em **WebP**, salve em `public/robo-embaralhado/fase-N.webp` e me avise que eu ligo a imagem
+na fase (lista `IMAGENS` em `src/activities/robo-embaralhado/fases.ts`).
+
+Os temas saíram do brainstorm no GPT e no Gemini (17/12/2026). Reservas: vila de gelo, fazenda,
+ilha do tesouro, castelo nas nuvens.
+
+| Fase | Tabuleiro | Tema | Tamanho |
 |---|---|---|---|
-| 1–3 | 2×2 | quadrada 1:1 | 800×800 |
-| 4–6 | 2×3 | em pé 2:3 | 800×1200 |
-| 7–9 | 3×3 | quadrada 1:1 | 900×900 |
-| 10–12 | 4×4 | quadrada 1:1 | 1000×1000 |
+| 7 | 3×3 | Cidade de blocos | 900×900 |
+| 8 | 3×3 | Fundo do mar | 900×900 |
+| 9 | 3×3 | Vale dos dinossauros | 900×900 |
+| 10 | 4×4 | Fábrica de robôs | 1000×1000 |
+| 11 | 4×4 | Reino dos doces | 1000×1000 |
+| 12 | 4×4 | Estação espacial e planetas | 1000×1000 |
 
-### 4a. Brainstorm de temas (rodar no GPT e no Gemini, e comparar)
+### Onde o robô fica
 
-Cole sem a base de estilo; aqui ainda não é para gerar imagem.
+O robô cobre um retângulo no centro: de 17% a 83% da largura e de 17% a 95% da altura. O que for
+desenhado ali fica escondido. Os elementos vão na **faixa de cima** (os 17% do topo, na largura
+toda) e nas **duas faixas laterais**, do topo até o chão. Nas fases 3×3, cada peça da borda (8)
+precisa de um elemento próprio; nas 4×4, cada peça da borda (12).
 
-```
-Estou fazendo um quebra-cabeça deslizante (como o 8-puzzle e o 15-puzzle) para crianças de 6 a 8 anos.
-A figura a remontar é o robozinho da própria criança, desenhado no centro, de pé, sobre um cenário.
-Preciso de 12 cenários, um por fase, nesta ordem de dificuldade:
-- fases 1 a 3: tabuleiro 2×2 (4 pedaços)
-- fases 4 a 6: tabuleiro 2×3, em pé (6 pedaços)
-- fases 7 a 9: tabuleiro 3×3 (9 pedaços)
-- fases 10 a 12: tabuleiro 4×4 (16 pedaços)
-
-Regras:
-- Lugares que crianças de 6 a 8 anos reconhecem e acham divertidos (ex.: parque, fundo do mar,
-  espaço, cidade de blocos, floresta, festa). Estilos e gêneros, nunca personagens, marcas ou
-  lugares de franquias (nada de Minecraft, Roblox, Pokémon, Disney).
-- Nos tabuleiros maiores, cada pedaço precisa ter algo próprio e fácil de reconhecer (um objeto,
-  uma cor), senão a criança não sabe onde vai cada um. O miolo fica livre para o robô.
-- Os 12 devem ser bem diferentes entre si, e a sequência deve dar vontade de ver o próximo.
-
-Para cada fase, me dê: o tema em poucas palavras, 4 a 8 elementos espalhados pelo cenário
-(dizendo mais ou menos onde ficam: cantos, bordas, chão, céu) e a cor dominante.
-```
-
-Traga as duas listas e a gente escolhe os 12 temas juntos antes de gerar.
-
-### 4b. Geração (um por fase, depois da base de estilo)
+### Prompt (um por fase, depois da base de estilo e com a referência anexada)
 
 ```
-Desenhe o CENÁRIO de fundo para um quebra-cabeça deslizante, no estilo da base, sem nenhum
-personagem: um robô será colocado depois, de pé, no centro.
+Anexei uma imagem de referência: são cenários do meu jogo com o robozinho por cima. Desenhe um
+CENÁRIO NOVO da mesma família visual: mesmo traço grosso #2b2d42, mesmas cores chapadas, mesma
+simplicidade. O cenário não pode ter mais detalhe, textura ou sombra do que os da referência.
+Sem nenhum personagem e sem robô: o robô será colocado depois, no centro.
 
-Tema: [TEMA DA FASE]
-Elementos: [ELEMENTOS, com a posição de cada um]
+Tema: [TEMA]
+Elementos:
+[LISTA]
 
-- Formato [PROPORÇÃO] ([TAMANHO]), cenário ocupando a imagem inteira, sem moldura e sem margem.
-- O chão ocupa mais ou menos o quinto de baixo da imagem.
-- A faixa central (do meio para baixo) fica mais calma, com poucos detalhes, porque o robô vai ali.
-- Espalhe os elementos para que cada parte de uma grade [GRADE] tenha pelo menos um detalhe próprio
-  e diferente dos vizinhos; nada de áreas grandes de cor lisa repetida.
+- Imagem quadrada, cenário ocupando a imagem inteira, sem moldura e sem margem.
+- Céu ou parede liso na parte de cima e chão liso ocupando o quinto de baixo, como na referência.
+- O retângulo central (de 17% a 83% da largura e de 17% a 95% da altura) fica vazio: só o fundo
+  liso, porque o robô cobre essa área.
 - Sem texto, letras ou números.
+```
+
+**Fase 7: cidade de blocos** (3×3)
+```
+- canto superior esquerdo: sol quadrado amarelo
+- topo, no meio: helicóptero amarelo de blocos
+- canto superior direito: alto de um prédio vermelho com antena
+- lateral esquerda, no meio: semáforo verde
+- lateral direita, no meio: árvore em forma de cubo verde
+- canto inferior esquerdo: carrinho azul de blocos
+- canto inferior direito: hidrante vermelho
+- chão cinza-claro de asfalto, liso
+```
+
+**Fase 8: fundo do mar** (3×3)
+```
+- canto superior esquerdo: raios de sol entrando pela superfície
+- topo, no meio: cardume de peixinhos amarelos em arco
+- canto superior direito: tartaruga verde nadando
+- lateral esquerda, no meio: água-viva rosa
+- lateral direita, no meio: âncora marrom com bolhas
+- canto inferior esquerdo: coral roxo e um polvo azul
+- canto inferior direito: baú de tesouro dourado
+- fundo azul-médio liso, chão de areia bege
+```
+
+**Fase 9: vale dos dinossauros** (3×3)
+```
+- canto superior esquerdo: vulcão soltando uma nuvenzinha
+- topo, no meio: sol laranja
+- canto superior direito: pterossauro voando
+- lateral esquerda, no meio: palmeira
+- lateral direita, no meio: dinossauro pescoçudo amigável, verde
+- canto inferior esquerdo: ovo rachado
+- canto inferior direito: osso de fóssil na terra
+- céu creme-alaranjado liso, chão de terra
+```
+
+**Fase 10: fábrica de robôs** (4×4)
+```
+- canto superior esquerdo: engrenagem grande amarela
+- topo: tubos coloridos atravessando (vermelho, azul, verde), cada trecho de uma cor
+- canto superior direito: braço mecânico laranja
+- lateral esquerda, de cima para baixo: painel de botões, alavanca, lâmpada de aviso
+- lateral direita, de cima para baixo: bateria verde, monitor com onda, caixa de parafusos
+- canto inferior esquerdo: caixa de ferramentas vermelha
+- canto inferior direito: pilha de peças (porca, mola, parafuso)
+- parede azul-acinzentada lisa, chão cinza
+```
+
+**Fase 11: reino dos doces** (4×4)
+```
+- canto superior esquerdo: sol de pirulito em espiral
+- topo: nuvens de algodão-doce rosa e azul, uma em cada trecho
+- canto superior direito: bengala doce listrada
+- lateral esquerda, de cima para baixo: árvore de sorvete, rosquinha, bombom
+- lateral direita, de cima para baixo: cascata de chocolate, jujubas, biscoito
+- canto inferior esquerdo: cupcake com cereja
+- canto inferior direito: lago de gelatina roxa
+- céu rosa-claro liso, chão de biscoito bege
+```
+
+**Fase 12: estação espacial e planetas** (4×4)
+```
+- canto superior esquerdo: planeta com anéis laranja
+- topo: estrelas cadentes, uma em cada trecho, de cores diferentes
+- canto superior direito: foguete vermelho
+- lateral esquerda, de cima para baixo: satélite azul, cometa, lua crescente
+- lateral direita, de cima para baixo: janela redonda mostrando a Terra, asteroide roxo, estrela grande
+- canto inferior esquerdo: cratera com bandeirinha
+- canto inferior direito: telescópio dourado
+- espaço azul-escuro liso com pontinhos de estrela, chão metálico cinza da estação
 ```
 
 ## Depois (quando o estilo estiver fechado)
