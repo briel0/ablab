@@ -11,6 +11,8 @@ export const t = {
   adultos: 'Para pais e professores',
 
   editarRobo: 'Editar meu robô',
+  naoAbriu: 'Não deu para abrir esta tela. Confira a internet.',
+  tentarDeNovo: 'Tentar de novo',
 
   // Comuns às atividades com fases
   fase: (n: number) => `Fase ${n}`,

@@ -30,6 +30,15 @@ export function apagar(chave: string): void {
   }
 }
 
+/** Avisa quando outra aba do site muda esta chave (o evento `storage` só chega nas outras abas). */
+export function aoMudarEmOutraAba(chave: string, fn: () => void): void {
+  if (typeof window === 'undefined') return
+  window.addEventListener('storage', (e) => {
+    // key null = a outra aba limpou tudo
+    if (e.key === null || e.key === PREFIX + chave) fn()
+  })
+}
+
 /** Inteiro em [0, limite). Usado pelas validações. */
 export function indice(v: unknown, limite: number): v is number {
   return Number.isInteger(v) && (v as number) >= 0 && (v as number) < limite
