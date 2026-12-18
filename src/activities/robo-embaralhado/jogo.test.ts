@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { CENARIOS } from './Cenarios'
 import { BLOCOS, fase, TOTAL_FASES } from './fases'
 import { FIGURAS } from './Figuras'
-import { distancia, embaralhar, estaMontado, montado, mover, podeMover, posBuraco, type Estado, type Tamanho } from './jogo'
+import { andarRobo, distancia, embaralhar, estaMontado, executarRobo, melhorSeta, montado, mover, podeMover, posBuraco, type Estado, type Tamanho } from './jogo'
 
 /** Ilustrações que existem em public/ (o Vite lista os arquivos sem precisar do fs do Node). */
 const ARQUIVOS = Object.keys(import.meta.glob('/public/robo-embaralhado/*.webp'))
@@ -90,14 +90,66 @@ describe('distancia', () => {
   })
 })
 
+describe('robô no buraco (bloco 5)', () => {
+  const t2 = { colunas: 2, linhas: 2 }
+  // 0 1      o buraco (3) começa no canto de baixo à direita
+  // 2 3
+  it('anda na direção da seta e a peça vai para o lado contrário', () => {
+    expect(andarRobo(t2, montado(t2), 'esquerda')).toEqual([0, 1, 3, 2])
+    expect(andarRobo(t2, montado(t2), 'cima')).toEqual([0, 3, 2, 1])
+  })
+  it('não sai do tabuleiro', () => {
+    expect(andarRobo(t2, montado(t2), 'direita')).toBeNull()
+    expect(andarRobo(t2, montado(t2), 'baixo')).toBeNull()
+    // no 3×3, andar para a direita na ponta de uma linha não pula para a linha de baixo
+    const t3 = { colunas: 3, linhas: 3 }
+    const e = [0, 1, 2, 3, 4, 8, 6, 7, 5]
+    expect(andarRobo(t3, e, 'direita')).toBeNull()
+  })
+  it('executar: monta, bate ou para', () => {
+    const e = [0, 1, 3, 2] // o robô andou para a esquerda; para montar, volta para a direita
+    expect(executarRobo(t2, e, ['direita']).resultado).toBe('montou')
+    expect(executarRobo(t2, e, ['baixo', 'direita']).resultado).toBe('bateu')
+    expect(executarRobo(t2, e, ['cima']).resultado).toBe('parou')
+    // montar no meio já vale, mesmo com passos sobrando
+    const r = executarRobo(t2, e, ['direita', 'cima'])
+    expect(r.resultado).toBe('montou')
+    expect(r.quadros).toHaveLength(1)
+  })
+  it('a dica sempre aproxima da figura montada', () => {
+    const aleatorio = semente(7)
+    for (const n of [13, 14, 15]) {
+      const def = fase(n)!
+      let e = embaralhar(def, def.distancia, aleatorio)
+      const programa = []
+      for (let d = def.distancia; d > 0; d--) {
+        const s = melhorSeta(def, e)!
+        programa.push(s)
+        e = andarRobo(def, e, s)!
+        expect(distancia(def, e)).toBe(d - 1)
+      }
+      expect(melhorSeta(def, e)).toBeNull()
+    }
+  })
+})
+
 describe('fases', () => {
-  it('tem 12 fases em sequência, em 4 tamanhos', () => {
-    expect(TOTAL_FASES).toBe(12)
-    expect(BLOCOS.flatMap((b) => b.fases)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
-    for (const b of BLOCOS) expect(b.distancias).toHaveLength(b.fases.length)
+  it('tem 15 fases em sequência: 4 tamanhos e o bloco de programar', () => {
+    expect(TOTAL_FASES).toBe(15)
+    expect(BLOCOS.flatMap((b) => b.fases)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])
+    for (const b of BLOCOS) {
+      expect(b.distancias).toHaveLength(b.fases.length)
+      expect(b.tamanhos).toHaveLength(b.fases.length)
+    }
     expect(fase(0)).toBeNull()
-    expect(fase(13)).toBeNull()
-    expect(fase(5)).toMatchObject({ colunas: 2, linhas: 3, distancia: 5 })
+    expect(fase(16)).toBeNull()
+    expect(fase(5)).toMatchObject({ colunas: 2, linhas: 3, distancia: 5, modo: 'tocar' })
+  })
+
+  it('bloco 5: tabuleiros pequenos e poucos movimentos (Q66)', () => {
+    expect(fase(13)).toMatchObject({ colunas: 2, linhas: 2, distancia: 2, modo: 'programa' })
+    expect(fase(14)).toMatchObject({ colunas: 2, linhas: 3, distancia: 3, modo: 'programa' })
+    expect(fase(15)).toMatchObject({ colunas: 3, linhas: 3, distancia: 4, modo: 'programa' })
   })
 
   it('toda fase tem figura: o robô só nas fases 1, 4, 7 e 10, e as outras desenhadas (Q54, Q55)', () => {

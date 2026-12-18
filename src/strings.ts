@@ -41,6 +41,8 @@ export const t = {
     titulo: 'Robô Embaralhado',
     legenda: 'Arrume as peças e veja a figura funcionar.',
     objetivo: 'Toque numa peça do lado do buraco',
+    objetivoPrograma: 'Monte o caminho do robô e aperte ▶',
+    robozinho: 'Seu robô, no lugar do buraco',
     legendaAtivar: 'Toque na figura!',
     ativar: 'Fazer a figura funcionar',
     modelo: 'Como o robô fica arrumado',

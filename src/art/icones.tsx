@@ -231,11 +231,23 @@ function Grade({ colunas, linhas }: { colunas: number; linhas: number }) {
   )
 }
 
+/** Bloco 5 do Robô Embaralhado (Q65): no lugar do buraco, o ▶ de rodar o programa. */
+const GradePrograma = () => (
+  <Icone>
+    <rect x="10" y="10" width="38" height="38" rx="7" fill="#3da5ff" stroke-width="4" />
+    <rect x="52" y="10" width="38" height="38" rx="7" fill="#ffc53d" stroke-width="4" />
+    <rect x="10" y="52" width="38" height="38" rx="7" fill="#30a46c" stroke-width="4" />
+    <circle cx="71" cy="71" r="19" fill="#30a46c" stroke-width="4" />
+    <path d="M65 61 L81 71 L65 81 Z" fill="#fff" stroke="none" />
+  </Icone>
+)
+
 export const ICONE_BLOCO: Record<string, ComponentType> = {
   'grade-2x2': () => <Grade colunas={2} linhas={2} />,
   'grade-2x3': () => <Grade colunas={2} linhas={3} />,
   'grade-3x3': () => <Grade colunas={3} linhas={3} />,
   'grade-4x4': () => <Grade colunas={4} linhas={4} />,
+  programar: GradePrograma,
   tocar: Tocar,
   planejar: Planejar,
   desviar: Desviar,

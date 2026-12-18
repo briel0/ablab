@@ -29,8 +29,8 @@ src/activities/caca-estrelas/ atividade Caça-Estrelas, carregada sob demanda: F
                             FasePrograma (blocos 2–5), FasePrever (bloco 6), Tabuleiro, Setas, jogo.ts (lógica pura),
                             mapas.ts (as 18 fases)
 src/activities/robo-embaralhado/ atividade Robô Embaralhado (quebra-cabeça deslizante), sob demanda: jogo.ts
-                            (movimento, distância exata por IDA*, embaralhador), fases.ts (as 12 fases), Figura, Figuras (as 8
-                            que funcionam ao toque), Cenarios, Fase
+                            (movimento, distância exata por IDA*, embaralhador, robô do bloco 5), fases.ts (as 15 fases),
+                            Figura, Figuras (as 8 que funcionam ao toque), Cenarios, Fase (tocar e, no bloco 5, programar)
 src/ui/                     barra do topo, lista de fases e botões de vitória, compartilhados entre atividades
 src/pages/                  início e área para adultos
 ```
@@ -122,5 +122,5 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 - [x] Robô Embaralhado: ilustrações das fases 7–12, geradas no GPT (17/12/2026)
 - [x] Robô Embaralhado (Q53–57): tocar para ativar, robô só em 1/4/7/10, 8 figuras em SVG, imagem da fase 10 regerada (17/12/2026)
 - [x] Caça-Estrelas bloco 6, "prever" (Q60–63): fases 16–18, palpite com casa riscada (18/12/2026)
-- [ ] Robô Embaralhado bloco 5, "programe o robô" (Q64–69): fases 13–15, robozinho no buraco com fila de setas
+- [x] Robô Embaralhado bloco 5, "programe o robô" (Q64–69): fases 13–15, robozinho no buraco com fila de setas (18/12/2026)
 - [ ] Guia por fase na área de adultos, depois de observar as primeiras aulas

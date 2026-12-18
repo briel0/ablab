@@ -133,3 +133,59 @@ export function embaralhar(t: Tamanho, alvo: number, aleatorio: () => number = M
   }
   throw new Error(`não deu para embaralhar a ${alvo} movimentos`)
 }
+
+// ---------- Bloco 5, "programe o robô" (Q64–68) ----------
+// O buraco vira um robozinho que anda na direção da seta e troca de lugar com a peça que estava lá:
+// a mesma regra das setas do Caça-Estrelas (Q14, setas absolutas).
+
+export type Direcao = 'cima' | 'baixo' | 'esquerda' | 'direita'
+
+/** Anda o robô (o buraco) uma casa. Null se a seta leva para fora do tabuleiro. */
+export function andarRobo(t: Tamanho, e: Estado, dir: Direcao): Estado | null {
+  const b = posBuraco(e)
+  const c = b % t.colunas
+  const l = Math.floor(b / t.colunas)
+  const nc = c + (dir === 'direita' ? 1 : dir === 'esquerda' ? -1 : 0)
+  const nl = l + (dir === 'baixo' ? 1 : dir === 'cima' ? -1 : 0)
+  if (nc < 0 || nl < 0 || nc >= t.colunas || nl >= t.linhas) return null
+  return mover(t, e, nl * t.colunas + nc)
+}
+
+export interface QuadroRobo {
+  estado: Estado
+  passo: number
+  bateu: boolean
+}
+
+export type ResultadoRobo = 'montou' | 'bateu' | 'parou'
+
+/**
+ * Roda o programa e devolve cada movimento (para animar) e como terminou.
+ * Montar no meio do programa já vale, como chegar na estrela no Caça-Estrelas (Q68: qualquer caminho vale).
+ */
+export function executarRobo(t: Tamanho, inicio: Estado, programa: Direcao[]): { quadros: QuadroRobo[]; resultado: ResultadoRobo } {
+  const quadros: QuadroRobo[] = []
+  let e = inicio
+  for (let i = 0; i < programa.length; i++) {
+    const prox = andarRobo(t, e, programa[i])
+    if (!prox) {
+      quadros.push({ estado: e, passo: i, bateu: true })
+      return { quadros, resultado: 'bateu' }
+    }
+    e = prox
+    quadros.push({ estado: e, passo: i, bateu: false })
+    if (estaMontado(e)) return { quadros, resultado: 'montou' }
+  }
+  return { quadros, resultado: 'parou' }
+}
+
+/** Para a dica: a seta que deixa o tabuleiro mais perto de montado. Null se já está montado. */
+export function melhorSeta(t: Tamanho, e: Estado): Direcao | null {
+  if (estaMontado(e)) return null
+  const d = distancia(t, e)
+  const dirs: Direcao[] = ['cima', 'baixo', 'esquerda', 'direita']
+  return dirs.find((dir) => {
+    const prox = andarRobo(t, e, dir)
+    return prox !== null && distancia(t, prox) < d
+  }) ?? null
+}
