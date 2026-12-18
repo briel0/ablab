@@ -78,7 +78,7 @@ const FIGURAS: Record<number, string> = {
 }
 
 /** Fundos do robô gerados no GPT (17/12/2026), em WebP. As outras ilustrações saíram para arte/ (Q56). */
-const IMAGENS: Record<number, string> = Object.fromEntries([7, 10].map((n) => [n, `/robo-embaralhado/fase-${n}.webp`]))
+const IMAGENS: Record<number, string> = Object.fromEntries([10].map((n) => [n, `/robo-embaralhado/fase-${n}.webp`]))
 
 export function fase(n: number): DefFase | null {
   for (const bloco of BLOCOS) {

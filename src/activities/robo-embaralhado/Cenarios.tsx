@@ -1,7 +1,7 @@
 import type { ComponentChildren, ComponentType } from 'preact'
 
-// Cenários em SVG das fases 1 a 6 (Q50, opção A): os tabuleiros pequenos ficam com desenho próprio,
-// leve e no estilo do robô; as fases 7 a 12 recebem ilustração gerada no GPT.
+// Cenários em SVG atrás do robô (Q50, Q54): fases 1, 4 e 7. A fase 10 usa a ilustração do GPT.
+// As fases 2, 3, 5 e 6 ficaram aqui do começo e hoje não aparecem: viraram figuras que funcionam.
 // Temas escolhidos do brainstorm GPT × Gemini (17/12/2026), do mais conhecido ao mais festivo.
 //
 // Coordenadas da figura: 2×2 = 200×200, 2×3 = 200×300. O robô ocupa o miolo, então cada enfeite
@@ -199,6 +199,66 @@ const Festa = () => (
   </Cena>
 )
 
+
+// ---------- 3×3 (300×300): robô de x 52 a 248, y 51 a 285 ----------
+
+/** Fase 7: cidade de blocos. Redesenhada em SVG porque, na ilustração do GPT, o prédio do canto
+ *  flutuava sem base e os enfeites encostavam na borda. Tudo fica a pelo menos 10 da borda. */
+const Cidade = () => (
+  <Cena ceu="#cdeaff" chao="#c9ccd6" chaoY={240} W={300} H={300}>
+    {/* prédios ao fundo, claros e sem contorno: aparecem entre os braços do robô */}
+    <path d="M60 240 V170 H96 V196 H124 V150 H170 V184 H200 V160 H240 V240 Z" fill="#a9d4f5" stroke="none" />
+    {/* sol quadrado (canto superior esquerdo) */}
+    {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
+      const c = Math.cos((a * Math.PI) / 180)
+      const s = Math.sin((a * Math.PI) / 180)
+      return <path key={a} d={`M${34 + c * 18} ${34 + s * 18} L${34 + c * 24} ${34 + s * 24}`} stroke="#f76b15" />
+    })}
+    <rect x="22" y="22" width="24" height="24" rx="4" fill="#ffc53d" />
+    {/* helicóptero (topo, à esquerda da antena do robô) */}
+    <g transform="translate(-44 -2)">
+      <path d="M128 12 H172 M150 12 V20" fill="none" stroke-width="4" />
+      <path d="M164 30 H190 M190 24 V36" fill="none" stroke-width="4" />
+      <rect x="132" y="20" width="36" height="22" rx="9" fill="#ffc53d" />
+      <rect x="137" y="24" width="13" height="10" rx="3" fill="#cdeaff" stroke-width="2" />
+      <path d="M136 48 H166 M142 42 V48 M158 42 V48" fill="none" stroke-width="3" />
+    </g>
+    {/* prédio alto (lateral direita), do chão até o topo, com antena, toldo e porta */}
+    <path d="M276 32 V14" stroke-width="3" />
+    <circle cx="276" cy="12" r="4" fill="#ffc53d" />
+    <rect x="254" y="40" width="36" height="200" fill="#e5484d" />
+    <rect x="250" y="32" width="44" height="10" rx="2" fill="#f76b15" />
+    {[58, 90, 122, 154].map((y) => (
+      <g key={y}>
+        <rect x="260" y={y} width="10" height="12" fill="#fff" stroke-width="2" />
+        <rect x="274" y={y} width="10" height="12" fill="#fff" stroke-width="2" />
+      </g>
+    ))}
+    <path d="M250 182 H294 L290 194 H254 Z" fill="#30a46c" />
+    <rect x="263" y="208" width="18" height="32" fill="#3d63dd" />
+    {/* semáforo (lateral esquerda) */}
+    <path d="M30 240 V158" stroke-width="5" />
+    <rect x="18" y="96" width="24" height="62" rx="5" fill="#4a4d66" />
+    <circle cx="30" cy="109" r="6" fill="#e5484d" stroke-width="2" />
+    <circle cx="30" cy="127" r="6" fill="#ffc53d" stroke-width="2" />
+    <circle cx="30" cy="145" r="6" fill="#30a46c" stroke-width="2" />
+    {/* rua: calçada clara e asfalto com faixa tracejada */}
+    <rect x="-4" y="252" width="308" height="52" fill="#9aa0b5" stroke="none" />
+    <path d="M0 252 H300" stroke-width="3" opacity="0.4" />
+    <path d="M70 290 H96 M130 290 H156 M190 290 H216" stroke="#fff" stroke-width="5" />
+    {/* carrinho (canto inferior esquerdo) */}
+    <path d="M18 276 V262 Q18 256 24 256 H30 L36 246 H50 L56 256 H60 Q64 256 64 262 V276 Z" fill="#3da5ff" />
+    <rect x="39" y="249" width="9" height="7" fill="#cdeaff" stroke-width="2" />
+    <circle cx="30" cy="278" r="6" fill="#4a4d66" />
+    <circle cx="54" cy="278" r="6" fill="#4a4d66" />
+    {/* hidrante (canto inferior direito) */}
+    <path d="M262 286 V264 Q262 254 272 254 Q282 254 282 264 V286 Z" fill="#e5484d" />
+    <rect x="258" y="284" width="28" height="6" rx="2" fill="#e5484d" />
+    <path d="M256 268 H288" stroke-width="5" />
+    <circle cx="272" cy="252" r="3" fill="#e5484d" />
+  </Cena>
+)
+
 export const CENARIOS: Record<number, ComponentType> = {
   1: Jardim,
   2: Praia,
@@ -206,4 +266,5 @@ export const CENARIOS: Record<number, ComponentType> = {
   4: Parque,
   5: Floresta,
   6: Festa,
+  7: Cidade,
 }
