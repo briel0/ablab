@@ -26,7 +26,7 @@ export const ATIVIDADES: Atividade[] = [
     cor: '#12a5c9',
     ativa: true,
     objetivo:
-      'Remontar uma figura deslizando as peças para o espaço vazio (o quebra-cabeça deslizante, como o 8-puzzle e o 15-puzzle): seguir uma regra, planejar alguns passos à frente e aceitar desarrumar uma parte para arrumar outra. Montada, a figura funciona com um toque: o foguete decola, a torradeira esquenta por dentro, a máquina faz uma reação em cadeia, a casa acende cômodo a cômodo, e o raio-X mostra como o próprio robô liga. Bom gancho para conversar sobre como as coisas funcionam. No fim, o truque do robô: um botão ★ que guarda uma sequência de setas (uma função pronta), e que só ajuda se for usado no lugar certo.',
+      'Remontar uma figura deslizando as peças para o espaço vazio (o quebra-cabeça deslizante, como o 8-puzzle e o 15-puzzle): seguir uma regra, planejar alguns passos à frente e aceitar desarrumar uma parte para arrumar outra. Montada, a figura funciona com um toque: o foguete decola, a torradeira esquenta por dentro, a máquina faz uma reação em cadeia, a casa acende cômodo a cômodo, e o raio-X mostra como o próprio robô liga. Bom gancho para conversar sobre como as coisas funcionam.',
   },
   {
     id: 'pixels',

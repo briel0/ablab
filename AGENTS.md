@@ -29,8 +29,8 @@ src/activities/caca-estrelas/ atividade Caça-Estrelas, carregada sob demanda: F
                             FasePrograma (blocos 2–5), FasePrever (bloco 6), Tabuleiro, Setas, jogo.ts (lógica pura),
                             mapas.ts (as 18 fases)
 src/activities/robo-embaralhado/ atividade Robô Embaralhado (quebra-cabeça deslizante), sob demanda: jogo.ts
-                            (movimento, distância exata por IDA*, embaralhador, truque ★ do bloco 5), fases.ts (as 15 fases),
-                            Figura, Figuras (as 8 que funcionam ao toque), Cenarios, Fase (toque e, no bloco 5, o botão ★)
+                            (movimento, distância exata por IDA*, embaralhador), fases.ts (as 12 fases), Figura, Figuras (as 8
+                            que funcionam ao toque), Cenarios, Fase
 src/ui/                     barra do topo, lista de fases e botões de vitória, compartilhados entre atividades
 src/pages/                  início e área para adultos
 ```
@@ -90,12 +90,8 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 | 61 | Progressão do prever | 16 = setas simples · 17 = com ×N · 18 = ×N + parede em que o robô bate no meio (precisa simular passo a passo, não só somar setas) |
 | 62 | Palpite | Tocar na casa só marca; **▶** roda, com o passo da fila acendendo enquanto o robô anda. Errou: a casa errada fica **riscada** no palpite seguinte. O tabuleiro começa sem estrela; ela aparece onde o robô para quando o palpite está certo |
 | 63 | Programas do prever | **Fixos** em `mapas.ts`, para a turma discutir o mesmo tabuleiro no Zoom |
-| 64 | Final do Robô Embaralhado | **Bloco 5, "o truque do robô"** (fases 13–15): usar uma **função pronta**, o ★ (abstração: um botão guarda vários passos). "Programar o buraco" com fila de setas foi feito e descartado (só repetia a sequência do Caça-Estrelas); "desfazer" foi descartado (a criança contorna montando direto); "ensine o robô" (regra condicional) fica para o card Fila de robôs. Consulta ao ChatGPT e ao Gemini em 18/12/2026 |
-| 65 | Mecânica do truque | O toque direto continua (Q46). Ao lado do tabuleiro, o botão ★ **mostra o que guarda** (`↑ ← ↓ →`). Ao apertar, o robozinho (o da criança) aparece no buraco, dá a volta devagar com cada seta acendendo, e as 3 peças do quadradinho giram. Criar/gravar o próprio ★ fica para depois (hipótese: aos 6 anos, usar uma função cabe; criar, não) |
-| 66 | Fases do truque | 13 = 2×2 inteiro rodado · 14 = 3×3 com o canto de baixo à direita rodado · 15 = canto rodado **e** o buraco tirado do canto por 1–2 movimentos (preparar o terreno antes de chamar). Resolve com 1 ou 2 ★ (três voltas devolvem tudo); o dedo sempre vale |
-| 67 | Embaralhamento do truque | **Sorteado** dentro das regras de cada fase (Q49) |
-| 68 | ★ fora do canto | Roda **sempre**, a partir de onde o robô estiver. Se a volta cabe, gira aquele quadradinho, mesmo o errado. Se não cabe, o robô bate, fica tonto e volta desfazendo o que andou. A lição: a função faz sempre o mesmo, e o resultado depende de onde ela é chamada |
-| 69 | Figuras do truque | **Reaproveitadas**, sem o robô na figura: foguete (13), máquina (14), ninho (15), com o tocar para ativar (Q53), números e miniatura (Q45, Q47). Eventos anônimos contam toques e ★ |
+| 64 | Final do Robô Embaralhado | **Sem final de programação**: o jogo termina no 4×4 (Q44), com 12 fases. Foram construídos e removidos (18/12/2026) "programe o robô" (fila de setas no buraco: só repetia a sequência do Caça-Estrelas) e "o truque ★" (função pronta: opcional, e com o toque direto sempre mais fácil a criança nunca usaria). Descartados no papel: desfazer (a criança contorna montando direto) e ordenar só com números (seco, resolve um caso só). **Regra:** mecânica de programação só entra num jogo se a criança **precisar** dela e se ela nascer do próprio jogo. O pensamento computacional do Robô Embaralhado é planejar e decompor |
+| 65 | Ideia em aberto | **Criar o desafio**: a criança embaralha a figura montada e passa para um colega ou o professor resolver no Zoom (sugestão do ChatGPT e do Gemini). Observar em aula antes de construir. "Ensine o robô" (regra condicional que resolve vários casos) e ordenação ficam para o card **Fila de robôs** |
 | 16 | Setas | 5 blocos × 3 fases: toque imediato (hipótese nossa), planejar + ▶, obstáculos, conserte o programa, repetição. Ordem do Code.org Course A |
 | 17 | Tema | Claro e colorido; editor continua escuro; compartilham logo, `#3da5ff` e o robô. A cor nunca é a única pista |
 | 18–19 | Arte | GPT/outros geradores (o Gabriel roda, Claude escreve os prompts) fazem ilustrações e arte conceitual; as peças do robô são redesenhadas em SVG no formato de `parts.tsx` |
@@ -122,5 +118,4 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 - [x] Robô Embaralhado: ilustrações das fases 7–12, geradas no GPT (17/12/2026)
 - [x] Robô Embaralhado (Q53–57): tocar para ativar, robô só em 1/4/7/10, 8 figuras em SVG, imagem da fase 10 regerada (17/12/2026)
 - [x] Caça-Estrelas bloco 6, "prever" (Q60–63): fases 16–18, palpite com casa riscada (18/12/2026)
-- [x] Robô Embaralhado bloco 5, "o truque do robô" (Q64–69): fases 13–15, botão ★ que guarda uma volta do robozinho (18/12/2026)
 - [ ] Guia por fase na área de adultos, depois de observar as primeiras aulas
