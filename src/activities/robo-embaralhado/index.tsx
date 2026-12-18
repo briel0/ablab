@@ -12,16 +12,14 @@ export default function AtividadeRoboEmbaralhado({ fase: n }: { fase: number | n
     return <ListaFases atividade="robo-embaralhado" titulo={t.roboEmbaralhado.titulo} legenda={t.roboEmbaralhado.legenda} blocos={BLOCOS} />
   }
   const def = fase(n)
+  // A fase desenha a própria barra do topo, com o número e a miniatura no meio.
+  if (def) return <Fase key={n} def={def} />
   return (
     <>
       <TopBar voltar="/robo-embaralhado" />
-      {def ? (
-        <Fase key={n} def={def} />
-      ) : (
-        <main class="pagina">
-          <p class="legenda">Essa fase não existe.</p>
-        </main>
-      )}
+      <main class="pagina">
+        <p class="legenda">Essa fase não existe.</p>
+      </main>
     </>
   )
 }

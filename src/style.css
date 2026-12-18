@@ -323,13 +323,14 @@ a { color: inherit; }
 }
 
 /* Robô Embaralhado (Q43–51): quebra-cabeça deslizante com a figura do robô da criança. */
-.re-topo { display: flex; align-items: center; gap: 14px; }
+.re-topo { display: flex; align-items: center; gap: 10px; }
+.re-topo .fase-numero { white-space: nowrap; }
 /* Q47: a figura montada fica sempre à vista, como modelo. */
-.re-miniatura { display: block; height: clamp(56px, 11dvh, 92px); width: auto; border-radius: 10px; border: 3px solid var(--linha); background: var(--papel); }
+.re-miniatura { display: block; height: 64px; width: auto; border-radius: 10px; border: 3px solid var(--linha); background: var(--papel); }
 .re-tabuleiro {
   position: relative;
   /* O tabuleiro encolhe com a altura da tela; o 2×3 é em pé, então a largura segue a proporção. */
-  width: min(100%, 420px, calc((100dvh - 318px) * var(--colunas) / var(--linhas)));
+  width: min(100%, 420px, calc((100dvh - 244px) * var(--colunas) / var(--linhas)));
   min-width: 200px;
   padding: 6px; border-radius: 20px;
   background: var(--tinta); box-shadow: var(--sombra);

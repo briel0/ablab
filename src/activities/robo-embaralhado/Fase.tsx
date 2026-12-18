@@ -4,6 +4,7 @@ import { concluir } from '../../progress'
 import { robo } from '../../robot/avatar'
 import { sfx } from '../../sound'
 import { t } from '../../strings'
+import { TopBar } from '../../ui/TopBar'
 import { Vitoria } from '../../ui/Vitoria'
 import { TOTAL_FASES, type DefFase } from './fases'
 import { Figura, somAtivar } from './Figura'
@@ -120,52 +121,57 @@ export function Fase({ def }: { def: DefFase }) {
   estado.forEach((peca, pos) => (posDe[peca] = pos))
 
   return (
-    <main class="pagina fase-pagina">
-      <div class="re-topo">
-        <span class="fase-numero">{t.fase(n)}</span>
-        <svg class="re-miniatura" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.roboEmbaralhado.modelo} style={{ aspectRatio: `${colunas} / ${linhas}` }}>
-          <Figura def={def} robo={robo.value} />
-        </svg>
-      </div>
-      <div class={`re-tabuleiro ${situacao}`} style={{ '--colunas': colunas, '--linhas': linhas, aspectRatio: `${colunas} / ${linhas}` }}>
-        {situacao === 'pronto' ? (
-          <button type="button" class="re-inteira" aria-label={t.roboEmbaralhado.ativar} onClick={ativar}>
-            <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-              <Figura def={def} robo={robo.value} vez={vez} pulsar={vez === 0} />
-            </svg>
-          </button>
+    <>
+      <TopBar voltar="/robo-embaralhado">
+        {/* O número da fase e a miniatura ficam no meio da barra, sem gastar uma linha só para eles. */}
+        <div class="re-topo">
+          <span class="fase-numero">{t.fase(n)}</span>
+          <svg class="re-miniatura" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.roboEmbaralhado.modelo} style={{ aspectRatio: `${colunas} / ${linhas}` }}>
+            <Figura def={def} robo={robo.value} />
+          </svg>
+        </div>
+      </TopBar>
+      <main class="pagina fase-pagina">
+        <div class={`re-tabuleiro ${situacao}`} style={{ '--colunas': colunas, '--linhas': linhas, aspectRatio: `${colunas} / ${linhas}` }}>
+          {situacao === 'pronto' ? (
+            <button type="button" class="re-inteira" aria-label={t.roboEmbaralhado.ativar} onClick={ativar}>
+              <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+                <Figura def={def} robo={robo.value} vez={vez} pulsar={vez === 0} />
+              </svg>
+            </button>
+          ) : (
+            <>
+              {Array.from({ length: buraco }, (_, peca) => {
+                const pos = posDe[peca]
+                return (
+                  <button
+                    key={peca}
+                    type="button"
+                    class="re-peca"
+                    style={{ '--c': pos % colunas, '--l': Math.floor(pos / colunas) }}
+                    aria-label={pos === peca ? t.roboEmbaralhado.pecaNoLugar(peca + 1) : t.roboEmbaralhado.peca(peca + 1)}
+                    onClick={() => tocar(pos)}
+                  >
+                    <div key={tremendo?.peca === peca ? tremendo.vez : 0} class={tremendo?.peca === peca ? 'bonk' : ''}>
+                      {desenho(peca)}
+                    </div>
+                  </button>
+                )
+              })}
+              {situacao === 'encaixando' && (
+                <div class="re-peca chegando" style={{ '--c': colunas - 1, '--l': linhas - 1 }} aria-hidden="true">
+                  <div>{desenho(buraco, false)}</div>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+        {vez > 0 ? (
+          <Vitoria base="/robo-embaralhado" n={n} total={TOTAL_FASES} titulo={t.roboEmbaralhado.titulo} onDeNovo={deNovo} />
         ) : (
-          <>
-            {Array.from({ length: buraco }, (_, peca) => {
-              const pos = posDe[peca]
-              return (
-                <button
-                  key={peca}
-                  type="button"
-                  class="re-peca"
-                  style={{ '--c': pos % colunas, '--l': Math.floor(pos / colunas) }}
-                  aria-label={pos === peca ? t.roboEmbaralhado.pecaNoLugar(peca + 1) : t.roboEmbaralhado.peca(peca + 1)}
-                  onClick={() => tocar(pos)}
-                >
-                  <div key={tremendo?.peca === peca ? tremendo.vez : 0} class={tremendo?.peca === peca ? 'bonk' : ''}>
-                    {desenho(peca)}
-                  </div>
-                </button>
-              )
-            })}
-            {situacao === 'encaixando' && (
-              <div class="re-peca chegando" style={{ '--c': colunas - 1, '--l': linhas - 1 }} aria-hidden="true">
-                <div>{desenho(buraco, false)}</div>
-              </div>
-            )}
-          </>
+          <p class="legenda">{situacao === 'pronto' ? t.roboEmbaralhado.legendaAtivar : t.roboEmbaralhado.objetivo}</p>
         )}
-      </div>
-      {vez > 0 ? (
-        <Vitoria base="/robo-embaralhado" n={n} total={TOTAL_FASES} titulo={t.roboEmbaralhado.titulo} onDeNovo={deNovo} />
-      ) : (
-        <p class="legenda">{situacao === 'pronto' ? t.roboEmbaralhado.legendaAtivar : t.roboEmbaralhado.objetivo}</p>
-      )}
-    </main>
+      </main>
+    </>
   )
 }
