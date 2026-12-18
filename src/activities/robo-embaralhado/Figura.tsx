@@ -12,8 +12,9 @@ export function Figura({ def, robo, danca = null }: { def: DefFase; robo: Robo; 
   const W = def.colunas * 100
   const H = def.linhas * 100
   // Robô em pé (5:6), centralizado, com os pés perto do chão. No 2×3 (em pé) a largura limita,
-  // e sobra uma faixa nas laterais para o cenário.
-  const altura = Math.min(H * 0.78, W * 0.7 * 1.2)
+  // e sobra uma faixa nas laterais para o cenário. Nas ilustrações (fases 7 a 12) os enfeites
+  // ficam mais perto do miolo, então o robô encolhe um pouco para não encostar neles.
+  const altura = Math.min(H * (def.imagem ? 0.7 : 0.78), W * 0.7 * 1.2)
   const Cenario = CENARIOS[def.n]
   const largura = altura / 1.2
   return (
