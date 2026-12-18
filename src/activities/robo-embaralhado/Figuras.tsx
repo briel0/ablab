@@ -211,29 +211,36 @@ const FundoDoMar = ({ vez, pulsar }: PropsDesenho) => (
         <path d="M30 104 l-10 -8 v16 Z" fill="#ffc53d" />
         <circle cx="52" cy="102" r="2" fill={TINTA} stroke="none" />
       </g>
-      {/* pedras da esquerda, apoiadas na areia, com a toca do polvo (o polvo vem depois, para sair na frente) */}
-      <path d="M0 250 V170 Q0 148 22 146 Q48 146 58 172 Q66 200 60 250 Z" fill="#9aa0b5" />
-      <path d="M2 150 Q4 124 22 122 Q40 124 40 146" fill="#c9ccd6" />
-      <path d="M14 162 Q24 154 38 158" fill="none" stroke="#fff" stroke-width="3" opacity="0.6" />
-      <ellipse cx="30" cy="212" rx="13" ry="16" fill="#4a4d66" />
+      {/* rochedo da esquerda, de pedras irregulares, com a toca do polvo em arco (o polvo vem
+          depois, para sair na frente). A base some num montinho de areia. */}
+      <path d="M-4 252 V170 Q0 150 18 152 Q30 138 46 148 Q62 152 62 174 Q74 186 70 210 Q76 230 72 252 Z" fill="#9aa0b5" />
+      <path d="M8 168 Q16 158 28 160" fill="none" stroke="#fff" stroke-width="3" opacity="0.6" />
+      <path d="M44 162 Q52 164 54 172" fill="none" stroke="#fff" stroke-width="3" opacity="0.6" />
+      <path d="M12 248 V228 Q12 210 30 210 Q48 210 48 228 V248 Z" fill="#4a4d66" />
       <g class="fx-polvo">
-        <circle cx="30" cy="206" r="12" fill="#d6409f" />
-        <circle cx="25" cy="204" r="3" fill="#fff" stroke-width="2" />
-        <circle cx="35" cy="204" r="3" fill="#fff" stroke-width="2" />
-        <path d="M20 216 q-4 8 2 12 M30 219 v10 M40 216 q4 8 -2 12" fill="none" stroke="#d6409f" stroke-width="4" />
+        <circle cx="30" cy="224" r="11" fill="#d6409f" />
+        <circle cx="25" cy="222" r="3" fill="#fff" stroke-width="2" />
+        <circle cx="35" cy="222" r="3" fill="#fff" stroke-width="2" />
+        <path d="M21 233 q-4 7 2 10 M30 236 v8 M39 233 q4 7 -2 10" fill="none" stroke="#d6409f" stroke-width="4" />
       </g>
+      <path d="M58 252 Q56 230 74 228 Q92 230 92 252 Z" fill="#b4b9c9" />
       {/* alga da direita */}
       <path d="M182 244 q-12 -20 0 -40 q12 -20 0 -40 q-12 -20 0 -40" fill="none" stroke="#30a46c" stroke-width="7" />
-      {/* pedra da direita, na areia, com a toca do caranguejo */}
-      <path d="M140 250 Q138 214 164 204 Q186 196 200 204 V250 Z" fill="#9aa0b5" />
+      {/* pedra da direita, com a toca do caranguejo */}
+      <path d="M140 252 Q138 214 164 204 Q186 196 204 204 V252 Z" fill="#9aa0b5" />
       <path d="M152 218 Q164 208 180 208" fill="none" stroke="#fff" stroke-width="3" opacity="0.6" />
-      <path d="M156 250 V236 Q156 224 170 224 Q184 224 184 236 V250 Z" fill="#4a4d66" />
+      <path d="M156 248 V236 Q156 224 170 224 Q184 224 184 236 V248 Z" fill="#4a4d66" />
       <g class="fx-caranguejo">
         <ellipse cx="170" cy="240" rx="13" ry="8" fill="#e5484d" />
         <path d="M159 234 l-8 -8 M181 234 l8 -8" fill="none" stroke="#e5484d" stroke-width="4" />
         <circle cx="165" cy="232" r="2.5" fill={TINTA} stroke="none" />
         <circle cx="175" cy="232" r="2.5" fill={TINTA} stroke="none" />
       </g>
+      {/* montinhos de areia na base das pedras: elas ficam apoiadas, não coladas no chão */}
+      <path d="M-4 256 V246 Q20 240 46 245 Q72 240 98 247 V256 Z" fill="#f5dc9b" stroke="none" />
+      <path d="M-4 246 Q20 240 46 245 Q72 240 98 247" fill="none" stroke-width="3" opacity="0.35" />
+      <path d="M134 256 V247 Q160 241 184 245 Q196 243 204 245 V256 Z" fill="#f5dc9b" stroke="none" />
+      <path d="M134 247 Q160 241 184 245 Q196 243 204 245" fill="none" stroke-width="3" opacity="0.35" />
       {/* coral */}
       <path d="M20 290 V262 M20 272 l-10 -10 M20 266 l10 -12 M10 262 v-8 M30 254 v-6" fill="none" stroke="#8e4ec6" stroke-width="6" />
       {/* concha */}
