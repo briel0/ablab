@@ -1,6 +1,7 @@
 import { IconeAtividade } from '../art/icones'
 import { ATIVIDADES } from '../activities/registry'
-import { BLOCOS } from '../activities/caca-estrelas/fases'
+import { BLOCOS as BLOCOS_CACA } from '../activities/caca-estrelas/fases'
+import { BLOCOS as BLOCOS_EMBARALHADO } from '../activities/robo-embaralhado/fases'
 import { TopBar } from '../ui/TopBar'
 
 // Área para pais e professores (Q24, Q36). Sem porta de entrada: só tem texto.
@@ -15,6 +16,11 @@ export function Adult() {
       </main>
     </>
   )
+}
+
+const BLOCOS_POR_ATIVIDADE: Record<string, { id: string; titulo: string; conceito: string; fases: number[] }[]> = {
+  'caca-estrelas': BLOCOS_CACA,
+  'robo-embaralhado': BLOCOS_EMBARALHADO,
 }
 
 function Conteudo() {
@@ -50,9 +56,9 @@ function Conteudo() {
             {!a.ativa && ' (em breve)'}
           </h3>
           <p>{a.objetivo}</p>
-          {a.id === 'caca-estrelas' && (
+          {BLOCOS_POR_ATIVIDADE[a.id] && (
             <ul>
-              {BLOCOS.map((b) => (
+              {BLOCOS_POR_ATIVIDADE[a.id].map((b) => (
                 <li key={b.id}>
                   <strong>
                     Fases {b.fases[0]}–{b.fases[b.fases.length - 1]}

@@ -12,12 +12,16 @@ export const t = {
 
   editarRobo: 'Editar meu robô',
 
+  // Comuns às atividades com fases
+  fase: (n: number) => `Fase ${n}`,
+  faseFeita: (n: number) => `Fase ${n}, concluída`,
+  estrelas: (n: number) => (n === 1 ? '1 estrela' : `${n} estrelas`),
+  deNovo: 'Jogar de novo',
+  proxima: 'Próxima fase',
+
   cacaEstrelas: {
     titulo: 'Caça-Estrelas',
     legenda: 'Ensine seu robô a chegar na estrela!',
-    fase: (n: number) => `Fase ${n}`,
-    faseFeita: (n: number) => `Fase ${n}, concluída`,
-    estrelas: (n: number) => (n === 1 ? '1 estrela' : `${n} estrelas`),
     emConstrucao: 'Esta fase ainda está sendo construída.',
     objetivo: 'Leve o robô até a estrela!',
     objetivoPrograma: 'Monte o caminho e aperte ▶',
@@ -27,8 +31,15 @@ export const t = {
     apagar: 'Apagar a última seta',
     passo: (n: number, nome: string, vezes: number) => `Passo ${n}: ${nome}${vezes > 1 ? `, ${vezes} vezes` : ''}`,
     vazio: 'Espaço vazio',
-    deNovo: 'Jogar de novo',
-    proxima: 'Próxima fase',
+  },
+
+  roboEmbaralhado: {
+    titulo: 'Robô Embaralhado',
+    legenda: 'Seu robô se embaralhou! Arrume as peças.',
+    objetivo: 'Toque numa peça do lado do buraco',
+    modelo: 'Como o robô fica arrumado',
+    peca: (n: number) => `Peça ${n}`,
+    pecaNoLugar: (n: number) => `Peça ${n}, no lugar`,
   },
 
   montar: {

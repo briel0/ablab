@@ -321,3 +321,41 @@ a { color: inherit; }
   .fila.balanca, .passo-fila.dica { animation: none; }
   .passo-fila.dica { outline: 4px solid rgb(61 165 255 / 0.6); }
 }
+
+/* Robô Embaralhado (Q43–51): quebra-cabeça deslizante com a figura do robô da criança. */
+.re-topo { display: flex; align-items: center; gap: 14px; }
+/* Q47: a figura montada fica sempre à vista, como modelo. */
+.re-miniatura { display: block; height: clamp(56px, 11dvh, 92px); width: auto; border-radius: 10px; border: 3px solid var(--linha); background: var(--papel); }
+.re-tabuleiro {
+  position: relative;
+  /* O tabuleiro encolhe com a altura da tela; o 2×3 é em pé, então a largura segue a proporção. */
+  width: min(100%, 420px, calc((100dvh - 330px) * var(--colunas) / var(--linhas)));
+  min-width: 200px;
+  padding: 6px; border-radius: 20px;
+  background: var(--tinta); box-shadow: var(--sombra);
+  transition: padding 0.3s;
+}
+.re-peca {
+  position: absolute; left: 6px; top: 6px;
+  width: calc((100% - 12px) / var(--colunas)); height: calc((100% - 12px) / var(--linhas));
+  padding: 3px; border: 0; background: none;
+  transform: translate(calc(var(--c) * 100%), calc(var(--l) * 100%));
+  transition: transform 0.16s ease-out;
+  touch-action: manipulation;
+}
+.re-peca > div { width: 100%; height: 100%; }
+.re-face { display: block; width: 100%; height: 100%; border-radius: 10px; overflow: hidden; }
+.re-numero { font-size: 16px; font-weight: 700; text-anchor: middle; fill: var(--tinta); }
+.re-peca:active .re-face { filter: brightness(0.92); }
+/* Q51: a peça que faltava entra pela direita e as linhas somem. */
+.re-peca.chegando > div { animation: chega 0.35s ease-out; }
+@keyframes chega { from { transform: translateX(70%); opacity: 0; } }
+.re-tabuleiro.encaixando .re-peca, .re-tabuleiro.pronto { padding: 0; }
+.re-tabuleiro.encaixando .re-face { border-radius: 0; }
+.re-inteira { display: block; width: 100%; height: 100%; border-radius: 20px; animation: aparece 0.3s ease-out; }
+@keyframes aparece { from { opacity: 0.6; } }
+.re-tabuleiro.pronto { background: none; }
+@media (prefers-reduced-motion: reduce) {
+  .re-peca { transition: none; }
+  .re-peca.chegando > div, .re-inteira { animation: none; }
+}

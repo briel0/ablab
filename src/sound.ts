@@ -43,6 +43,13 @@ export const sfx = {
     const c = audio()
     if (c) nota(c, 220, 0, 0.25, 'sawtooth', 0.12, 70)
   },
+  /** Peça que não pode andar (Q46): curto e macio, não é bronca. */
+  nao() {
+    const c = audio()
+    if (!c) return
+    nota(c, 330, 0, 0.07, 'triangle', 0.1)
+    nota(c, 262, 0.08, 0.1, 'triangle', 0.1)
+  },
   acerto() {
     const c = audio()
     if (!c) return

@@ -8,7 +8,8 @@ import { executar, fimDoPrograma, MAX_VEZES, PASSO, proximoPasso, type Direcao, 
 import type { DefFase } from './mapas'
 import { NOME_DIRECAO, Seta, Setas, useTeclado, type DicaBotao } from './Setas'
 import { Tabuleiro } from './Tabuleiro'
-import { Vitoria } from './Vitoria'
+import { Vitoria } from '../../ui/Vitoria'
+import { TOTAL_FASES } from './fases'
 
 // Blocos 2 a 5 (Q16): a criança monta a fila de setas e aperta ▶.
 // - programa:  setas entram no fim da fila; ⌫ apaga a última.
@@ -182,7 +183,7 @@ export function FasePrograma({ n, def }: { n: number; def: DefFase }) {
 
   return (
     <main class="pagina fase-pagina">
-      <span class="fase-numero">{t.cacaEstrelas.fase(n)}</span>
+      <span class="fase-numero">{t.fase(n)}</span>
       <Tabuleiro mapa={mapa} pos={pos} batidas={batidas} danca={danca} venceu={estado === 'venceu'} />
 
       <ol key={cheio} class={`fila ${cheio > 0 ? 'balanca' : ''} ${estado === 'errou' ? 'errou' : ''}`} aria-label="Programa">
@@ -221,7 +222,7 @@ export function FasePrograma({ n, def }: { n: number; def: DefFase }) {
       </ol>
 
       {estado === 'venceu' ? (
-        <Vitoria n={n} onDeNovo={deNovo} />
+        <Vitoria base="/caca-estrelas" n={n} total={TOTAL_FASES} titulo={t.cacaEstrelas.titulo} onDeNovo={deNovo} />
       ) : (
         <>
           <p class="legenda">{legenda}</p>

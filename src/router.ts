@@ -1,11 +1,12 @@
 import { signal } from '@preact/signals'
 
-// Roteador mínimo. Cada fase tem endereço próprio para o link no chat do Zoom (ex.: /caca-estrelas/4).
+// Roteador mínimo. Cada fase tem endereço próprio para o link no chat do Zoom (ex.: /caca-estrelas/4, /robo-embaralhado/7).
 export type Rota =
   | { nome: 'inicio' }
   | { nome: 'adulto' }
   | { nome: 'robo' } // edição do robô-avatar
   | { nome: 'caca-estrelas'; fase: number | null }
+  | { nome: 'robo-embaralhado'; fase: number | null }
   | { nome: 'nao-encontrada' }
 
 export function lerRota(caminho: string): Rota {
@@ -15,9 +16,9 @@ export function lerRota(caminho: string): Rota {
   if (resto.length > 0) return { nome: 'nao-encontrada' }
   if (a === 'adulto' && b === undefined) return { nome: 'adulto' }
   if (a === 'robo' && b === undefined) return { nome: 'robo' }
-  if (a === 'caca-estrelas') {
-    if (b === undefined) return { nome: 'caca-estrelas', fase: null }
-    if (/^[1-9]\d?$/.test(b)) return { nome: 'caca-estrelas', fase: Number(b) }
+  if (a === 'caca-estrelas' || a === 'robo-embaralhado') {
+    if (b === undefined) return { nome: a, fase: null }
+    if (/^[1-9]\d?$/.test(b)) return { nome: a, fase: Number(b) }
   }
   return { nome: 'nao-encontrada' }
 }

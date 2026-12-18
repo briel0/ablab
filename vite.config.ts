@@ -26,7 +26,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,ico,woff2}'],
         // O editor 3D (/editor) é outro app no mesmo domínio: o SW daqui não pode responder por ele.
         navigateFallbackDenylist: [/^\/editor/],
       },

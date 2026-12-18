@@ -9,11 +9,13 @@ interface Props {
   rotulo?: string
   /** Logo depois de bater numa parede: rosto tonto e estrelinhas. */
   tonto?: boolean
+  /** Para desenhar dentro de outro SVG: posição e tamanho em unidades do SVG de fora. */
+  caixa?: { x: number; y: number; largura: number; altura: number }
 }
 
 /** Desenha o robô compondo as peças. Ordem de pintura: acessório (atrás), pernas/rodas, braços,
  *  corpo, cabeça, olhos, acessório (frente). */
-export function Robot({ robo, danca = null, class: classe = '', rotulo = 'Robô', tonto = false }: Props) {
+export function Robot({ robo, danca = null, class: classe = '', rotulo = 'Robô', tonto = false, caixa }: Props) {
   const Loco = PECAS.locomocao[robo.pecas.locomocao]
   const Braco = PECAS.bracos[robo.pecas.bracos]
   const Corpo = PECAS.corpo[robo.pecas.corpo]
@@ -24,6 +26,11 @@ export function Robot({ robo, danca = null, class: classe = '', rotulo = 'Robô'
   return (
     <svg
       viewBox="0 0 200 240"
+      // Aninhado em outro SVG, o tamanho vem dos atributos: o Chrome ignora o width/height do CSS ali.
+      x={caixa?.x}
+      y={caixa?.y}
+      width={caixa?.largura}
+      height={caixa?.altura}
       role="img"
       aria-label={rotulo}
       class={`robo ${danca !== null ? `danca-${danca}` : ''} ${classe}`}

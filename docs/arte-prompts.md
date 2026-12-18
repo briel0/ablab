@@ -118,6 +118,64 @@ Troque o trecho em maiúsculas e a lista para as outras categorias:
 Para os enfeites, peça fundo transparente na descrição ("isolado, sem fundo") e diga em que lugar
 do robô cada um encaixa (cabeça, costas, lado).
 
+## Rodada 4: cenários do Robô Embaralhado (Q50)
+
+Aqui a imagem do GPT **vai para o site** (não é só referência): é o fundo de cada fase do
+quebra-cabeça deslizante, e o robô da criança é desenhado em SVG por cima, no centro. São 12 cenários,
+um por fase. Exporte em **WebP** e salve em `public/robo-embaralhado/fase-N.webp`; depois é só me
+avisar que eu ligo a imagem na fase (lista `IMAGENS` em `src/activities/robo-embaralhado/fases.ts`).
+
+| Fases | Tabuleiro | Proporção | Tamanho do arquivo |
+|---|---|---|---|
+| 1–3 | 2×2 | quadrada 1:1 | 800×800 |
+| 4–6 | 2×3 | em pé 2:3 | 800×1200 |
+| 7–9 | 3×3 | quadrada 1:1 | 900×900 |
+| 10–12 | 4×4 | quadrada 1:1 | 1000×1000 |
+
+### 4a. Brainstorm de temas (rodar no GPT e no Gemini, e comparar)
+
+Cole sem a base de estilo; aqui ainda não é para gerar imagem.
+
+```
+Estou fazendo um quebra-cabeça deslizante (como o 8-puzzle e o 15-puzzle) para crianças de 6 a 8 anos.
+A figura a remontar é o robozinho da própria criança, desenhado no centro, de pé, sobre um cenário.
+Preciso de 12 cenários, um por fase, nesta ordem de dificuldade:
+- fases 1 a 3: tabuleiro 2×2 (4 pedaços)
+- fases 4 a 6: tabuleiro 2×3, em pé (6 pedaços)
+- fases 7 a 9: tabuleiro 3×3 (9 pedaços)
+- fases 10 a 12: tabuleiro 4×4 (16 pedaços)
+
+Regras:
+- Lugares que crianças de 6 a 8 anos reconhecem e acham divertidos (ex.: parque, fundo do mar,
+  espaço, cidade de blocos, floresta, festa). Estilos e gêneros, nunca personagens, marcas ou
+  lugares de franquias (nada de Minecraft, Roblox, Pokémon, Disney).
+- Nos tabuleiros maiores, cada pedaço precisa ter algo próprio e fácil de reconhecer (um objeto,
+  uma cor), senão a criança não sabe onde vai cada um. O miolo fica livre para o robô.
+- Os 12 devem ser bem diferentes entre si, e a sequência deve dar vontade de ver o próximo.
+
+Para cada fase, me dê: o tema em poucas palavras, 4 a 8 elementos espalhados pelo cenário
+(dizendo mais ou menos onde ficam: cantos, bordas, chão, céu) e a cor dominante.
+```
+
+Traga as duas listas e a gente escolhe os 12 temas juntos antes de gerar.
+
+### 4b. Geração (um por fase, depois da base de estilo)
+
+```
+Desenhe o CENÁRIO de fundo para um quebra-cabeça deslizante, no estilo da base, sem nenhum
+personagem: um robô será colocado depois, de pé, no centro.
+
+Tema: [TEMA DA FASE]
+Elementos: [ELEMENTOS, com a posição de cada um]
+
+- Formato [PROPORÇÃO] ([TAMANHO]), cenário ocupando a imagem inteira, sem moldura e sem margem.
+- O chão ocupa mais ou menos o quinto de baixo da imagem.
+- A faixa central (do meio para baixo) fica mais calma, com poucos detalhes, porque o robô vai ali.
+- Espalhe os elementos para que cada parte de uma grade [GRADE] tenha pelo menos um detalhe próprio
+  e diferente dos vizinhos; nada de áreas grandes de cor lisa repetida.
+- Sem texto, letras ou números.
+```
+
 ## Depois (quando o estilo estiver fechado)
 
 - Logo AbLab: o nome escrito em letra arredondada com o robô; o GPT ainda erra letras, então use só

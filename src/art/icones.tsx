@@ -108,8 +108,25 @@ const EnsineORobo = () => (
   </Icone>
 )
 
+// Rosto do robô cortado em 4, com uma peça faltando e a seta de quem vai deslizar para o buraco.
+const RoboEmbaralhado = () => (
+  <Icone>
+    <rect x="8" y="8" width="40" height="40" rx="6" fill="#ffc53d" />
+    <rect x="52" y="8" width="40" height="40" rx="6" fill="#ffc53d" />
+    <rect x="8" y="52" width="40" height="40" rx="6" fill="#ffc53d" />
+    <rect x="52" y="52" width="40" height="40" rx="6" fill="none" stroke="#6b6e85" stroke-width="3.5" stroke-dasharray="6 6" />
+    <circle cx="34" cy="34" r="8" fill={TINTA} stroke="none" />
+    <circle cx="66" cy="34" r="8" fill={TINTA} stroke="none" />
+    <circle cx="31" cy="31" r="2.5" fill="#fff" stroke="none" />
+    <circle cx="63" cy="31" r="2.5" fill="#fff" stroke="none" />
+    <path d="M22 64 Q32 76 44 66" fill="none" stroke-width="5" />
+    <path d="M72 60 V82 M64 74 L72 83 L80 74" fill="none" stroke="#3da5ff" stroke-width="6" />
+  </Icone>
+)
+
 export const ICONE_ATIVIDADE: Record<string, ComponentType> = {
   'caca-estrelas': CacaEstrelas,
+  'robo-embaralhado': RoboEmbaralhado,
   pixels: PixelArt,
   segredo: MensagemSecreta,
   padrao: CompleteOPadrao,
@@ -173,7 +190,43 @@ const Repetir = () => (
   </Icone>
 )
 
+// ---------- Blocos do Robô Embaralhado: o tamanho da grade, com o buraco no canto ----------
+
+function Grade({ colunas, linhas }: { colunas: number; linhas: number }) {
+  const lado = 84 / Math.max(colunas, linhas)
+  const x0 = 50 - (colunas * lado) / 2
+  const y0 = 50 - (linhas * lado) / 2
+  const cores = ['#3da5ff', '#ffc53d', '#30a46c', '#f76b15', '#d6409f', '#8e4ec6']
+  return (
+    <Icone>
+      {Array.from({ length: colunas * linhas }, (_, i) => {
+        const x = x0 + (i % colunas) * lado + 2
+        const y = y0 + Math.floor(i / colunas) * lado + 2
+        const ultimo = i === colunas * linhas - 1
+        return (
+          <rect
+            key={i}
+            x={x}
+            y={y}
+            width={lado - 4}
+            height={lado - 4}
+            rx={lado / 6}
+            fill={ultimo ? 'none' : cores[i % cores.length]}
+            stroke={ultimo ? '#6b6e85' : TINTA}
+            stroke-width={colunas > 3 ? 3 : 4}
+            stroke-dasharray={ultimo ? '4 4' : undefined}
+          />
+        )
+      })}
+    </Icone>
+  )
+}
+
 export const ICONE_BLOCO: Record<string, ComponentType> = {
+  'grade-2x2': () => <Grade colunas={2} linhas={2} />,
+  'grade-2x3': () => <Grade colunas={2} linhas={3} />,
+  'grade-3x3': () => <Grade colunas={3} linhas={3} />,
+  'grade-4x4': () => <Grade colunas={4} linhas={4} />,
   tocar: Tocar,
   planejar: Planejar,
   desviar: Desviar,

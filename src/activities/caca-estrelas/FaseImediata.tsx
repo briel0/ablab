@@ -7,7 +7,8 @@ import { t } from '../../strings'
 import { igual, mover, proximoPasso, type Direcao, type Mapa, type Pos } from './jogo'
 import { Setas, useTeclado } from './Setas'
 import { Tabuleiro } from './Tabuleiro'
-import { Vitoria } from './Vitoria'
+import { Vitoria } from '../../ui/Vitoria'
+import { TOTAL_FASES } from './fases'
 
 // Bloco 1 (Q16): cada toque numa seta move o robô na hora. Causa e efeito puro.
 // Dica visual (Q6): se a criança fica parada, a seta certa começa a pulsar.
@@ -89,10 +90,10 @@ export function FaseImediata({ n, mapa }: { n: number; mapa: Mapa }) {
 
   return (
     <main class="pagina fase-pagina">
-      <span class="fase-numero">{t.cacaEstrelas.fase(n)}</span>
+      <span class="fase-numero">{t.fase(n)}</span>
       <Tabuleiro mapa={mapa} pos={pos} batidas={batidas} danca={danca} venceu={venceu} />
       {venceu ? (
-        <Vitoria n={n} onDeNovo={reiniciar} />
+        <Vitoria base="/caca-estrelas" n={n} total={TOTAL_FASES} titulo={t.cacaEstrelas.titulo} onDeNovo={reiniciar} />
       ) : (
         <>
           <p class="legenda">{t.cacaEstrelas.objetivo}</p>

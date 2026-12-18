@@ -27,6 +27,9 @@ src/art/robot/parts.tsx     desenho das peças + o FORMATO DE PEÇA (contrato de
 src/activities/registry.ts  catálogo (ativas e "em breve") + objetivos para adultos
 src/activities/caca-estrelas/ atividade Caça-Estrelas, carregada sob demanda: FaseImediata (bloco 1),
                             FasePrograma (blocos 2–5), Tabuleiro, Setas, jogo.ts (lógica pura), mapas.ts (as 15 fases)
+src/activities/robo-embaralhado/ atividade Robô Embaralhado (quebra-cabeça deslizante), sob demanda: jogo.ts
+                            (movimento, distância exata por IDA*, embaralhador), fases.ts (as 12 fases), Figura, Fase
+src/ui/                     barra do topo, lista de fases e botões de vitória, compartilhados entre atividades
 src/pages/                  início e área para adultos
 ```
 
@@ -64,6 +67,16 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 | 40 | Opções na montagem | Cada opção mostra **só a peça** (na cor escolhida), não o robô inteiro com ela; o resultado aparece no robô do palco. Veio do retorno de amigos (17/12/2026) |
 | 41 | Início da edição | Editar o robô começa **sempre pela cabeça**, mesmo para quem já tem robô salvo (antes caía na última etapa). O robô é **salvo a cada toque**, então dá para sair no meio sem perder nada |
 | 42 | Seleção de fases | **Cabeçalho próprio** (ícone do card + nome + estrelas já pegas), **sem o robô**: ele cortava ao rolar e empurrava as fases. O contador mostra só a quantidade (⭐ 4), nunca "4/15", e some com zero. A primeira fase sem estrela **pulsa** como sugestão; todas continuam abertas |
+| 43 | Robô Embaralhado | Quebra-cabeça deslizante (8-puzzle / 15-puzzle) como **card próprio**, `/robo-embaralhado` (`/robo-embaralhado/7` por fase). Nome escolhido por dizer o que a criança vê; não confundir com `/robo` (edição) |
+| 44 | Tamanhos | 2×2 → 2×3 (2 colunas × 3 linhas, em pé) → 3×3 → **4×4** como desafio final. Nada trava: quem não fizer o 4×4 só não ganha a estrela |
+| 45 | Peças | **Figura com número pequeno no canto**. A figura é o **robô da criança** sobre um cenário; o número ajuda nos tamanhos grandes, onde pedaços de cenário se parecem |
+| 46 | Gesto | **Tocar na peça vizinha do buraco**, que desliza. Peça que não pode andar treme com um som curto, sem contar erro. Nada de empurrar fileira nem arrastar |
+| 47 | Ajuda | Só a **miniatura da figura montada**, fixa ao lado do tabuleiro. Sem dica, sem recomeçar, sem desfazer (desfazer é tocar de novo na peça que andou) |
+| 48 | Fases | 4 blocos × 3 = **12 fases**. Distância exata até a solução: 2×2 = 1, 2, 3 · 2×3 = 3, 5, 8 · 3×3 = 4, 8, 12 · 4×4 = 6, 10, 15. Hipótese a calibrar em aula |
+| 49 | Embaralhamento | **Sorteado a cada vez**, sempre na distância exata da fase (o solucionador confere). No Zoom cada criança tem um tabuleiro diferente: o professor ensina a regra e a estratégia, não a sequência. Os testes validam o gerador |
+| 50 | Cenários | **12 ilustrações geradas no GPT**, uma por fase, com o robô em SVG por cima. Temas comparados entre GPT e Gemini; prompts em `docs/arte-prompts.md`. Até chegarem, cenário provisório em SVG |
+| 51 | Vitória | A peça que falta (canto inferior direito) entra, as linhas somem, o robô faz o **jeito** dele, a fase ganha estrela e aparece o botão da próxima |
+| 52 | Contador | **Nada na tela.** Movimentos feitos e mínimo possível vão só para os eventos anônimos, para calibrar a tabela da Q48 |
 | 16 | Setas | 5 blocos × 3 fases: toque imediato (hipótese nossa), planejar + ▶, obstáculos, conserte o programa, repetição. Ordem do Code.org Course A |
 | 17 | Tema | Claro e colorido; editor continua escuro; compartilham logo, `#3da5ff` e o robô. A cor nunca é a única pista |
 | 18–19 | Arte | GPT/outros geradores (o Gabriel roda, Claude escreve os prompts) fazem ilustrações e arte conceitual; as peças do robô são redesenhadas em SVG no formato de `parts.tsx` |
@@ -85,4 +98,6 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 - [x] Ícones SVG (cards, blocos, jeitos, "nenhum") e robô tonto ao bater (15/12/2026)
 - [ ] Provedor dos eventos anônimos: comparar custo (GoatCounter grátis é só não comercial; Vercel custom events no Hobby é limitado)
 - [ ] `/editor`: rewrite deste projeto para o `ablab-editor`, com `base: '/editor/'` no Vite de lá e redirecionamento de `ablab-eight.vercel.app`
+- [ ] Robô Embaralhado (Q43–52): lógica, fases, tela e cenários provisórios
+- [ ] Robô Embaralhado: as 12 ilustrações (brainstorm GPT × Gemini, depois geração)
 - [ ] Guia por fase na área de adultos, depois de observar as primeiras aulas

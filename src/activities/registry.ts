@@ -1,5 +1,5 @@
 // Catálogo de atividades (Q3): independentes entre si, cada uma com fases internas.
-// v1 (Q13): só o robô está ativo; as outras aparecem como "em breve".
+// v1 (Q13): só o Caça-Estrelas estava ativo; o Robô Embaralhado (Q43) veio depois; as outras aparecem como "em breve".
 
 export interface Atividade {
   id: string
@@ -19,6 +19,14 @@ export const ATIVIDADES: Atividade[] = [
     ativa: true,
     objetivo:
       'Programar o próprio robô com setas para chegar à estrela: o que cada comando faz, sequência (planejar antes de executar), rotas com obstáculos, depuração (achar o erro) e repetição.',
+  },
+  {
+    id: 'robo-embaralhado',
+    titulo: 'Robô Embaralhado',
+    cor: '#12a5c9',
+    ativa: true,
+    objetivo:
+      'Remontar a figura do próprio robô deslizando as peças para o espaço vazio (o quebra-cabeça deslizante, como o 8-puzzle e o 15-puzzle): seguir uma regra, planejar alguns passos à frente e aceitar desarrumar uma parte para arrumar outra.',
   },
   {
     id: 'pixels',
