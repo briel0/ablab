@@ -134,13 +134,16 @@ export function embaralhar(t: Tamanho, alvo: number, aleatorio: () => number = M
   throw new Error(`não deu para embaralhar a ${alvo} movimentos`)
 }
 
-// ---------- Bloco 5, "programe o robô" (Q64–68) ----------
-// O buraco vira um robozinho que anda na direção da seta e troca de lugar com a peça que estava lá:
-// a mesma regra das setas do Caça-Estrelas (Q14, setas absolutas).
+// ---------- Bloco 5, "o truque do robô" (Q64–68) ----------
+// O ★ é uma função pronta: o robô do buraco dá a volta ↑ ← ↓ → num quadradinho 2×2, e as 3 peças dele
+// giram uma casa. Com o buraco no canto de baixo à direita (onde fica na figura montada), o robô volta
+// ao lugar; três voltas devolvem tudo como estava.
 
 export type Direcao = 'cima' | 'baixo' | 'esquerda' | 'direita'
 
-/** Anda o robô (o buraco) uma casa. Null se a seta leva para fora do tabuleiro. */
+export const TRUQUE: readonly Direcao[] = ['cima', 'esquerda', 'baixo', 'direita']
+
+/** Anda o robô (o buraco) uma casa, trocando de lugar com a peça. Null se a seta sai do tabuleiro. */
 export function andarRobo(t: Tamanho, e: Estado, dir: Direcao): Estado | null {
   const b = posBuraco(e)
   const c = b % t.colunas
@@ -151,41 +154,43 @@ export function andarRobo(t: Tamanho, e: Estado, dir: Direcao): Estado | null {
   return mover(t, e, nl * t.colunas + nc)
 }
 
-export interface QuadroRobo {
-  estado: Estado
-  passo: number
-  bateu: boolean
+/**
+ * Q68: o ★ roda sempre, a partir de onde o robô estiver. `passos` são os estados depois de cada seta
+ * que deu para andar. Se uma seta sai do tabuleiro, `bateu` é a posição dela na volta, e o resultado
+ * é o estado do começo (o robô volta desfazendo o que andou).
+ */
+export function truque(t: Tamanho, e: Estado): { passos: Estado[]; bateu: number | null; fim: Estado } {
+  const passos: Estado[] = []
+  let atual = e
+  for (let i = 0; i < TRUQUE.length; i++) {
+    const prox = andarRobo(t, atual, TRUQUE[i])
+    if (!prox) return { passos, bateu: i, fim: e }
+    passos.push(prox)
+    atual = prox
+  }
+  return { passos, bateu: null, fim: atual }
 }
 
-export type ResultadoRobo = 'montou' | 'bateu' | 'parou'
+const OPOSTA: Record<Direcao, Direcao> = { cima: 'baixo', baixo: 'cima', esquerda: 'direita', direita: 'esquerda' }
 
 /**
- * Roda o programa e devolve cada movimento (para animar) e como terminou.
- * Montar no meio do programa já vale, como chegar na estrela no Caça-Estrelas (Q68: qualquer caminho vale).
+ * Q66: embaralhamento das fases do truque. Gira o canto de baixo à direita uma ou duas vezes (então
+ * resolve com 2 ou 1 ★) e, se `foraDoCanto` > 0, tira o buraco do canto por 1 até `foraDoCanto`
+ * movimentos, sem voltar pelo mesmo caminho, para a criança ter que trazê-lo de volta antes do ★.
  */
-export function executarRobo(t: Tamanho, inicio: Estado, programa: Direcao[]): { quadros: QuadroRobo[]; resultado: ResultadoRobo } {
-  const quadros: QuadroRobo[] = []
-  let e = inicio
-  for (let i = 0; i < programa.length; i++) {
-    const prox = andarRobo(t, e, programa[i])
-    if (!prox) {
-      quadros.push({ estado: e, passo: i, bateu: true })
-      return { quadros, resultado: 'bateu' }
-    }
-    e = prox
-    quadros.push({ estado: e, passo: i, bateu: false })
-    if (estaMontado(e)) return { quadros, resultado: 'montou' }
+export function embaralharTruque(t: Tamanho, foraDoCanto: number, aleatorio: () => number = Math.random): Estado {
+  let e = montado(t)
+  const voltas = 1 + Math.floor(aleatorio() * 2)
+  for (let v = 0; v < voltas; v++) e = truque(t, e).fim
+  const movimentos = foraDoCanto > 0 ? 1 + Math.floor(aleatorio() * foraDoCanto) : 0
+  let anterior: Direcao | null = null
+  for (let m = 0; m < movimentos; m++) {
+    const dirs = (['cima', 'baixo', 'esquerda', 'direita'] as Direcao[]).filter(
+      (d) => d !== (anterior && OPOSTA[anterior]) && andarRobo(t, e, d) !== null,
+    )
+    const d: Direcao = dirs[Math.floor(aleatorio() * dirs.length)]
+    e = andarRobo(t, e, d)!
+    anterior = d
   }
-  return { quadros, resultado: 'parou' }
-}
-
-/** Para a dica: a seta que deixa o tabuleiro mais perto de montado. Null se já está montado. */
-export function melhorSeta(t: Tamanho, e: Estado): Direcao | null {
-  if (estaMontado(e)) return null
-  const d = distancia(t, e)
-  const dirs: Direcao[] = ['cima', 'baixo', 'esquerda', 'direita']
-  return dirs.find((dir) => {
-    const prox = andarRobo(t, e, dir)
-    return prox !== null && distancia(t, prox) < d
-  }) ?? null
+  return e
 }

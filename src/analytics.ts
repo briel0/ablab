@@ -6,9 +6,9 @@ export type Evento =
   | { tipo: 'fase_concluida'; atividade: string; fase: number; tentativas: number }
   | { tipo: 'fase_abandonada'; atividade: string; fase: number; tentativas: number }
   // Robô Embaralhado (Q52): movimentos feitos e o mínimo possível, para calibrar as distâncias.
-  // No bloco 5 (Q68), movimentos = tamanho do programa que montou, e tentativas = quantas vezes apertou ▶.
-  | { tipo: 'fase_concluida'; atividade: 'robo-embaralhado'; fase: number; movimentos: number; minimo: number; tentativas?: number }
-  | { tipo: 'fase_abandonada'; atividade: 'robo-embaralhado'; fase: number; movimentos: number; minimo: number; tentativas?: number }
+  // No bloco 5 (Q69), também quantas vezes usou o truque ★.
+  | { tipo: 'fase_concluida'; atividade: 'robo-embaralhado'; fase: number; movimentos: number; minimo: number; truques?: number }
+  | { tipo: 'fase_abandonada'; atividade: 'robo-embaralhado'; fase: number; movimentos: number; minimo: number; truques?: number }
   | { tipo: 'robo_montado' }
 
 export function registrar(evento: Evento): void {

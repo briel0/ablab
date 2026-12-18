@@ -231,14 +231,13 @@ function Grade({ colunas, linhas }: { colunas: number; linhas: number }) {
   )
 }
 
-/** Bloco 5 do Robô Embaralhado (Q65): no lugar do buraco, o ▶ de rodar o programa. */
-const GradePrograma = () => (
+/** Bloco 5 do Robô Embaralhado (Q65): o canto 2×2 com a estrela do truque e a seta da volta. */
+const GradeTruque = () => (
   <Icone>
     <rect x="10" y="10" width="38" height="38" rx="7" fill="#3da5ff" stroke-width="4" />
     <rect x="52" y="10" width="38" height="38" rx="7" fill="#ffc53d" stroke-width="4" />
     <rect x="10" y="52" width="38" height="38" rx="7" fill="#30a46c" stroke-width="4" />
-    <circle cx="71" cy="71" r="19" fill="#30a46c" stroke-width="4" />
-    <path d="M65 61 L81 71 L65 81 Z" fill="#fff" stroke="none" />
+    <path d="M71 54 L76 66 L89 67 L79 75 L82 88 L71 81 L60 88 L63 75 L53 67 L66 66 Z" fill="#d6409f" stroke-width="4" />
   </Icone>
 )
 
@@ -247,7 +246,7 @@ export const ICONE_BLOCO: Record<string, ComponentType> = {
   'grade-2x3': () => <Grade colunas={2} linhas={3} />,
   'grade-3x3': () => <Grade colunas={3} linhas={3} />,
   'grade-4x4': () => <Grade colunas={4} linhas={4} />,
-  programar: GradePrograma,
+  truque: GradeTruque,
   tocar: Tocar,
   planejar: Planejar,
   desviar: Desviar,

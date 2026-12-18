@@ -614,9 +614,20 @@ html:has(.tela-cheia), html:has(.tela-cheia) body { height: 100%; overflow: hidd
   .estrela-ganha { scale: 0.5; translate: 30% -30%; }
 }
 
-/* Q64–68: bloco 5 do Robô Embaralhado. O buraco vira o robô da criança; fila e setas embaixo, como
-   no Caça-Estrelas, então o tabuleiro encolhe para os três caberem na tela. */
-.re-tabuleiro.programando { width: min(100%, 360px, calc((100dvh - 480px) * var(--colunas) / var(--linhas))); min-width: 160px; }
-.re-tabuleiro.programando .re-peca:disabled { cursor: default; opacity: 1; }
+/* Q64–68: bloco 5 do Robô Embaralhado, o truque. O botão ★ mostra o que guarda (a mini-fila de setas),
+   e o robô da criança só aparece no buraco enquanto dá a volta. */
 .re-robozinho { pointer-events: none; padding: 8%; z-index: 1; }
 .re-robozinho .robo { display: block; width: 100%; height: 100%; }
+.re-peca:disabled { cursor: default; opacity: 1; }
+.re-truque {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  color: var(--tinta); background: var(--papel); border: 0; border-radius: 20px;
+  box-shadow: inset 0 0 0 4px #d6409f, 0 6px 0 #a02f78; touch-action: manipulation;
+}
+.re-truque:active { transform: translateY(4px); box-shadow: inset 0 0 0 4px #d6409f, 0 2px 0 #a02f78; }
+.re-truque:disabled { transform: none; }
+.re-truque.dica { animation: dica 1s ease-in-out infinite; }
+.re-truque-estrela { width: 52px; height: 52px; fill: #d6409f; stroke: var(--tinta); stroke-width: 6; stroke-linejoin: round; }
+.re-truque-passos { display: flex; gap: 4px; }
+.re-truque-passos .passo-fila { width: 36px; height: 36px; padding: 6px; }
+@media (prefers-reduced-motion: reduce) { .re-truque.dica { animation: none; outline: 6px solid rgb(214 64 159 / 0.4); } }

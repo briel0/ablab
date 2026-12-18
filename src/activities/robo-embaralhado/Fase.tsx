@@ -9,8 +9,8 @@ import { TopBar } from '../../ui/TopBar'
 import { Vitoria } from '../../ui/Vitoria'
 import { TOTAL_FASES, type DefFase } from './fases'
 import { Figura, somAtivar } from './Figura'
-import { NOME_DIRECAO, Seta, Setas, useTeclado, type DicaBotao } from '../caca-estrelas/Setas'
-import { andarRobo, embaralhar, estaMontado, executarRobo, melhorSeta, mover, posBuraco, type Direcao, type Estado } from './jogo'
+import { Seta } from '../caca-estrelas/Setas'
+import { distancia, embaralhar, embaralharTruque, estaMontado, mover, posBuraco, truque, TRUQUE, type Estado } from './jogo'
 
 // Uma fase do Robô Embaralhado.
 // Q46: toque na peça vizinha do buraco e ela desliza; a que não pode andar treme, sem contar erro.
@@ -20,18 +20,15 @@ import { andarRobo, embaralhar, estaMontado, executarRobo, melhorSeta, mover, po
 // Q53, Q57: a figura montada pulsa; o toque faz ela funcionar (ou o robô dançar). A estrela vem ao
 // montar, e os botões ↺ ▶ só depois do primeiro toque, que pode se repetir à vontade.
 //
-// Bloco 5, "programe o robô" (Q64–68): as peças não respondem ao toque. O buraco é um robozinho, e a
-// criança monta uma fila de setas (as do Caça-Estrelas) e aperta ▶. Ele anda trocando de lugar com as
-// peças, com o passo da fila acendendo. Se sair do tabuleiro fica tonto; se a fila acabar sem montar,
-// o tabuleiro volta ao embaralhamento do começo e a fila fica lá para consertar. Montar no meio vale.
+// Bloco 5, "o truque do robô" (Q64–68): além do toque, o botão ★ é uma função pronta e mostra o que
+// guarda (↑ ← ↓ →). Ao apertar, o robô da criança aparece no buraco e dá a volta devagar, com cada seta
+// acendendo. Roda sempre a partir de onde ele estiver; se a volta não cabe, ele bate e volta desfazendo.
 
 type Situacao = 'jogando' | 'encaixando' | 'pronto'
-type Execucao = 'editando' | 'rodando' | 'errou'
 
 const ENCAIXE_MS = 380
-const MS_POR_PASSO = 480
-const ESPERA_DICA_MS = 5000
-const LIMITE_FILA = 10
+const MS_TRUQUE = 520
+const ESPERA_DICA_MS = 6000
 
 export function Fase({ def }: { def: DefFase }) {
   const { n, colunas, linhas } = def
@@ -41,7 +38,9 @@ export function Fase({ def }: { def: DefFase }) {
   // Nos tabuleiros maiores a peça fica pequena na tela: o número cresce para continuar legível.
   const escalaNumero = Math.max(colunas, linhas) >= 4 ? 1.5 : Math.max(colunas, linhas) >= 3 ? 1.2 : 1
 
-  const [estado, setEstado] = useState<Estado>(() => embaralhar(def, def.distancia))
+  const comTruque = def.modo === 'truque'
+  const sortear = () => (comTruque ? embaralharTruque(def, def.distancia) : embaralhar(def, def.distancia))
+  const [estado, setEstado] = useState<Estado>(sortear)
   const [situacao, setSituacao] = useState<Situacao>('jogando')
   const [tremendo, setTremendo] = useState<{ peca: number; vez: number } | null>(null)
   /** Quantas vezes a criança ativou a figura montada. Muda a chave da animação para ela recomeçar. */
@@ -50,47 +49,53 @@ export function Fase({ def }: { def: DefFase }) {
   const estadoRef = useRef(estado)
   const movimentos = useRef(0)
   const venceu = useRef(false)
+  // No truque a distância varia com o sorteio; para os eventos, o mínimo é medido no embaralhamento.
+  const minimo = useRef(comTruque ? distancia(def, estado) : def.distancia)
 
-  // Só no bloco 5.
-  const programando = def.modo === 'programa'
-  const inicio = useRef(estado)
-  const [programa, setPrograma] = useState<Direcao[]>([])
-  const [execucao, setExecucao] = useState<Execucao>('editando')
-  const [passoAtual, setPassoAtual] = useState<number | null>(null)
+  // Só no bloco 5: a volta do ★ em andamento (qual seta está acesa) e quantas vezes foi usado.
+  const [passoTruque, setPassoTruque] = useState<number | null>(null)
+  const [rodando, setRodando] = useState(false)
+  const rodandoRef = useRef(false)
   const [batidas, setBatidas] = useState(0)
   const [tonto, setTonto] = useState(false)
-  const [cheio, setCheio] = useState(0)
   const [ocioso, setOcioso] = useState(false)
-  const tentativas = useRef(0)
+  const truques = useRef(0)
   const timers = useRef<number[]>([])
   const depois = (ms: number, fn: () => void) => {
     timers.current.push(window.setTimeout(fn, ms))
   }
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
+  const evento = () => ({
+    atividade: 'robo-embaralhado' as const,
+    fase: n,
+    movimentos: movimentos.current,
+    minimo: minimo.current,
+    ...(comTruque && { truques: truques.current }),
+  })
+
   // Saiu da fase sem montar: conta como abandonada.
   useEffect(
     () => () => {
-      if (!venceu.current && (movimentos.current > 0 || tentativas.current > 0)) {
-        registrar({ tipo: 'fase_abandonada', atividade: 'robo-embaralhado', fase: n, movimentos: movimentos.current, minimo: def.distancia, ...(programando && { tentativas: tentativas.current }) })
-      }
+      if (!venceu.current && (movimentos.current > 0 || truques.current > 0)) registrar({ tipo: 'fase_abandonada', ...evento() })
     },
-    [n, def.distancia],
+    [n],
   )
 
-  // Bloco 5: tonto por um instante a cada batida; dica depois de um tempo parado editando.
   useEffect(() => {
     if (batidas === 0) return
     setTonto(true)
     const id = setTimeout(() => setTonto(false), 900)
     return () => clearTimeout(id)
   }, [batidas])
+
+  // Dica do truque: parado um tempo, com o robô no canto (onde a volta conserta), o ★ pulsa.
   useEffect(() => {
     setOcioso(false)
-    if (!programando || execucao !== 'editando' || venceu.current) return
+    if (!comTruque || rodando) return
     const id = setTimeout(() => setOcioso(true), ESPERA_DICA_MS)
     return () => clearTimeout(id)
-  }, [programa, execucao, programando])
+  }, [estado, rodando, comTruque])
 
   useEffect(() => {
     if (situacao !== 'encaixando') return
@@ -98,23 +103,16 @@ export function Fase({ def }: { def: DefFase }) {
     return () => clearTimeout(id)
   }, [situacao])
 
-  const montou = (movs: number) => {
+  const montou = () => {
     venceu.current = true
     concluir('robo-embaralhado', n)
-    registrar({
-      tipo: 'fase_concluida',
-      atividade: 'robo-embaralhado',
-      fase: n,
-      movimentos: movs,
-      minimo: def.distancia,
-      ...(programando && { tentativas: tentativas.current }),
-    })
+    registrar({ tipo: 'fase_concluida', ...evento() })
     // Espera a última peça terminar de deslizar antes da que faltava entrar.
     setTimeout(() => setSituacao('encaixando'), 200)
   }
 
   const tocar = (pos: number) => {
-    if (venceu.current || programando) return
+    if (venceu.current || rodandoRef.current) return
     const prox = mover(def, estadoRef.current, pos)
     if (!prox) {
       sfx.nao()
@@ -125,80 +123,52 @@ export function Fase({ def }: { def: DefFase }) {
     movimentos.current++
     estadoRef.current = prox
     setEstado(prox)
-    if (estaMontado(prox)) montou(movimentos.current)
+    if (estaMontado(prox)) montou()
   }
 
-  // ---- Bloco 5: fila de setas ----
-  const editavel = programando && execucao === 'editando' && !venceu.current
-
-  const seta = (dir: Direcao) => {
-    if (!editavel) return
-    if (programa.length >= LIMITE_FILA) {
-      sfx.bonk()
-      setCheio((c) => c + 1)
-      return
+  // Q65, Q68: o ★. Anda seta por seta; se uma sai do tabuleiro, bate e volta pelo mesmo caminho.
+  const apertarTruque = () => {
+    if (venceu.current || rodandoRef.current) return
+    truques.current++
+    rodandoRef.current = true
+    setRodando(true)
+    const inicio = estadoRef.current
+    const { passos, bateu, fim } = truque(def, inicio)
+    const mostrar = (e: Estado, passo: number | null) => {
+      estadoRef.current = e
+      setEstado(e)
+      setPassoTruque(passo)
     }
-    sfx.toque()
-    setPrograma((p) => [...p, dir])
-  }
-
-  const apagar = () => {
-    if (!editavel || programa.length === 0) return
-    sfx.toque()
-    setPrograma((p) => p.slice(0, -1))
-  }
-
-  const rodar = () => {
-    if (!editavel || programa.length === 0) return
-    tentativas.current++
-    setExecucao('rodando')
-    const { quadros, resultado } = executarRobo(def, inicio.current, programa)
-    quadros.forEach((q, k) => {
-      depois((k + 1) * MS_POR_PASSO, () => {
-        setPassoAtual(q.passo)
-        if (q.bateu) {
-          sfx.bonk()
-          setBatidas((b) => b + 1)
-        } else {
+    passos.forEach((e, i) =>
+      depois((i + 1) * MS_TRUQUE, () => {
+        sfx.passo()
+        mostrar(e, i)
+      }),
+    )
+    let t = (passos.length + 1) * MS_TRUQUE
+    if (bateu !== null) {
+      depois(t, () => {
+        sfx.bonk()
+        setPassoTruque(bateu)
+        setBatidas((b) => b + 1)
+      })
+      t += 900
+      // De volta, desfazendo: os estados de trás para frente, até o do começo.
+      const volta = [...passos.slice(0, -1).reverse(), inicio]
+      volta.forEach((e, i) =>
+        depois(t + i * (MS_TRUQUE * 0.7), () => {
           sfx.passo()
-          estadoRef.current = q.estado
-          setEstado(q.estado)
-        }
-      })
-    })
-    const fim = (quadros.length + 1) * MS_POR_PASSO
-    if (resultado === 'montou') {
-      depois(fim - MS_POR_PASSO + 120, () => {
-        setPassoAtual(null)
-        setExecucao('editando')
-        montou(quadros.length)
-      })
-    } else {
-      // Não montou: mostra onde parou e volta ao embaralhamento do começo, com a fila intacta.
-      depois(fim, () => {
-        setExecucao('errou')
-        if (resultado === 'parou') sfx.nao()
-      })
-      depois(fim + 900, () => {
-        estadoRef.current = inicio.current
-        setEstado(inicio.current)
-        setPassoAtual(null)
-        setExecucao('editando')
-      })
+          mostrar(e, null)
+        }),
+      )
+      t += volta.length * MS_TRUQUE * 0.7
     }
-  }
-
-  useTeclado(programando ? seta : () => {}, programando ? { rodar, apagar } : undefined)
-
-  // Dica: o ▶ pulsa se a fila já resolve; senão, a seta que aproxima da figura montada,
-  // a partir de onde a fila termina (ou ⌫, se a fila já sai do tabuleiro).
-  let dica: DicaBotao = null
-  if (programando && ocioso && editavel) {
-    let fimFila: Estado | null = inicio.current
-    for (const d of programa) fimFila = fimFila && andarRobo(def, fimFila, d)
-    if (!fimFila || programa.length >= LIMITE_FILA) dica = 'apagar'
-    else if (executarRobo(def, inicio.current, programa).resultado === 'montou') dica = 'rodar'
-    else dica = melhorSeta(def, fimFila)
+    depois(t, () => {
+      rodandoRef.current = false
+      setRodando(false)
+      setPassoTruque(null)
+      if (estaMontado(fim)) montou()
+    })
   }
 
   const ativar = () => {
@@ -208,7 +178,9 @@ export function Fase({ def }: { def: DefFase }) {
 
   const deNovo = () => {
     sfx.toque()
-    const novo = embaralhar(def, def.distancia)
+    const novo = sortear()
+    minimo.current = comTruque ? distancia(def, novo) : def.distancia
+    truques.current = 0
     estadoRef.current = novo
     movimentos.current = 0
     venceu.current = false
@@ -216,12 +188,6 @@ export function Fase({ def }: { def: DefFase }) {
     setSituacao('jogando')
     setTremendo(null)
     setVez(0)
-    inicio.current = novo
-    tentativas.current = 0
-    setPrograma([])
-    setExecucao('editando')
-    setPassoAtual(null)
-    setBatidas(0)
   }
 
   // Peça desenhada: a figura inteira, vista pela janela daquela peça, com o número no canto
@@ -262,7 +228,7 @@ export function Fase({ def }: { def: DefFase }) {
         </div>
       </TopBar>
       <main class="pagina fase-pagina">
-        <div class={`re-tabuleiro ${situacao} ${programando && situacao !== 'pronto' ? 'programando' : ''}`} style={{ '--colunas': colunas, '--linhas': linhas, aspectRatio: `${colunas} / ${linhas}` }}>
+        <div class={`re-tabuleiro ${situacao}`} style={{ '--colunas': colunas, '--linhas': linhas, aspectRatio: `${colunas} / ${linhas}` }}>
           {situacao === 'pronto' ? (
             <button type="button" class="re-inteira" aria-label={t.roboEmbaralhado.ativar} onClick={ativar}>
               <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
@@ -280,7 +246,7 @@ export function Fase({ def }: { def: DefFase }) {
                     class="re-peca"
                     style={{ '--c': pos % colunas, '--l': Math.floor(pos / colunas) }}
                     aria-label={pos === peca ? t.roboEmbaralhado.pecaNoLugar(peca + 1) : t.roboEmbaralhado.peca(peca + 1)}
-                    disabled={programando}
+                    disabled={rodando}
                     onClick={() => tocar(pos)}
                   >
                     <div key={tremendo?.peca === peca ? tremendo.vez : 0} class={tremendo?.peca === peca ? 'bonk' : ''}>
@@ -289,7 +255,7 @@ export function Fase({ def }: { def: DefFase }) {
                   </button>
                 )
               })}
-              {programando && situacao === 'jogando' && (
+              {rodando && (
                 <div
                   class="re-peca re-robozinho"
                   style={{ '--c': posBuraco(estado) % colunas, '--l': Math.floor(posBuraco(estado) / colunas) }}
@@ -307,53 +273,32 @@ export function Fase({ def }: { def: DefFase }) {
             </>
           )}
         </div>
-        {programando && situacao === 'jogando' && (
-          <>
-            <ol
-              key={cheio}
-              class={`fila ${cheio > 0 ? 'balanca' : ''} ${execucao === 'errou' ? 'errou' : ''}`}
-              style={{ '--linhas-fila': Math.ceil(LIMITE_FILA / 5) }}
-              aria-label="Programa"
-            >
-              {Array.from({ length: Math.min(LIMITE_FILA, programa.length + 1) }, (_, i) => {
-                const d = programa[i]
-                if (!d) {
-                  return (
-                    <li key={i} class="vaga" aria-label={t.cacaEstrelas.vazio}>
-                      <span />
-                    </li>
-                  )
-                }
-                return (
-                  <li key={i}>
-                    <button
-                      type="button"
-                      class={`passo-fila ${passoAtual === i ? 'atual' : ''}`}
-                      disabled
-                      aria-label={t.cacaEstrelas.passo(i + 1, NOME_DIRECAO[d], 1)}
-                    >
-                      <Seta dir={d} />
-                    </button>
-                  </li>
-                )
-              })}
-            </ol>
-            <Setas
-              onSeta={seta}
-              dica={dica}
-              desativado={!editavel}
-              onRodar={rodar}
-              onApagar={apagar}
-              podeRodar={programa.length > 0}
-              podeApagar={programa.length > 0}
-            />
-          </>
+        {comTruque && situacao === 'jogando' && (
+          <button
+            type="button"
+            class={`re-truque ${ocioso && posBuraco(estado) === buraco ? 'dica' : ''}`}
+            disabled={rodando}
+            aria-label={t.roboEmbaralhado.truque}
+            onClick={apertarTruque}
+          >
+            <svg class="re-truque-estrela" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M50 6 L62 36 L94 38 L69 58 L78 90 L50 72 L22 90 L31 58 L6 38 L38 36 Z" />
+            </svg>
+            {/* Q65: o botão mostra o que guarda. */}
+            <span class="re-truque-passos" aria-hidden="true">
+              {TRUQUE.map((d, i) => (
+                <span key={i} class={`passo-fila ${passoTruque === i ? 'atual' : ''}`}>
+                  <Seta dir={d} />
+                </span>
+              ))}
+            </span>
+          </button>
         )}
         {vez > 0 ? (
           <Vitoria base="/robo-embaralhado" n={n} total={TOTAL_FASES} titulo={t.roboEmbaralhado.titulo} onDeNovo={deNovo} />
         ) : (
           <p class="legenda">
-            {situacao === 'pronto' ? t.roboEmbaralhado.legendaAtivar : programando ? t.roboEmbaralhado.objetivoPrograma : t.roboEmbaralhado.objetivo}
+            {situacao === 'pronto' ? t.roboEmbaralhado.legendaAtivar : comTruque ? t.roboEmbaralhado.objetivoTruque : t.roboEmbaralhado.objetivo}
           </p>
         )}
       </main>

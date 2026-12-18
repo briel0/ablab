@@ -2,11 +2,11 @@ import type { Tamanho } from './jogo'
 
 // Progressão do Robô Embaralhado (Q44, Q48): 4 tamanhos × 3 fases. A cada tamanho novo a distância
 // volta um pouco para trás, para a criança se acostumar com o tabuleiro maior.
-// Depois, o bloco 5 (Q64–66): programar o robô do buraco com setas, em tabuleiros pequenos.
+// Depois, o bloco 5 (Q64–66): o truque do robô, uma função pronta (★) que gira um canto.
 // As distâncias são exatas (o embaralhador confere) e são hipótese a calibrar em aula.
 
-/** tocar: toca na peça vizinha do buraco (Q46). programa: monta uma fila de setas e aperta ▶ (Q65). */
-export type Modo = 'tocar' | 'programa'
+/** tocar: só o toque na peça vizinha do buraco (Q46). truque: o toque e o botão ★ (Q65). */
+export type Modo = 'tocar' | 'truque'
 
 export interface Bloco {
   id: string
@@ -17,7 +17,10 @@ export interface Bloco {
   fases: number[]
   /** Tamanho de cada fase do bloco, na mesma ordem de `fases`. */
   tamanhos: Tamanho[]
-  /** Distância até a solução de cada fase do bloco, na mesma ordem de `fases`. */
+  /**
+   * Na mesma ordem de `fases`. tocar: distância exata até a solução (Q48).
+   * truque: até quantos movimentos o buraco sai do canto (Q66; 0 = fica no canto).
+   */
   distancias: number[]
 }
 
@@ -61,18 +64,18 @@ export const BLOCOS: Bloco[] = [
     distancias: [6, 10, 15],
   },
   {
-    id: 'programar',
-    titulo: 'Programe o robô',
+    id: 'truque',
+    titulo: 'O truque do robô',
     conceito:
-      'O buraco vira o robô da criança, que anda com as mesmas setas do Caça-Estrelas e troca de lugar com a peça. Ela monta a sequência inteira antes de apertar ▶: planejar sem ver o resultado, e perceber que a peça vai para o lado contrário do robô',
-    modo: 'programa',
+      'Usar uma função pronta: o botão ★ guarda uma volta do robô (↑ ← ↓ →) que gira as 3 peças de um canto. Na última fase é preciso levar o robô ao canto antes de chamar o truque: a mesma função dá resultados diferentes dependendo de onde é usada',
+    modo: 'truque',
     fases: [13, 14, 15],
     tamanhos: [
       { colunas: 2, linhas: 2 },
-      { colunas: 2, linhas: 3 },
+      { colunas: 3, linhas: 3 },
       { colunas: 3, linhas: 3 },
     ],
-    distancias: [2, 3, 4],
+    distancias: [0, 0, 2],
   },
 ]
 
@@ -103,7 +106,7 @@ const FIGURAS: Record<number, string> = {
   11: 'casa',
   12: 'raio-x',
   13: 'foguete',
-  14: 'torradeira',
+  14: 'maquina',
   15: 'ninho',
 }
 

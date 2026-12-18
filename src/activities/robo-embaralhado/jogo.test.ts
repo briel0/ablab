@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { CENARIOS } from './Cenarios'
 import { BLOCOS, fase, TOTAL_FASES } from './fases'
 import { FIGURAS } from './Figuras'
-import { andarRobo, distancia, embaralhar, estaMontado, executarRobo, melhorSeta, montado, mover, podeMover, posBuraco, type Estado, type Tamanho } from './jogo'
+import { andarRobo, distancia, embaralhar, embaralharTruque, estaMontado, montado, mover, podeMover, posBuraco, truque, type Estado, type Tamanho } from './jogo'
 
 /** Ilustrações que existem em public/ (o Vite lista os arquivos sem precisar do fs do Node). */
 const ARQUIVOS = Object.keys(import.meta.glob('/public/robo-embaralhado/*.webp'))
@@ -90,48 +90,53 @@ describe('distancia', () => {
   })
 })
 
-describe('robô no buraco (bloco 5)', () => {
+describe('truque do robô (bloco 5)', () => {
   const t2 = { colunas: 2, linhas: 2 }
-  // 0 1      o buraco (3) começa no canto de baixo à direita
-  // 2 3
-  it('anda na direção da seta e a peça vai para o lado contrário', () => {
+  const t3 = { colunas: 3, linhas: 3 }
+  it('o robô anda trocando de lugar com a peça e não sai do tabuleiro', () => {
     expect(andarRobo(t2, montado(t2), 'esquerda')).toEqual([0, 1, 3, 2])
-    expect(andarRobo(t2, montado(t2), 'cima')).toEqual([0, 3, 2, 1])
-  })
-  it('não sai do tabuleiro', () => {
     expect(andarRobo(t2, montado(t2), 'direita')).toBeNull()
-    expect(andarRobo(t2, montado(t2), 'baixo')).toBeNull()
-    // no 3×3, andar para a direita na ponta de uma linha não pula para a linha de baixo
-    const t3 = { colunas: 3, linhas: 3 }
-    const e = [0, 1, 2, 3, 4, 8, 6, 7, 5]
-    expect(andarRobo(t3, e, 'direita')).toBeNull()
+    // na ponta de uma linha, andar para a direita não pula para a linha de baixo
+    expect(andarRobo(t3, [0, 1, 2, 3, 4, 8, 6, 7, 5], 'direita')).toBeNull()
   })
-  it('executar: monta, bate ou para', () => {
-    const e = [0, 1, 3, 2] // o robô andou para a esquerda; para montar, volta para a direita
-    expect(executarRobo(t2, e, ['direita']).resultado).toBe('montou')
-    expect(executarRobo(t2, e, ['baixo', 'direita']).resultado).toBe('bateu')
-    expect(executarRobo(t2, e, ['cima']).resultado).toBe('parou')
-    // montar no meio já vale, mesmo com passos sobrando
-    const r = executarRobo(t2, e, ['direita', 'cima'])
-    expect(r.resultado).toBe('montou')
-    expect(r.quadros).toHaveLength(1)
+  it('a volta no canto gira as 3 peças e o robô volta ao lugar; três voltas devolvem tudo', () => {
+    const uma = truque(t3, montado(t3))
+    expect(uma.bateu).toBeNull()
+    expect(uma.passos).toHaveLength(4)
+    expect(posBuraco(uma.fim)).toBe(8)
+    expect(uma.fim.slice(0, 4)).toEqual([0, 1, 2, 3]) // o resto do tabuleiro não mexe
+    expect(uma.fim.filter((p, i) => p !== i)).toHaveLength(3)
+    let e = montado(t3)
+    for (let v = 0; v < 3; v++) e = truque(t3, e).fim
+    expect(estaMontado(e)).toBe(true)
   })
-  it('a dica sempre aproxima da figura montada', () => {
-    const aleatorio = semente(7)
-    for (const n of [13, 14, 15]) {
-      const def = fase(n)!
-      let e = embaralhar(def, def.distancia, aleatorio)
-      const programa = []
-      for (let d = def.distancia; d > 0; d--) {
-        const s = melhorSeta(def, e)!
-        programa.push(s)
-        e = andarRobo(def, e, s)!
-        expect(distancia(def, e)).toBe(d - 1)
-      }
-      expect(melhorSeta(def, e)).toBeNull()
-    }
+  it('fora do canto roda do mesmo jeito; se a volta não cabe, bate e nada muda (Q68)', () => {
+    // buraco no meio (posição 4): a volta cabe e gira o quadradinho de cima à esquerda
+    const meio = [0, 1, 2, 3, 8, 5, 6, 7, 4]
+    const r = truque(t3, meio)
+    expect(r.bateu).toBeNull()
+    expect(posBuraco(r.fim)).toBe(4)
+    expect(r.fim.slice(5)).toEqual(meio.slice(5))
+    // buraco na primeira linha: a primeira seta (↑) já sai do tabuleiro
+    const topo = [0, 8, 2, 3, 4, 5, 6, 7, 1]
+    expect(truque(t3, topo)).toEqual({ passos: [], bateu: 0, fim: topo })
+    // buraco na coluna da esquerda: sobe e bate na segunda seta (←)
+    const esquerda = [0, 1, 2, 3, 4, 5, 8, 7, 6]
+    const b = truque(t3, esquerda)
+    expect(b.bateu).toBe(1)
+    expect(b.passos).toHaveLength(1)
+    expect(b.fim).toEqual(esquerda)
   })
 })
+
+/** Quantos ★ seguidos (0, 1 ou 2) montam o tabuleiro, ou null se o ★ sozinho não monta. */
+function estrelasQueMontam(t: Tamanho, e: Estado): number | null {
+  for (let k = 0; k <= 2; k++) {
+    if (estaMontado(e)) return k
+    e = truque(t, e).fim
+  }
+  return estaMontado(e) ? 3 : null
+}
 
 describe('fases', () => {
   it('tem 15 fases em sequência: 4 tamanhos e o bloco de programar', () => {
@@ -146,10 +151,34 @@ describe('fases', () => {
     expect(fase(5)).toMatchObject({ colunas: 2, linhas: 3, distancia: 5, modo: 'tocar' })
   })
 
-  it('bloco 5: tabuleiros pequenos e poucos movimentos (Q66)', () => {
-    expect(fase(13)).toMatchObject({ colunas: 2, linhas: 2, distancia: 2, modo: 'programa' })
-    expect(fase(14)).toMatchObject({ colunas: 2, linhas: 3, distancia: 3, modo: 'programa' })
-    expect(fase(15)).toMatchObject({ colunas: 3, linhas: 3, distancia: 4, modo: 'programa' })
+  it('bloco 5: o truque resolve como a Q66 pede', () => {
+    expect(fase(13)).toMatchObject({ colunas: 2, linhas: 2, modo: 'truque' })
+    expect(fase(14)).toMatchObject({ colunas: 3, linhas: 3, modo: 'truque' })
+    expect(fase(15)).toMatchObject({ colunas: 3, linhas: 3, modo: 'truque' })
+    const aleatorio = semente(3)
+    for (let i = 0; i < 40; i++) {
+      // 13 e 14: o robô já está no canto, e 1 ou 2 ★ montam
+      for (const n of [13, 14]) {
+        const def = fase(n)!
+        const e = embaralharTruque(def, def.distancia, aleatorio)
+        expect(posBuraco(e), `fase ${n}`).toBe(e.length - 1)
+        expect([1, 2], `fase ${n}`).toContain(estrelasQueMontam(def, e))
+      }
+      // 15: o robô está fora do canto; levá-lo de volta pelo caminho mais curto e depois 1 ou 2 ★ monta
+      const def = fase(15)!
+      const e = embaralharTruque(def, def.distancia, aleatorio)
+      expect(posBuraco(e)).not.toBe(8)
+      expect(distancia(def, e)).toBeGreaterThan(0)
+      expect(estrelasQueMontam(def, e)).toBeNull()
+      const dirs = ['cima', 'baixo', 'esquerda', 'direita'] as const
+      const caminhos = dirs.flatMap((a) => [[a], ...dirs.map((b) => [a, b])])
+      const volta = caminhos.some((c) => {
+        let x: Estado | null = e
+        for (const d of c) x = x && andarRobo(def, x, d)
+        return x !== null && posBuraco(x) === 8 && [1, 2].includes(estrelasQueMontam(def, x) ?? -1)
+      })
+      expect(volta).toBe(true)
+    }
   })
 
   it('toda fase tem figura: o robô só nas fases 1, 4, 7 e 10, e as outras desenhadas (Q54, Q55)', () => {
@@ -169,6 +198,7 @@ describe('fases', () => {
     const aleatorio = semente(42)
     for (let n = 1; n <= TOTAL_FASES; n++) {
       const def = fase(n)!
+      if (def.modo !== 'tocar') continue // o truque tem embaralhador próprio (Q66)
       const vistos = new Set<string>()
       for (let i = 0; i < 25; i++) {
         const e = embaralhar(def, def.distancia, aleatorio)
