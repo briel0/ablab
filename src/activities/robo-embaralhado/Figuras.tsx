@@ -191,7 +191,7 @@ const Torradeira = ({ vez, pulsar }: PropsDesenho) => (
   </Raiz>
 )
 
-// ---------- Fase 6 (2×3): fundo do mar. A concha abre e os bichos saem das tocas. ----------
+// ---------- Fase 6 (2×3): fundo do mar. O baú abre e os bichos saem das tocas. ----------
 
 const FundoDoMar = ({ vez, pulsar }: PropsDesenho) => (
   <Raiz nome="mar" vez={vez} pulsar={pulsar}>
@@ -243,12 +243,26 @@ const FundoDoMar = ({ vez, pulsar }: PropsDesenho) => (
       <path d="M134 247 Q160 241 184 245 Q196 243 204 245" fill="none" stroke-width="3" opacity="0.35" />
       {/* coral */}
       <path d="M20 290 V262 M20 272 l-10 -10 M20 266 l10 -12 M10 262 v-8 M30 254 v-6" fill="none" stroke="#8e4ec6" stroke-width="6" />
-      {/* concha */}
-      <path d="M74 270 Q100 296 126 270 Z" fill="#f38ba0" />
-      <circle class="fx-perola" cx="100" cy="268" r="6" fill="#fff" />
+      {/* baú do tesouro: a tampa abre para trás, a pérola brilha e sobem bolhas */}
+      <g class="fx-tampa-aberta">
+        <path d="M78 258 V226 Q78 218 86 218 H114 Q122 218 122 226 V258 Z" fill="#6b3f22" />
+        <path d="M84 258 V228 Q84 224 88 224 H112 Q116 224 116 228 V258" fill="none" stroke="#ffc53d" stroke-width="3" />
+      </g>
+      <path class="fx-raios" d="M100 250 L84 222 M100 250 L100 214 M100 250 L116 222 M100 250 L70 236 M100 250 L130 236" fill="none" stroke="#ffe58a" stroke-width="5" />
+      {[0, 1, 2].map((i) => (
+        <circle key={i} class={`fx-bolha fx-bolha-${i}`} cx={92 + i * 8} cy="250" r={4 - i * 0.8} fill="#fff" stroke-width="2" />
+      ))}
+      <circle cx="88" cy="258" r="6" fill="#ffc53d" stroke-width="2" />
+      <circle cx="112" cy="258" r="6" fill="#ffc53d" stroke-width="2" />
+      <circle class="fx-perola" cx="100" cy="254" r="7" fill="#fff" stroke-width="2.5" />
+      <rect x="76" y="258" width="48" height="26" rx="3" fill="#a0673b" />
+      <path d="M86 258 V284 M114 258 V284" stroke="#ffc53d" stroke-width="5" />
+      <path d="M76 258 V284 H124 V258" fill="none" />
       <g class="fx-alvo fx-tampa">
-        <path d="M74 270 Q100 234 126 270 Z" fill="#f38ba0" />
-        <path d="M100 270 V246 M88 270 L84 254 M112 270 L116 254" fill="none" stroke-width="2" />
+        <path d="M76 260 V248 Q76 236 100 236 Q124 236 124 248 V260 Z" fill="#c98a3b" />
+        <path d="M86 239 V260 M114 239 V260" stroke="#ffc53d" stroke-width="5" />
+        <path d="M76 260 V248 Q76 236 100 236 Q124 236 124 248 V260 Z" fill="none" />
+        <rect x="94" y="252" width="12" height="13" rx="2" fill="#ffc53d" />
       </g>
     </g>
   </Raiz>

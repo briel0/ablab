@@ -418,8 +418,20 @@ a { color: inherit; }
 /* Fundo do mar: a concha abre e os bichos saem das tocas. */
 .fx-polvo, .fx-caranguejo { transform: scale(0); }
 .fx-peixe { opacity: 0; }
-.ativa .fx-tampa { transform-origin: left bottom; animation: fx-tampa 0.5s ease-out forwards; }
-@keyframes fx-tampa { to { transform: rotate(-35deg); } }
+/* A tampa fechada encolhe para trás e a aberta cresce no lugar dela, em pé atrás do baú. */
+.fx-tampa-aberta { transform: scaleY(0); }
+.fig .fx-tampa, .fig .fx-tampa-aberta { transform-origin: bottom center; }
+.ativa .fx-tampa { animation: fx-tampa 0.15s ease-in forwards; }
+@keyframes fx-tampa { to { transform: scaleY(0); } }
+.ativa .fx-tampa-aberta { animation: fx-cresce 0.25s 0.15s cubic-bezier(0.3, 1.5, 0.6, 1) forwards; }
+.fx-raios, .fx-bolha { opacity: 0; }
+.ativa .fx-raios { animation: fx-aparece 0.3s 0.3s forwards; }
+.ativa .fx-perola { animation: fx-pulsa 0.6s 0.4s 2; }
+.ativa .fx-bolha { animation: fx-bolha 1.4s ease-out forwards; }
+.ativa .fx-bolha-0 { animation-delay: 0.3s; }
+.ativa .fx-bolha-1 { animation-delay: 0.6s; }
+.ativa .fx-bolha-2 { animation-delay: 0.9s; }
+@keyframes fx-bolha { 10% { opacity: 1; } 100% { opacity: 0; transform: translateY(-120px); } }
 .ativa .fx-polvo { animation: fx-sai-polvo 0.6s 0.5s cubic-bezier(0.3, 1.5, 0.6, 1) forwards; }
 @keyframes fx-sai-polvo { to { transform: translate(30px, -74px) scale(1); } }
 .ativa .fx-caranguejo { animation: fx-sai-caranguejo 0.6s 0.8s cubic-bezier(0.3, 1.5, 0.6, 1) forwards; }
