@@ -34,10 +34,13 @@ function Fase({ n }: { n: number }) {
   const def = FASES[n]
   if (def) {
     return (
-      <>
-        <TopBar voltar="/caca-estrelas" />
+      // Q58: no celular a fase cabe inteira na tela e não rola; o tabuleiro fica com o espaço que sobrar.
+      <div class="tela-cheia">
+        <TopBar voltar="/caca-estrelas">
+          <span class="fase-numero">{t.fase(n)}</span>
+        </TopBar>
         {def.modo === 'imediato' ? <FaseImediata key={n} n={n} mapa={def.mapa} /> : <FasePrograma key={n} n={n} def={def} />}
-      </>
+      </div>
     )
   }
   // Fases ainda não construídas.

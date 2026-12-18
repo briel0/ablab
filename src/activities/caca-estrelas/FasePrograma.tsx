@@ -183,10 +183,17 @@ export function FasePrograma({ n, def }: { n: number; def: DefFase }) {
 
   return (
     <main class="pagina fase-pagina">
-      <span class="fase-numero">{t.fase(n)}</span>
-      <Tabuleiro mapa={mapa} pos={pos} batidas={batidas} danca={danca} venceu={estado === 'venceu'} />
+      <div class="area-tabuleiro">
+        <Tabuleiro mapa={mapa} pos={pos} batidas={batidas} danca={danca} venceu={estado === 'venceu'} />
+      </div>
 
-      <ol key={cheio} class={`fila ${cheio > 0 ? 'balanca' : ''} ${estado === 'errou' ? 'errou' : ''}`} aria-label="Programa">
+      {/* A fila reserva desde o início as linhas que o limite pede: crescer no meio da fase encolheria o tabuleiro. */}
+      <ol
+        key={cheio}
+        class={`fila ${cheio > 0 ? 'balanca' : ''} ${estado === 'errou' ? 'errou' : ''}`}
+        style={{ '--linhas-fila': Math.ceil(limite / 5) }}
+        aria-label="Programa"
+      >
         {Array.from({ length: vagas }, (_, i) => {
           const p = programa[i]
           if (!p) {
@@ -221,22 +228,24 @@ export function FasePrograma({ n, def }: { n: number; def: DefFase }) {
         })}
       </ol>
 
-      {estado === 'venceu' ? (
-        <Vitoria base="/caca-estrelas" n={n} total={TOTAL_FASES} titulo={t.cacaEstrelas.titulo} onDeNovo={deNovo} />
-      ) : (
-        <>
-          <p class="legenda">{legenda}</p>
-          <Setas
-            onSeta={seta}
-            dica={dica}
-            desativado={!editavel}
-            onRodar={rodar}
-            onApagar={modo === 'consertar' ? undefined : apagar}
-            podeRodar={programa.length > 0}
-            podeApagar={programa.length > 0}
-          />
-        </>
-      )}
+      <div class="controles">
+        {estado === 'venceu' ? (
+          <Vitoria base="/caca-estrelas" n={n} total={TOTAL_FASES} titulo={t.cacaEstrelas.titulo} onDeNovo={deNovo} />
+        ) : (
+          <>
+            <p class="legenda">{legenda}</p>
+            <Setas
+              onSeta={seta}
+              dica={dica}
+              desativado={!editavel}
+              onRodar={rodar}
+              onApagar={modo === 'consertar' ? undefined : apagar}
+              podeRodar={programa.length > 0}
+              podeApagar={programa.length > 0}
+            />
+          </>
+        )}
+      </div>
     </main>
   )
 }

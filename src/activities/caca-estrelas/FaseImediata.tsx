@@ -90,16 +90,19 @@ export function FaseImediata({ n, mapa }: { n: number; mapa: Mapa }) {
 
   return (
     <main class="pagina fase-pagina">
-      <span class="fase-numero">{t.fase(n)}</span>
-      <Tabuleiro mapa={mapa} pos={pos} batidas={batidas} danca={danca} venceu={venceu} />
-      {venceu ? (
-        <Vitoria base="/caca-estrelas" n={n} total={TOTAL_FASES} titulo={t.cacaEstrelas.titulo} onDeNovo={reiniciar} />
-      ) : (
-        <>
-          <p class="legenda">{t.cacaEstrelas.objetivo}</p>
-          <Setas onSeta={andar} dica={dica} />
-        </>
-      )}
+      <div class="area-tabuleiro">
+        <Tabuleiro mapa={mapa} pos={pos} batidas={batidas} danca={danca} venceu={venceu} />
+      </div>
+      <div class="controles">
+        {venceu ? (
+          <Vitoria base="/caca-estrelas" n={n} total={TOTAL_FASES} titulo={t.cacaEstrelas.titulo} onDeNovo={reiniciar} />
+        ) : (
+          <>
+            <p class="legenda">{t.cacaEstrelas.objetivo}</p>
+            <Setas onSeta={andar} dica={dica} />
+          </>
+        )}
+      </div>
     </main>
   )
 }

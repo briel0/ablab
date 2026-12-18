@@ -5,7 +5,7 @@ import { robo } from '../robot/avatar'
 import { Robot } from '../robot/Robot'
 import { sfx } from '../sound'
 import { t } from '../strings'
-import { TopBar } from '../ui/TopBar'
+import { BotaoSom } from '../ui/TopBar'
 
 export function Home() {
   // Tocar no robô faz ele comemorar do jeito escolhido na montagem.
@@ -23,10 +23,12 @@ export function Home() {
 
   return (
     <>
-      <TopBar />
-      <main class="pagina">
-        {/* Q38: o robô gruda abaixo da barra do topo e fica sempre inteiro enquanto os cards rolam. */}
-        <div class="mascote-area">
+      {/* Q38/Q59: o robô fica num cartão que gruda no alto enquanto os cards rolam. Sem o nome AbLab:
+          a criança não lê, e o vão entre o nome e o som deixava o topo desequilibrado. O nome fica no rodapé. */}
+      <div class="heroi">
+        <h1 class="sr">{t.marca}</h1>
+        <div class="heroi-cartao">
+          <BotaoSom />
           <div class="mascote-caixa">
             <button type="button" class="mascote" onClick={comemorar} aria-label="Fazer o robô comemorar">
               <Robot robo={robo.value} danca={danca} class={danca === null ? 'flutua' : ''} rotulo="Seu robô" />
@@ -41,6 +43,8 @@ export function Home() {
             </a>
           </div>
         </div>
+      </div>
+      <main class="pagina inicio">
         <ul class="catalogo">
           {ATIVIDADES.map((a) => (
             <li key={a.id}>
@@ -64,6 +68,7 @@ export function Home() {
           ))}
         </ul>
         <footer class="rodape">
+          <span class="marca">{t.marca}</span>
           <a href="/adulto">{t.adultos}</a>
         </footer>
       </main>

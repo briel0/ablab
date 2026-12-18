@@ -63,14 +63,27 @@ a { color: inherit; }
 
 /* Robô */
 .robo { display: block; width: 100%; height: 100%; overflow: visible; }
-.mascote-area {
-  position: sticky; top: calc(84px + env(safe-area-inset-top)); z-index: 3; /* acima da barra: o pulo passa por cima dela */
-  width: calc(100% + 32px); margin: 0 -16px 4px; padding: 4px 0 16px;
-  display: flex; justify-content: center;
+/* Tela inicial (Q38, Q59): o robô num cartão azul-claro que gruda no alto, na mesma coluna dos cards
+   e com os cantos arredondados como eles. Espaços em múltiplos de 8; o robô fica no meio do cartão
+   (24 em cima e embaixo) e o som num canto, a 12 da borda. */
+.heroi {
+  position: sticky; top: 0; z-index: 3; /* acima dos cards: o pulo do robô passa por cima deles */
+  max-width: 520px; margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) 16px 8px;
   background: var(--fundo);
 }
-.mascote-caixa { position: relative; }
-.mascote { display: block; height: clamp(130px, 25dvh, 180px); aspect-ratio: 5 / 6; padding: 0; border: 0; background: none; }
+.heroi-cartao {
+  position: relative; display: flex; justify-content: center; padding: 24px 0;
+  background: #dceeff; border-radius: 32px; box-shadow: var(--sombra);
+}
+.heroi-cartao > .botao-redondo { position: absolute; top: 12px; right: 12px; }
+.pagina.inicio { padding-top: 16px; }
+.mascote-caixa { position: relative; isolation: isolate; }
+.mascote-caixa::after {
+  content: ''; position: absolute; z-index: -1; left: 18%; right: 18%; bottom: 0;
+  height: 7%; border-radius: 50%; background: rgb(43 45 66 / 0.12);
+}
+.mascote { display: block; height: clamp(112px, 22dvh, 168px); aspect-ratio: 5 / 6; padding: 0; border: 0; background: none; }
 /* Lápis ao lado do robô: leva para a edição do avatar. */
 .editar-robo {
   position: absolute; right: -44px; bottom: 4px;
@@ -97,11 +110,17 @@ a { color: inherit; }
 }
 
 /* Catálogo */
-.catalogo { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+/* minmax(0, 1fr): nas telas de 320 px a palavra mais longa ("Embaralhado") não alarga a coluna; o título encolhe. */
+.catalogo { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 16px; }
+/* Todos os cards com a altura do mais alto, mesmo quando um título quebra em duas linhas e o outro não. */
+.catalogo > li { display: flex; }
+.catalogo > li > .card { flex: 1; }
+/* Card sozinho na última linha fica no meio: encostado à esquerda, ele puxava o rodapé (centralizado) para lá. */
+.catalogo > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
 .card {
   position: relative;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  min-height: 132px; padding: 16px;
+  min-height: 132px; padding: 16px 12px; min-width: 0; /* 12 nas laterais: "Embaralhado" cabe até em 320 px */
   text-decoration: none;
   background: var(--papel);
   border: 4px solid var(--cor); border-radius: var(--raio); box-shadow: var(--sombra);
@@ -110,10 +129,18 @@ a { color: inherit; }
 .card-icone { width: 64px; height: 64px; line-height: 1; }
 .icone { display: block; width: 100%; height: 100%; overflow: visible; }
 .icone-titulo { display: inline-block; width: 1.3em; height: 1.3em; vertical-align: -0.3em; }
-.card-titulo { font-weight: 700; font-size: 20px; text-align: center; }
+.card-titulo { font-weight: 700; font-size: clamp(16px, 5.2vw, 20px); text-align: center; }
 .card.em-breve { background: var(--papel); opacity: 0.55; filter: grayscale(0.6); border-style: dashed; box-shadow: none; }
 .selo { position: absolute; top: 8px; right: 8px; font-size: 13px; padding: 2px 8px; border-radius: 99px; background: var(--tinta); color: white; }
-.rodape { margin-top: 12px; font-size: 15px; }
+/* Nome e link na mesma linha e no mesmo tamanho: com letras de tamanhos diferentes eles nunca pareciam
+   alinhados. O nome se distingue pelo peso e pela cor; um ponto separa os dois. */
+/* 8 + os 16 de espaço da página = 24 até o último card, o mesmo que sobra embaixo (padding da página). */
+.rodape { margin-top: 8px; display: flex; align-items: baseline; gap: 8px; font-size: 16px; line-height: 1.25; }
+.rodape .marca { font-size: inherit; letter-spacing: 0.3px; }
+/* Ajuste ótico: o nome em negrito azul pesa mais que o link fino, e o grupo centralizado na régua
+   parecia puxado para a esquerda; 8 px já pareciam demais. */
+.rodape { transform: translateX(4px); }
+.rodape .marca::after { content: '·'; margin-left: 8px; font-weight: 500; color: var(--suave); }
 .rodape a { color: var(--suave); }
 
 /* Atividade robô */
@@ -291,7 +318,6 @@ a { color: inherit; }
 
 /* Fases de programa: fila de passos + ▶ e ⌫ ao lado das setas. */
 :root { --rodar: #30a46c; --rodar-escuro: #1f7a4f; --apagar-fundo: #e5484d; --apagar-escuro: #b3363a; }
-.fase-pagina:has(.fila) .tabuleiro { width: min(100%, 400px, calc(100dvh - 430px)); min-width: 200px; }
 .setas.com-extras {
   grid-template-columns: repeat(4, 68px); grid-template-rows: repeat(2, 68px);
   grid-template-areas: '. cima . rodar' 'esquerda baixo direita apagar';
@@ -303,7 +329,9 @@ a { color: inherit; }
 .seta:disabled { opacity: 0.35; box-shadow: none; transform: none; animation: none; }
 
 .fila {
-  list-style: none; margin: 0; padding: 8px; width: 100%; max-width: 400px; min-height: 64px;
+  /* 5 passos por linha (44 px + 6 de espaço), altura fixa pelas linhas que o limite pede. */
+  list-style: none; margin: 0; padding: 8px; width: 100%; max-width: 288px; flex: none;
+  min-height: calc(var(--linhas-fila, 1) * 50px - 6px + 22px); align-content: flex-start;
   display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
   background: var(--papel); border: 3px solid var(--linha); border-radius: 18px;
 }
@@ -534,4 +562,29 @@ a { color: inherit; }
   /* Sem movimento: a figura pula direto para o resultado. */
   .ativa [class*='fx-'] { animation-duration: 0.01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
   .pulsando .fx-alvo, .robo.pulsa .robo-corpo { animation: none; }
+}
+
+/* Q58: fases do Caça-Estrelas em tela cheia. A página tem a altura da tela e não rola nem arrasta;
+   o tabuleiro fica com o espaço entre a barra do topo e os controles (container query). */
+html:has(.tela-cheia), html:has(.tela-cheia) body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.tela-cheia { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; touch-action: none; }
+.tela-cheia .topo { position: static; width: 100%; flex: none; }
+.tela-cheia .fase-pagina { flex: 1; min-height: 0; width: 100%; padding-top: 0; }
+.area-tabuleiro { flex: 1; min-height: 0; width: 100%; container-type: size; display: grid; place-items: center; }
+.area-tabuleiro .tabuleiro { width: min(100cqw, 100cqh, 420px); min-width: 0; }
+/* Altura fixa: trocar as setas pelos botões da vitória não muda o tamanho do tabuleiro. */
+.controles { flex: none; min-height: 196px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.fase-pagina:has(.fila) .controles { min-height: 188px; }
+/* Tela baixa: a legenda sai (a criança não depende de ler, Q6) e a barra do topo encolhe. */
+@media (max-height: 720px) {
+  .tela-cheia .legenda { display: none; }
+  .tela-cheia .topo { padding-top: calc(6px + env(safe-area-inset-top)); padding-bottom: 6px; }
+  .tela-cheia .topo .botao-redondo { width: 52px; height: 52px; }
+  .tela-cheia .fase-pagina { gap: 8px; }
+  .tela-cheia .setas { grid-template-columns: repeat(3, 68px); grid-template-rows: repeat(2, 64px); }
+  .tela-cheia .setas.com-extras { grid-template-columns: repeat(4, 62px); grid-template-rows: repeat(2, 58px); }
+  .tela-cheia .controles { min-height: 140px; }
+  .tela-cheia .fase-pagina:has(.fila) .controles { min-height: 128px; }
+  .tela-cheia .fila { max-width: 258px; padding: 6px; min-height: calc(var(--linhas-fila, 1) * 44px - 6px + 18px); }
+  .tela-cheia .passo-fila, .tela-cheia .vaga span { width: 38px; height: 38px; }
 }

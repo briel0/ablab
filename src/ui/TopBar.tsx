@@ -13,11 +13,26 @@ interface Props {
   children?: ComponentChildren
 }
 
-export function TopBar({ voltar, compacto, children }: Props) {
+/** Botão de som (Q20): na barra do topo e, na tela inicial, no canto do cartão do robô. */
+export function BotaoSom() {
   const alternarSom = () => {
     somLigado.value = !somLigado.value
     sfx.toque()
   }
+  return (
+    <button
+      type="button"
+      class={`botao-redondo ${somLigado.value ? '' : 'mudo'}`}
+      aria-label={somLigado.value ? t.somDesligar : t.somLigar}
+      aria-pressed={!somLigado.value}
+      onClick={alternarSom}
+    >
+      <Som ligado={somLigado.value} />
+    </button>
+  )
+}
+
+export function TopBar({ voltar, compacto, children }: Props) {
   return (
     <header class={`topo ${compacto ? 'compacto' : ''}`}>
       {voltar ? (
@@ -28,15 +43,7 @@ export function TopBar({ voltar, compacto, children }: Props) {
         <span class="marca">{t.marca}</span>
       )}
       {children}
-      <button
-        type="button"
-        class={`botao-redondo ${somLigado.value ? '' : 'mudo'}`}
-        aria-label={somLigado.value ? t.somDesligar : t.somLigar}
-        aria-pressed={!somLigado.value}
-        onClick={alternarSom}
-      >
-        <Som ligado={somLigado.value} />
-      </button>
+      <BotaoSom />
     </header>
   )
 }
