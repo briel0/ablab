@@ -211,25 +211,28 @@ const FundoDoMar = ({ vez, pulsar }: PropsDesenho) => (
         <path d="M30 104 l-10 -8 v16 Z" fill="#ffc53d" />
         <circle cx="52" cy="102" r="2" fill={TINTA} stroke="none" />
       </g>
-      {/* pedra da esquerda com a toca do polvo (o polvo vem depois, para sair na frente) */}
-      <path d="M0 128 Q30 116 52 140 Q60 176 46 206 Q24 216 0 210 Z" fill="#9aa0b5" />
-      <ellipse class="fx-toca" cx="24" cy="170" rx="12" ry="15" fill={TINTA} />
+      {/* pedras da esquerda, apoiadas na areia, com a toca do polvo (o polvo vem depois, para sair na frente) */}
+      <path d="M0 250 V170 Q0 148 22 146 Q48 146 58 172 Q66 200 60 250 Z" fill="#9aa0b5" />
+      <path d="M2 150 Q4 124 22 122 Q40 124 40 146" fill="#c9ccd6" />
+      <path d="M14 162 Q24 154 38 158" fill="none" stroke="#fff" stroke-width="3" opacity="0.6" />
+      <ellipse cx="30" cy="212" rx="13" ry="16" fill="#4a4d66" />
       <g class="fx-polvo">
-        <circle cx="26" cy="166" r="13" fill="#d6409f" />
-        <circle cx="21" cy="164" r="3" fill="#fff" stroke-width="2" />
-        <circle cx="31" cy="164" r="3" fill="#fff" stroke-width="2" />
-        <path d="M16 176 q-4 8 2 12 M26 179 v10 M36 176 q4 8 -2 12" fill="none" stroke="#d6409f" stroke-width="4" />
+        <circle cx="30" cy="206" r="12" fill="#d6409f" />
+        <circle cx="25" cy="204" r="3" fill="#fff" stroke-width="2" />
+        <circle cx="35" cy="204" r="3" fill="#fff" stroke-width="2" />
+        <path d="M20 216 q-4 8 2 12 M30 219 v10 M40 216 q4 8 -2 12" fill="none" stroke="#d6409f" stroke-width="4" />
       </g>
       {/* alga da direita */}
       <path d="M182 244 q-12 -20 0 -40 q12 -20 0 -40 q-12 -20 0 -40" fill="none" stroke="#30a46c" stroke-width="7" />
-      {/* pedra da direita com a toca do caranguejo */}
-      <path d="M142 244 Q144 204 176 198 Q200 200 200 210 V244 Z" fill="#9aa0b5" />
-      <ellipse cx="172" cy="232" rx="11" ry="9" fill={TINTA} />
+      {/* pedra da direita, na areia, com a toca do caranguejo */}
+      <path d="M140 250 Q138 214 164 204 Q186 196 200 204 V250 Z" fill="#9aa0b5" />
+      <path d="M152 218 Q164 208 180 208" fill="none" stroke="#fff" stroke-width="3" opacity="0.6" />
+      <path d="M156 250 V236 Q156 224 170 224 Q184 224 184 236 V250 Z" fill="#4a4d66" />
       <g class="fx-caranguejo">
-        <ellipse cx="164" cy="230" rx="14" ry="9" fill="#e5484d" />
-        <path d="M152 224 l-8 -8 M176 224 l8 -8" fill="none" stroke="#e5484d" stroke-width="4" />
-        <circle cx="159" cy="221" r="2.5" fill={TINTA} stroke="none" />
-        <circle cx="169" cy="221" r="2.5" fill={TINTA} stroke="none" />
+        <ellipse cx="170" cy="240" rx="13" ry="8" fill="#e5484d" />
+        <path d="M159 234 l-8 -8 M181 234 l8 -8" fill="none" stroke="#e5484d" stroke-width="4" />
+        <circle cx="165" cy="232" r="2.5" fill={TINTA} stroke="none" />
+        <circle cx="175" cy="232" r="2.5" fill={TINTA} stroke="none" />
       </g>
       {/* coral */}
       <path d="M20 290 V262 M20 272 l-10 -10 M20 266 l10 -12 M10 262 v-8 M30 254 v-6" fill="none" stroke="#8e4ec6" stroke-width="6" />
