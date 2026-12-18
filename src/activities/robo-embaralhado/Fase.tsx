@@ -24,6 +24,8 @@ export function Fase({ def }: { def: DefFase }) {
   const W = colunas * 100
   const H = linhas * 100
   const buraco = colunas * linhas - 1
+  // Nos tabuleiros maiores a peça fica pequena na tela: o número cresce para continuar legível.
+  const escalaNumero = Math.max(colunas, linhas) >= 4 ? 1.5 : Math.max(colunas, linhas) >= 3 ? 1.2 : 1
 
   const [estado, setEstado] = useState<Estado>(() => embaralhar(def, def.distancia))
   const [situacao, setSituacao] = useState<Situacao>('jogando')
@@ -97,10 +99,12 @@ export function Fase({ def }: { def: DefFase }) {
         <Figura def={def} robo={robo.value} />
         {numero && (
           <>
-            <circle cx={c * 100 + 16} cy={l * 100 + 16} r="12" fill="#fff" stroke="#2b2d42" stroke-width="3" />
-            <text x={c * 100 + 16} y={l * 100 + 21.5} class="re-numero">
-              {peca + 1}
-            </text>
+            <g transform={`translate(${c * 100 + 4} ${l * 100 + 4}) scale(${escalaNumero})`}>
+              <circle cx="12" cy="12" r="12" fill="#fff" stroke="#2b2d42" stroke-width="3" />
+              <text x="12" y="17.5" class="re-numero">
+                {peca + 1}
+              </text>
+            </g>
           </>
         )}
       </svg>

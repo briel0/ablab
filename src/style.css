@@ -329,7 +329,7 @@ a { color: inherit; }
 .re-tabuleiro {
   position: relative;
   /* O tabuleiro encolhe com a altura da tela; o 2×3 é em pé, então a largura segue a proporção. */
-  width: min(100%, 420px, calc((100dvh - 330px) * var(--colunas) / var(--linhas)));
+  width: min(100%, 420px, calc((100dvh - 306px) * var(--colunas) / var(--linhas)));
   min-width: 200px;
   padding: 6px; border-radius: 20px;
   background: var(--tinta); box-shadow: var(--sombra);
