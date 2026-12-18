@@ -562,6 +562,10 @@ a { color: inherit; }
   /* Sem movimento: a figura pula direto para o resultado. */
   .ativa [class*='fx-'] { animation-duration: 0.01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
   .pulsando .fx-alvo, .robo.pulsa .robo-corpo { animation: none; }
+  /* O fim da decolagem é o foguete fora da tela: pulando direto para lá ele só sumia.
+     Sem movimento, ele fica na plataforma ligado: luzes verdes, chama acesa e fumaça. */
+  .ativa .fx-foguete { animation: none !important; }
+  .ativa .fx-fumaca { animation: fx-aparece 0.01s forwards !important; }
 }
 
 /* Q58: fases do Caça-Estrelas em tela cheia. A página tem a altura da tela e não rola nem arrasta;
