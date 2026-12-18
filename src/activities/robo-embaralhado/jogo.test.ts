@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
+import { CENARIOS } from './Cenarios'
 import { BLOCOS, fase, TOTAL_FASES } from './fases'
 import { distancia, embaralhar, estaMontado, montado, mover, podeMover, posBuraco, type Estado, type Tamanho } from './jogo'
+
+/** Ilustrações que existem em public/ (o Vite lista os arquivos sem precisar do fs do Node). */
+const ARQUIVOS = Object.keys(import.meta.glob('/public/robo-embaralhado/*.webp'))
 
 /** Gerador pseudoaleatório com semente, para os testes serem repetíveis. */
 function semente(s: number): () => number {
@@ -93,6 +97,14 @@ describe('fases', () => {
     expect(fase(0)).toBeNull()
     expect(fase(13)).toBeNull()
     expect(fase(5)).toMatchObject({ colunas: 2, linhas: 3, distancia: 5 })
+  })
+
+  it('toda fase tem cenário: SVG nas fases 1 a 6, ilustração existente nas 7 a 12 (Q50)', () => {
+    for (let n = 1; n <= TOTAL_FASES; n++) {
+      const def = fase(n)!
+      if (n <= 6) expect(CENARIOS[n], `fase ${n}`).toBeDefined()
+      else expect(ARQUIVOS, `fase ${n}`).toContain(`/public${def.imagem}`)
+    }
   })
 
   it('o embaralhador sempre acerta a distância de cada fase', () => {

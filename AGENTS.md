@@ -100,5 +100,5 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 - [ ] `/editor`: rewrite deste projeto para o `ablab-editor`, com `base: '/editor/'` no Vite de lá e redirecionamento de `ablab-eight.vercel.app`
 - [x] Robô Embaralhado (Q43–52): lógica, fases, tela e cenários provisórios (17/12/2026)
 - [x] Robô Embaralhado: cenários em SVG das fases 1–6 e brainstorm de temas (17/12/2026)
-- [ ] Robô Embaralhado: ilustrações das fases 7–12 (prompts prontos em `docs/arte-prompts.md`)
+- [x] Robô Embaralhado: ilustrações das fases 7–12, geradas no GPT (17/12/2026)
 - [ ] Guia por fase na área de adultos, depois de observar as primeiras aulas

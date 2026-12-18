@@ -63,8 +63,10 @@ export interface DefFase extends Tamanho {
   imagem?: string
 }
 
-/** Fases com ilustração pronta. Ex.: 1: '/robo-embaralhado/fase-1.webp' */
-const IMAGENS: Record<number, string> = {}
+/** Ilustrações das fases 7 a 12, geradas no GPT (17/12/2026) e convertidas para WebP. */
+const IMAGENS: Record<number, string> = Object.fromEntries(
+  [7, 8, 9, 10, 11, 12].map((n) => [n, `/robo-embaralhado/fase-${n}.webp`]),
+)
 
 export function fase(n: number): DefFase | null {
   for (const bloco of BLOCOS) {
