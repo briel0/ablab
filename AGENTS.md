@@ -98,6 +98,6 @@ Ao implementar algo que dependa de uma decisão, relembre qual foi a escolha. Se
 - [x] Ícones SVG (cards, blocos, jeitos, "nenhum") e robô tonto ao bater (15/12/2026)
 - [ ] Provedor dos eventos anônimos: comparar custo (GoatCounter grátis é só não comercial; Vercel custom events no Hobby é limitado)
 - [ ] `/editor`: rewrite deste projeto para o `ablab-editor`, com `base: '/editor/'` no Vite de lá e redirecionamento de `ablab-eight.vercel.app`
-- [ ] Robô Embaralhado (Q43–52): lógica, fases, tela e cenários provisórios
+- [x] Robô Embaralhado (Q43–52): lógica, fases, tela e cenários provisórios (17/12/2026)
 - [ ] Robô Embaralhado: as 12 ilustrações (brainstorm GPT × Gemini, depois geração)
 - [ ] Guia por fase na área de adultos, depois de observar as primeiras aulas
