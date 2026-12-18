@@ -9,7 +9,7 @@ Vite + Preact + TypeScript (SPA, PWA offline), hospedado na Vercel (projeto `abl
 ```
 npm run dev      # servidor de desenvolvimento
 npm test         # Vitest: rotas, validação do robô e do progresso
-npm run build    # tsc + build de produção com service worker
+npm run build    # tsc + testes + build de produção com service worker (a Vercel roda este: teste quebrado não vai para o ar)
 npm run icons    # regera os PNGs do PWA a partir de public/icon.svg
 ```
 

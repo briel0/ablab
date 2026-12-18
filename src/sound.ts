@@ -6,12 +6,14 @@ let ctx: AudioContext | null = null
 
 function audio(): AudioContext | null {
   if (!somLigado.value) return null
-  if (!ctx) {
+  if (!ctx || ctx.state === 'closed') {
     const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
     if (!AC) return null
     ctx = new AC()
   }
-  if (ctx.state === 'suspended') void ctx.resume()
+  // Não só 'suspended': o Safari usa 'interrupted' depois de uma ligação ou de trocar para o Zoom,
+  // e sem retomar o som ficaria mudo até recarregar a página.
+  if (ctx.state !== 'running') ctx.resume().catch(() => {})
   return ctx
 }
 

@@ -45,6 +45,14 @@ function Conteudo() {
         anônimos, como "a fase 7 foi concluída em 3 tentativas", sem nada que identifique a criança ou o aparelho.
       </p>
 
+      <h2>Para não perder o robô e as estrelas</h2>
+      <p>
+        No iPhone e no iPad, o Safari pode apagar o que um site guardou se ele ficar alguns dias sem ser aberto. Para
+        evitar, <strong>instale o AbLab na tela de início</strong>: no Safari, toque em Compartilhar e depois em
+        "Adicionar à Tela de Início". Instalado, ele também abre sem internet. No Android, o Chrome oferece "Instalar
+        app" no menu.
+      </p>
+
       <h2>O que cada atividade trabalha</h2>
       {ATIVIDADES.map((a) => (
         <section key={a.id}>
